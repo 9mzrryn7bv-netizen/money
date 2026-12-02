@@ -539,17 +539,50 @@ tfoot td{padding:9px 12px;font-size:.73rem;color:var(--txt3);font-style:italic;b
       </div>
 
       <div class="route-bar" id="reinvest-route-box">
-        <div class="fl2" style="color:var(--green);margin-bottom:4px">
-          <span>🔀 回流再投入流向分配</span>
+        <div class="fl2" style="color:var(--green);margin-bottom:6px">
+          <span>🔀 回流再投入去向設定（每月配息之 <span id="l-ri-pct-tag">10%</span>）</span>
           <span id="l-ri-route" style="font-weight:800;font-size:.72rem">配息 100% / 累積 0%</span>
         </div>
-        <div class="rr"><input type="range" id="reinvestToAcc" min="0" max="100" step="5" value="0" oninput="onReinvestRouteChange()"><div class="rv" id="l-ri-acc" style="min-width:66px;font-size:.74rem">累積 0%</div></div>
-        <div class="route-pills">
-          <button type="button" class="btn-xs" onclick="setReinvestToAcc(0)">全回流配息型</button>
-          <button type="button" class="btn-xs" onclick="setReinvestToAcc(50)">各半 50/50</button>
-          <button type="button" class="btn-xs" onclick="setReinvestToAcc(100)">全買累積型(母子滾大)</button>
+        <div class="loan-mode-toggle" style="margin-bottom:10px">
+          <button type="button" class="lm-btn active" id="btn-ri-portfolio" onclick="setReinvestMode('portfolio')">依主配置分流<br><span style="font-size:.58rem;opacity:.75">調整配息 / 累積比例</span></button>
+          <button type="button" class="lm-btn" id="btn-ri-custom" onclick="setReinvestMode('custom')">另外指定回流標的<br><span style="font-size:.58rem;opacity:.75">自訂標的·比例·報酬率</span></button>
         </div>
-        <div class="hint" id="ri-route-hint">可設定一部分滾回配息型、一部分買進累積型（如配息養科技股）</div>
+
+        <div id="ri-portfolio-sub">
+          <div class="rr"><input type="range" id="reinvestToAcc" min="0" max="100" step="5" value="0" oninput="onReinvestRouteChange()"><div class="rv" id="l-ri-acc" style="min-width:66px;font-size:.74rem">累積 0%</div></div>
+          <div class="route-pills">
+            <button type="button" class="btn-xs" onclick="setReinvestToAcc(0)">全回流配息型</button>
+            <button type="button" class="btn-xs" onclick="setReinvestToAcc(50)">各半 50/50</button>
+            <button type="button" class="btn-xs" onclick="setReinvestToAcc(100)">全買累積型(母子滾大)</button>
+          </div>
+          <div class="hint" id="ri-route-hint">可設定一部分滾回配息型、一部分買進累積型（如配息養科技股）</div>
+        </div>
+
+        <div id="ri-custom-sub" style="display:none">
+          <div style="font-size:.66rem;font-weight:700;color:var(--txt2);margin-bottom:5px">★ 快速點擊加入常用標的到回流清單：</div>
+          <div class="fav-chips" id="ri-fav-chips" style="margin-bottom:8px"></div>
+          <div style="display:grid;grid-template-columns:1fr 1.35fr auto;gap:6px;margin-bottom:8px">
+            <input type="text" id="ri-fund-search" placeholder="搜尋回流標的代碼或名稱..." oninput="renderRiFundOptions()" style="padding:7px 9px;font-size:.78rem">
+            <select id="ri-fund-select" style="padding:7px 8px;font-size:.78rem"></select>
+            <button type="button" class="bt-btn-add" onclick="addRiSelectedFund()" style="padding:7px 11px;font-size:.76rem">＋ 加入回流</button>
+          </div>
+          <div class="bt-funds-grid" id="ri-portfolio-grid" style="grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:8px;margin-bottom:8px"></div>
+          <div class="bt-w-bar" style="margin-bottom:8px;padding:7px 10px">
+            <span id="ri-w-sum" style="font-size:.72rem">回流配置總計：100%</span>
+            <button type="button" class="bt-w-btn" onclick="equalizeRiWeights()" style="margin-left:auto">均分回流比例</button>
+          </div>
+          <div id="ri-custom-rates-row" class="rg2" style="gap:8px;margin-bottom:4px">
+            <div class="fg" id="ri-div-rate-wrap" style="margin-bottom:0">
+              <div class="fl2" style="font-size:.64rem">回流配息標的殖利率 <span id="ri-div-ref" style="color:var(--txt3);text-transform:none"></span></div>
+              <div class="iw"><input type="number" id="riDivRate" value="8.0" min="0" max="25" step="0.1" oninput="onManualRiRates()" style="padding:7px 26px 7px 9px;font-size:.82rem"><span class="sx" style="right:8px">%</span></div>
+            </div>
+            <div class="fg" id="ri-acc-rate-wrap" style="margin-bottom:0">
+              <div class="fl2" style="font-size:.64rem">回流累積標的預期報酬 <span id="ri-acc-ref" style="color:var(--txt3);text-transform:none"></span></div>
+              <div class="iw"><input type="number" id="riAccRate" value="10.0" min="0" max="25" step="0.5" oninput="onManualRiRates()" style="padding:7px 26px 7px 9px;font-size:.82rem"><span class="sx" style="right:8px">%</span></div>
+            </div>
+          </div>
+          <div class="hint" id="ri-custom-hint">可把每月 10% 回流指定買跟本金完全不同的標的（如本金領穩定債息、10% 回流買科技股／其他配息基金），殖利率與報酬率獨立計算。</div>
+        </div>
       </div>
 
       <details class="adv-details">
@@ -965,22 +998,24 @@ function shortFundName(name){
 
 function renderAllFavUIs(){
   renderP1FavChips();
+  renderRiFavChips();
   updateP1StarBtn();
   renderP1Portfolio(false);
+  renderRiPortfolio(false);
 }
-function renderP1FavChips(){
-  const wrap = el('p1-fav-chips'); if(!wrap) return;
+function renderFavChipsFor(wrapId, listRef, clickFnName){
+  const wrap = el(wrapId); if(!wrap) return;
   if(!favFunds.length){
-    wrap.innerHTML = '<span class="hint" style="margin:0">尚未設定常用標的，可於下方選單點「☆ 設為常用」加入，或點擊「↺ 重設預設」。</span>';
+    wrap.innerHTML = '<span class="hint" style="margin:0">尚未設定常用標的，可於上方點「☆ 設為常用」加入。</span>';
     return;
   }
   const map = getCatalogMap();
   wrap.innerHTML = favFunds.map(code => {
     const m = map[code] || getFundMeta(code);
-    const inPort = selectedFunds.some(f=>f.code===code);
+    const inPort = listRef.some(f=>f.code===code);
     const nLbl = m.divN > 1 ? `近${m.divN}次平均 ` : '';
     const tag = m.ey > 0 ? `${nLbl}${m.ey.toFixed(1)}%` : '不配息(成長型)';
-    return `<button type="button" class="fav-chip ${inPort?'active':''}" onclick="toggleFundInPortfolio('${esc(code)}')" title="${esc(m.name)}">
+    return `<button type="button" class="fav-chip ${inPort?'active':''}" onclick="${clickFnName}('${esc(code)}')" title="${esc(m.name)}">
       <span class="fav-chip-code">${esc(code)}</span>
       <span>${esc(shortFundName(m.name))}</span>
       <span class="fav-chip-meta">${esc(tag)}${inPort?' · 已選':''}</span>
@@ -988,6 +1023,8 @@ function renderP1FavChips(){
     </button>`;
   }).join('');
 }
+function renderP1FavChips(){ renderFavChipsFor('p1-fav-chips', selectedFunds, 'toggleFundInPortfolio'); }
+function renderRiFavChips(){ renderFavChipsFor('ri-fav-chips', reinvestFunds, 'toggleFundInReinvest'); }
 function populateTypeFilters(){
   const map = getCatalogMap();
   const types = Array.from(new Set(Object.values(map).map(m=>m.type).filter(Boolean))).sort();
@@ -999,13 +1036,8 @@ function populateTypeFilters(){
   }
   set('p1-catalog-badge', `✓ 已載入富邦人壽全標的 ${Object.keys(map).length} 檔${fubonCatalog.updated_at?' ('+fubonCatalog.updated_at+')':''}`);
 }
-function renderP1FundOptions(){
-  const q = (el('p1-fund-search')?.value || '').trim().toLowerCase();
-  const tp = el('p1-fund-type')?.value || '';
-  const divOnly = !!(el('p1-div-only')?.checked);
-  const sel = el('p1-fund-select'); if(!sel) return;
-  const map = getCatalogMap();
-  const list = Object.values(map).filter(m=>{
+function getFilteredCatalogList(q, tp, divOnly){
+  const list = Object.values(getCatalogMap()).filter(m=>{
     if(tp && m.type !== tp) return false;
     if(divOnly && !(m.ey > 0)) return false;
     if(q){
@@ -1019,9 +1051,10 @@ function renderP1FundOptions(){
     if(af!==bf) return af-bf;
     return a.code.localeCompare(b.code);
   });
-  set('p1-match-count', `共 ${list.length} 檔符合條件`);
-  const prev = sel.value;
-  sel.innerHTML = list.length
+  return list;
+}
+function buildCatalogOptionsHtml(list){
+  return list.length
     ? list.map(m=>{
         const star = isFavFund(m.code) ? '★ ' : '';
         const ingStr = m.ing ? `/${m.ing}` : '';
@@ -1029,8 +1062,30 @@ function renderP1FundOptions(){
         return `<option value="${esc(m.code)}">${star}${esc(m.code)}${esc(ingStr)} — ${esc(m.name)} (${esc(m.type)}·${esc(m.cur)}·${yStr})</option>`;
       }).join('')
     : '<option value="">查無符合標的</option>';
+}
+function renderP1FundOptions(){
+  const q = (el('p1-fund-search')?.value || '').trim().toLowerCase();
+  const tp = el('p1-fund-type')?.value || '';
+  const divOnly = !!(el('p1-div-only')?.checked);
+  const sel = el('p1-fund-select'); if(!sel) return;
+  const list = getFilteredCatalogList(q, tp, divOnly);
+  set('p1-match-count', `共 ${list.length} 檔符合條件`);
+  const prev = sel.value;
+  sel.innerHTML = buildCatalogOptionsHtml(list);
   if(prev && list.some(m=>m.code===prev)) sel.value = prev;
   onP1FundSelectChange();
+}
+function renderRiFundOptions(){
+  const q = (el('ri-fund-search')?.value || '').trim().toLowerCase();
+  const sel = el('ri-fund-select'); if(!sel) return;
+  const list = getFilteredCatalogList(q, '', false);
+  const prev = sel.value;
+  sel.innerHTML = buildCatalogOptionsHtml(list);
+  if(prev && list.some(m=>m.code===prev)) sel.value = prev;
+  else if(list.length && !prev){
+    const dse = list.find(m=>m.code==='DSE11');
+    if(dse) sel.value = 'DSE11';
+  }
 }
 function updateP1StarBtn(){
   const btn = el('p1-star-btn'), sel = el('p1-fund-select');
@@ -1126,8 +1181,36 @@ function calcAccSuggestedRate(meta){
   const anchor = /債券/.test(meta.type) ? 4.5 : (/貨幣/.test(meta.type) ? 1.8 : (/平衡|多重|組合/.test(meta.type) ? 7.0 : 10.0));
   return Math.max(2, Math.min(12, Math.round((raw * 0.45 + anchor * 0.55) * 2) / 2));
 }
-function getPortfolioYieldStats(){
-  const listed = selectedFunds.slice();
+let reinvestMode = 'portfolio'; // 'portfolio' | 'custom'
+let reinvestFunds = [{ code: 'DSE11', weight: 100 }];
+let riDivRateManual = false, riAccRateManual = false;
+
+function setReinvestMode(mode){
+  reinvestMode = mode === 'custom' ? 'custom' : 'portfolio';
+  const bp = el('btn-ri-portfolio'), bc = el('btn-ri-custom');
+  if(bp) bp.className = 'lm-btn' + (reinvestMode==='portfolio' ? ' active' : '');
+  if(bc) bc.className = 'lm-btn' + (reinvestMode==='custom' ? ' active' : '');
+  const sp = el('ri-portfolio-sub'), sc = el('ri-custom-sub');
+  if(sp) sp.style.display = reinvestMode==='portfolio' ? 'block' : 'none';
+  if(sc) sc.style.display = reinvestMode==='custom' ? 'block' : 'none';
+  if(reinvestMode==='custom'){
+    renderRiFavChips();
+    renderRiFundOptions();
+    renderRiPortfolio(true);
+  }
+  syncActiveTargetFromPortfolio(false);
+  renderBTSyncedPortfolio();
+  calc();
+  if(el('page4').classList.contains('active')){ runBacktest(); drawBTFrame(btProgress); }
+}
+function onManualRiRates(){
+  riDivRateManual = true;
+  riAccRateManual = true;
+  syncActiveTargetFromPortfolio(false);
+  calc();
+}
+function calcGroupYieldStats(fundsList){
+  const listed = (fundsList || []).slice();
   const active = listed.filter(f => (Number(f.weight)||0) > 0);
   const totalWeight = active.reduce((a,b) => a + Number(b.weight), 0);
   const divItems = active.filter(f => getFundMeta(f.code).ey > 0);
@@ -1147,23 +1230,144 @@ function getPortfolioYieldStats(){
     : null;
   return { active, listed, totalWeight, divItems, nonDivItems, listedNonDiv, divWeightSum, accWeightSum, divShare, accShare, blendedYield, blendedAccCagr };
 }
+function getPortfolioYieldStats(){ return calcGroupYieldStats(selectedFunds); }
+function getReinvestYieldStats(){ return calcGroupYieldStats(reinvestFunds); }
+
+function renderRiPortfolio(syncRates){
+  const grid = el('ri-portfolio-grid'); if(!grid) return;
+  if(!reinvestFunds.length){
+    grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:10px;color:var(--txt3);font-size:.74rem">尚未加入回流標的，請點選上方常用標的或下拉選單加入</div>';
+    set('ri-w-sum', '回流配置總計：0%', 'var(--red)');
+    syncActiveTargetFromPortfolio(false);
+    return;
+  }
+  grid.innerHTML = reinvestFunds.map((item, idx) => {
+    const meta = getFundMeta(item.code);
+    const nLbl = meta.divN > 1 ? `近${meta.divN}次` : '均息';
+    return `<div class="bt-fund-card" style="padding:8px 9px">
+      <button type="button" class="bt-fc-del" onclick="removeRiFund(${idx})" title="移除">×</button>
+      <div class="bt-fc-code" style="font-size:.76rem">${esc(item.code)}</div>
+      <div class="bt-card-badges" style="margin:3px 0">
+        ${meta.ey>0
+          ? `<span class="bt-src-tag" style="background:var(--goldim);color:var(--gold)">${nLbl} ${meta.ey.toFixed(1)}%</span>`
+          : `<span class="bt-src-tag" style="background:var(--bdim);color:var(--blue)">不配息(成長)</span>`}
+      </div>
+      <div class="bt-fc-name" style="font-size:.66rem;min-height:auto;margin-bottom:5px" title="${esc(meta.name)}">${esc(shortFundName(meta.name))}</div>
+      <div class="bt-fc-row">
+        <div class="iw" style="flex:1"><input type="number" value="${item.weight}" min="0" max="100" step="1" oninput="updateRiFundWeight(${idx}, this.value)" style="padding:5px 24px 5px 7px;font-size:.76rem"><span class="sx" style="right:7px;font-size:.66rem">%</span></div>
+      </div>
+    </div>`;
+  }).join('');
+  syncRiRatesUI(syncRates);
+  renderRiFavChips();
+}
+function syncRiRatesUI(syncRates){
+  const sum = reinvestFunds.reduce((a,b)=>a + (Number(b.weight)||0), 0);
+  set('ri-w-sum', `回流配置總計：${sum}%` + (sum !== 100 && sum > 0 ? '（自動歸一化）' : ''), sum === 100 ? 'var(--green)' : 'var(--orange)');
+  const riSt = getReinvestYieldStats();
+  if(syncRates && riSt.blendedYield !== null && el('riDivRate')){
+    if(!riDivRateManual) el('riDivRate').value = Math.min(25, Math.max(0, Math.round(riSt.blendedYield * 10) / 10));
+    set('ri-div-ref', `均息 ${riSt.blendedYield.toFixed(1)}%`);
+  } else {
+    set('ri-div-ref', riSt.blendedYield !== null ? `均息 ${riSt.blendedYield.toFixed(1)}%` : '');
+  }
+  if(syncRates && riSt.blendedAccCagr !== null && el('riAccRate')){
+    if(!riAccRateManual) el('riAccRate').value = Math.min(25, Math.max(0, Math.round(riSt.blendedAccCagr * 2) / 2));
+    set('ri-acc-ref', `參考 ${riSt.blendedAccCagr.toFixed(1)}%`);
+  } else {
+    set('ri-acc-ref', riSt.blendedAccCagr !== null ? `參考 ${riSt.blendedAccCagr.toFixed(1)}%` : '');
+  }
+  if(el('ri-div-rate-wrap')) el('ri-div-rate-wrap').style.display = (riSt.active.length && riSt.divShare > 0) ? 'block' : 'none';
+  if(el('ri-acc-rate-wrap')) el('ri-acc-rate-wrap').style.display = (riSt.active.length && riSt.accShare > 0) ? 'block' : 'none';
+}
+function addFundToReinvest(code){
+  if(!code) return;
+  if(reinvestFunds.some(f => f.code === code)){
+    showExportToast(`${code} 已在回流專屬清單中，可直接調整 %`);
+    return;
+  }
+  riDivRateManual = false; riAccRateManual = false;
+  reinvestFunds.push({ code, weight: reinvestFunds.length ? 50 : 100 });
+  renderRiPortfolio(true);
+  syncActiveTargetFromPortfolio(false);
+  renderBTSyncedPortfolio();
+  calc();
+  if(el('page4').classList.contains('active')){ runBacktest(); drawBTFrame(btProgress); }
+}
+function toggleFundInReinvest(code){
+  if(!code) return;
+  const idx = reinvestFunds.findIndex(f=>f.code===code);
+  riDivRateManual = false; riAccRateManual = false;
+  if(idx >= 0) reinvestFunds.splice(idx, 1);
+  else reinvestFunds.push({ code, weight: reinvestFunds.length ? 50 : 100 });
+  renderRiPortfolio(true);
+  syncActiveTargetFromPortfolio(false);
+  renderBTSyncedPortfolio();
+  calc();
+  if(el('page4').classList.contains('active')){ runBacktest(); drawBTFrame(btProgress); }
+}
+function addRiSelectedFund(){
+  const code = el('ri-fund-select')?.value;
+  if(code) addFundToReinvest(code);
+}
+function removeRiFund(idx){
+  reinvestFunds.splice(idx, 1);
+  riDivRateManual = false; riAccRateManual = false;
+  renderRiPortfolio(true);
+  syncActiveTargetFromPortfolio(false);
+  renderBTSyncedPortfolio();
+  calc();
+  if(el('page4').classList.contains('active')){ runBacktest(); drawBTFrame(btProgress); }
+}
+function updateRiFundWeight(idx, val){
+  reinvestFunds[idx].weight = Math.max(0, Number(val) || 0);
+  syncRiRatesUI(true);
+  syncActiveTargetFromPortfolio(false);
+  renderBTSyncedPortfolio();
+  calc();
+  if(el('page4').classList.contains('active')){ runBacktest(); drawBTFrame(btProgress); }
+}
+function equalizeRiWeights(){
+  if(!reinvestFunds.length) return;
+  const base = Math.floor(100 / reinvestFunds.length); let rem = 100 - base * reinvestFunds.length;
+  reinvestFunds.forEach((f, i) => { f.weight = base + (i < rem ? 1 : 0); });
+  renderRiPortfolio(true);
+  syncActiveTargetFromPortfolio(false);
+  renderBTSyncedPortfolio();
+  calc();
+  if(el('page4').classList.contains('active')){ runBacktest(); drawBTFrame(btProgress); }
+}
+
 function syncActiveTargetFromPortfolio(syncDRate){
   const st = getPortfolioYieldStats();
+  const riSt = getReinvestYieldStats();
   const ri = el('reinvest') ? (+el('reinvest').value || 0) : 0;
   const riToAcc = el('reinvestToAcc') ? (+el('reinvestToAcc').value || 0) : 0;
   const sRoute = el('surplusRoute') ? el('surplusRoute').value : 'cash';
-  const hasAccFlow = st.accShare > 0 || (ri > 0 && riToAcc > 0) || sRoute === 'acc';
+  const customHasAcc = reinvestMode === 'custom' && ri > 0 && riSt.active.length > 0 && riSt.accShare > 0;
+  const portHasAcc = reinvestMode === 'portfolio' && ri > 0 && riToAcc > 0;
+  const hasAccFlow = st.accShare > 0 || customHasAcc || portHasAcc || sRoute === 'acc';
 
+  set('l-ri-pct-tag', ri + '%');
   const rBox = el('reinvest-route-box');
   if(rBox){
-    rBox.style.display = (st.divShare > 0 && ri > 0) ? 'block' : 'none';
-    const riToDiv = 100 - riToAcc;
-    set('l-ri-route', `配息 ${riToDiv}% / 累積 ${riToAcc}%`);
-    set('l-ri-acc', `累積 ${riToAcc}%`);
-    const accNames = st.listedNonDiv.map(x=>x.code).join('、');
-    set('ri-route-hint', riToAcc > 0
-      ? (accNames ? `每月再投入中 ${riToAcc}% 將買進累積型標的（${accNames}），${riToDiv}% 滾回配息型` : `每月再投入中 ${riToAcc}% 將轉入累積型部位（若要指定特定成長基金，可於上方加入並設期初 0% 或任意比例）`)
-      : '目前 100% 滾回配息型；可向右滑動將部分或全部回流轉買累積型標的');
+    const riBoxVisible = (st.divShare > 0 && ri > 0) || (reinvestMode === 'custom' && ri > 0);
+    rBox.style.display = riBoxVisible ? 'block' : 'none';
+    if(reinvestMode === 'custom'){
+      const riW = riSt.totalWeight || 1;
+      const customTxt = riSt.active.length
+        ? riSt.active.map(f => `${f.code} ${Math.round(Number(f.weight)/riW*100)}%`).join(' + ')
+        : '尚未指定標的';
+      set('l-ri-route', `專屬：${customTxt}`);
+    } else {
+      const riToDiv = 100 - riToAcc;
+      set('l-ri-route', `配息 ${riToDiv}% / 累積 ${riToAcc}%`);
+      set('l-ri-acc', `累積 ${riToAcc}%`);
+      const accNames = st.listedNonDiv.map(x=>x.code).join('、');
+      set('ri-route-hint', riToAcc > 0
+        ? (accNames ? `每月再投入中 ${riToAcc}% 將買進累積型標的（${accNames}），${riToDiv}% 滾回配息型` : `每月再投入中 ${riToAcc}% 將轉入累積型部位（若要指定特定成長基金，可切換上方「另外指定回流標的」直接選取）`)
+        : '目前 100% 滾回配息型；可向右滑動分流，或點擊上方「另外指定回流標的」獨立配置');
+    }
   }
 
   const accBox = el('acc-config-box');
@@ -1184,30 +1388,44 @@ function syncActiveTargetFromPortfolio(syncDRate){
     const clamped = Math.min(25, Math.max(0, Math.round(st.blendedYield * 10) / 10));
     el('dRate').value = clamped;
   }
-  if(syncDRate && st.blendedAccCagr !== null && !accRateManual && el('accRate')){
-    const cAcc = Math.min(25, Math.max(0, Math.round(st.blendedAccCagr * 2) / 2));
+  const cagrRef = st.blendedAccCagr !== null ? st.blendedAccCagr : riSt.blendedAccCagr;
+  if(syncDRate && cagrRef !== null && !accRateManual && el('accRate')){
+    const cAcc = Math.min(25, Math.max(0, Math.round(cagrRef * 2) / 2));
     el('accRate').value = cAcc;
     set('acc-ref-note', `參考建議 ${cAcc.toFixed(1)}%`);
-  } else if(st.blendedAccCagr !== null){
-    set('acc-ref-note', `標的參考 ${st.blendedAccCagr.toFixed(1)}%`);
+  } else if(cagrRef !== null){
+    set('acc-ref-note', `標的參考 ${cagrRef.toFixed(1)}%`);
   }
 
   const wSumSafe = st.totalWeight || 1;
   const parts = st.active.map(f => `${f.code} ${Math.round(Number(f.weight)/wSumSafe*1000)/10}%`);
-  const zeroAcc = st.listedNonDiv.filter(f => (Number(f.weight)||0) === 0);
-  if(zeroAcc.length && ri > 0 && riToAcc > 0){
-    parts.push(`${zeroAcc.map(f=>f.code).join('/')} 0%(吃回流${riToAcc}%)`);
+  if(reinvestMode === 'custom' && ri > 0 && riSt.active.length){
+    const riWSafe = riSt.totalWeight || 1;
+    parts.push(`回流${ri}%買(${riSt.active.map(f=>`${f.code} ${Math.round(Number(f.weight)/riWSafe*100)}%`).join('+')})`);
+  } else {
+    const zeroAcc = st.listedNonDiv.filter(f => (Number(f.weight)||0) === 0);
+    if(zeroAcc.length && ri > 0 && riToAcc > 0){
+      parts.push(`${zeroAcc.map(f=>f.code).join('/')} 0%(吃回流${riToAcc}%)`);
+    }
   }
-  const accRateVal = el('accRate') ? (+el('accRate').value || 0) : 12;
+  const mainAccR = el('accRate') ? (+el('accRate').value || 0) : 12;
+  const dispAccR = (customHasAcc && st.accShare === 0 && el('riAccRate')) ? (+el('riAccRate').value || 0) : mainAccR;
   const accWVal = el('accWithdrawRate') ? (+el('accWithdrawRate').value || 0) : 8;
   const accModeTxt = accMode==='withdraw' ? `年提領 ${accWVal.toFixed(1)}%` : (accMode==='shortfall' ? '缺口自動提領' : '複利滾存');
   const accDesc = hasAccFlow
-    ? `累積部位(${st.accShare>0?Math.round(st.accShare*100)+'%':'回流養大'}) 年化 ${accRateVal.toFixed(1)}% · ${accModeTxt}`
+    ? `累積部位(${st.accShare>0?Math.round(st.accShare*100)+'%':'回流養大'}) 年化 ${dispAccR.toFixed(1)}% · ${accModeTxt}`
     : '';
   const divDesc = st.blendedYield !== null
     ? `配息標的(${Math.round(st.divShare*100)}%) 近10次均息率 ${st.blendedYield.toFixed(2)}%`
     : `純累積型配置（無配息，不影響殖利率）`;
-  const routeDesc = (st.divShare > 0 && ri > 0 && riToAcc > 0) ? `回流配息${100-riToAcc}%/累積${riToAcc}%` : '';
+  let routeDesc = '';
+  if(ri > 0){
+    if(reinvestMode === 'custom' && riSt.active.length){
+      routeDesc = `回流專屬 ${riSt.active.map(f=>f.code).join('/')}`;
+    } else if(st.divShare > 0 && riToAcc > 0){
+      routeDesc = `回流配息${100-riToAcc}%/累積${riToAcc}%`;
+    }
+  }
   const yieldTxt = [divDesc, routeDesc, accDesc].filter(Boolean).join(' ｜ ');
 
   set('p1-div-avg-lbl', yieldTxt, st.blendedYield !== null ? 'var(--green)' : 'var(--blue)');
@@ -1538,15 +1756,22 @@ function calc(){
   const monthlyLevCost=leverageAmt*LR/100/12, annRate=DR/100;
 
   const pStats = getPortfolioYieldStats();
+  const riStats = getReinvestYieldStats();
   const divShare = pStats.divShare, accShare = pStats.accShare;
   const riToAcc = el('reinvestToAcc') ? (+el('reinvestToAcc').value || 0) : 0;
   const surplusRoute = el('surplusRoute') ? el('surplusRoute').value : 'cash';
   const annualFeeRate = el('annualFeeRate') ? (+el('annualFeeRate').value || 0) : 0;
   const divTaxRate = el('divTaxRate') ? (+el('divTaxRate').value || 0) : 0;
   const resvRate = el('resvRate') ? (+el('resvRate').value || 0) : 0;
-  const hasAccTrack = accShare > 0 || (RI > 0 && riToAcc > 0) || surplusRoute === 'acc';
-  const accR = (hasAccTrack && el('accRate')) ? (+el('accRate').value || 0) : 0;
-  const accW = (hasAccTrack && accMode === 'withdraw' && el('accWithdrawRate')) ? (+el('accWithdrawRate').value || 0) : 0;
+  const isCustomRi = reinvestMode === 'custom' && RI > 0 && riStats.active.length > 0;
+  const riDivShare = isCustomRi ? riStats.divShare : (1 - riToAcc / 100);
+  const riAccShare = isCustomRi ? riStats.accShare : (riToAcc / 100);
+  const riDivRate = isCustomRi && el('riDivRate') ? (+el('riDivRate').value || 0) : DR;
+  const hasMainAcc = accShare > 0 || (reinvestMode === 'portfolio' && RI > 0 && riToAcc > 0) || surplusRoute === 'acc';
+  const hasAnyAcc = hasMainAcc || (isCustomRi && riAccShare > 0);
+  const accR = (hasAnyAcc && el('accRate')) ? (+el('accRate').value || 0) : 0;
+  const riAccRate = (isCustomRi && riAccShare > 0 && el('riAccRate')) ? (+el('riAccRate').value || 0) : accR;
+  const accW = (hasAnyAcc && accMode === 'withdraw' && el('accWithdrawRate')) ? (+el('accWithdrawRate').value || 0) : 0;
   set('l-accr', fmtP(accR, 1));
   set('l-accw', fmtP(accW, 1));
   set('l-afee', fmtP(annualFeeRate, 2));
@@ -1557,7 +1782,8 @@ function calc(){
   const simCfg = {
     LA, mr: mr_for_table, n, grN, repN, grPay, fullPay, monthlyLevCost, LEV, RI, DR,
     totalInvested, reserveAmt, loanMode, divShare, accShare, accRate: accR, accMode, accWithdrawRate: accW,
-    riToAcc, surplusRoute, annualFeeRate, divTaxRate, resvRate
+    riToAcc, reinvestMode, riDivShare, riAccShare, riDivRate, riAccRate,
+    surplusRoute, annualFeeRate, divTaxRate, resvRate
   };
 
   const baseSim = runDualTrackSim(simCfg);
@@ -1565,7 +1791,9 @@ function calc(){
   const tblSim = tblStress ? runDualTrackSim({
     ...simCfg,
     DR: DR * (1 - DC/100),
+    riDivRate: riDivRate * (1 - DC/100),
     accRate: accR * (1 - DC/200),
+    riAccRate: riAccRate * (1 - DC/200),
     initialNavShock: NC
   }) : baseSim;
 
@@ -1575,13 +1803,13 @@ function calc(){
   const monthlyDivCashNet = baseSim.y1.monthlyDivCashNet;
   const repayBaseIncome = monthlyDivCashNet + (accMode === 'withdraw' ? monthlyAccW : 0) - monthlyLevCost;
   let repayAccShortfall = 0;
-  if(accMode === 'shortfall' && hasAccTrack){
+  if(accMode === 'shortfall' && hasAnyAcc){
     const rawGap = Math.max(0, fullPay - (repayBaseIncome - monthlyReinvest));
     const avgYr1Acc = baseSim.y1.endAccBal > 0 ? baseSim.y1.endAccBal / 12 : totalInvested * accShare / 12;
     repayAccShortfall = Math.min(rawGap, avgYr1Acc);
   }
   const monthlyDivRepayDisplay = repayBaseIncome + repayAccShortfall;
-  if(el('acc-withdraw-hint') && hasAccTrack){
+  if(el('acc-withdraw-hint') && hasAnyAcc){
     set('acc-withdraw-hint', `目前累積型部位期初 ${fmtW(totalInvested*accShare)}，首年每月約提領 ${fmt(monthlyAccW)} 元繳貸（剩餘按 ${accR.toFixed(1)}% 複利）`);
   }
 
@@ -1631,8 +1859,8 @@ function calc(){
   const gap = divShare > 0 ? (DR - beYield) : ((accMode === 'withdraw' || accMode === 'shortfall') ? (monthlyFreeRepay >= 0 ? 1 : -1) : -1);
 
   set('fv-inv', LEV>0 ? fmtW(investedAmt)+'＋'+fmtW(leverageAmt) : fmtW(investedAmt));
-  const divLbl = accMode === 'shortfall' && hasAccTrack ? (divShare > 0 ? '配息+補缺口★' : '累積補缺口★')
-    : (accMode === 'withdraw' && hasAccTrack ? (divShare > 0 ? '配息+提領★' : '累積提領★') : '每月配息★');
+  const divLbl = accMode === 'shortfall' && hasAnyAcc ? (divShare > 0 ? '配息+補缺口★' : '累積補缺口★')
+    : (accMode === 'withdraw' && hasAnyAcc ? (divShare > 0 ? '配息+提領★' : '累積提領★') : '每月配息★');
   set('fl-div-lbl', divLbl);
   set('fv-div', fmt(monthlyDivRepayDisplay)+' 元');
   set('fv-ri', (divShare>0 && RI>0) ? fmt(monthlyReinvest)+' 元' : '— 元');
@@ -1664,7 +1892,8 @@ function calc(){
   updateExportAndTargetBanners(LA, MR, TM, GR, IA, DR, RES, RI, LEV);
   renderTableFromSim(tblSim, {
     LA, n, grN, LEV, RI, DR, divShare, accShare, accR, accMode, accW,
-    loanMode, riToAcc, surplusRoute, annualFeeRate, divTaxRate, resvRate,
+    loanMode, riToAcc, reinvestMode, riDivRate, riAccRate, riCodes: riStats.active.map(f=>f.code),
+    hasAnyAcc, surplusRoute, annualFeeRate, divTaxRate, resvRate,
     stressed: tblStress, dc: DC, nc: NC
   });
 
@@ -1678,8 +1907,8 @@ function calc(){
     set('ms-y10-mkt', ms.y10 ? fmtW(ms.y10.invBal) : '—');
     set('ms-y10-sub', fmtTrackSub(ms.y10));
     const endNetWealth = baseSim.netWealth;
-    const modeDesc = hasAccTrack
-      ? `累積預期 ${accR.toFixed(1)}% · ` + (accMode==='withdraw' ? `年提領 ${accW.toFixed(1)}%` : (accMode==='shortfall' ? '缺口自動補' : '複利滾存'))
+    const modeDesc = hasAnyAcc
+      ? `累積預期 ${(isCustomRi&&riAccShare>0?riAccRate:accR).toFixed(1)}% · ` + (accMode==='withdraw' ? `年提領 ${accW.toFixed(1)}%` : (accMode==='shortfall' ? '缺口自動補' : '複利滾存'))
       : `配息再投入 ${RI}% · 年率 ${DR.toFixed(1)}%`;
     set('acc-sum-mode', modeDesc);
     set('acc-sum-end-lbl', `第 ${Math.round(n/12)} 年投資總市值`);
@@ -1687,7 +1916,9 @@ function calc(){
     set('acc-sum-cross', baseSim.crossYr ? `第 ${baseSim.crossYr} 年` : '期內未超越', baseSim.crossYr ? 'var(--green)' : 'var(--orange)');
     set('acc-sum-netwealth', (endNetWealth>=0?'+':'') + fmtW(endNetWealth), endNetWealth>=0 ? 'var(--green)' : 'var(--red)');
     set('ms-resv-status', baseSim.resDepletedYr ? `⚠ 第 ${baseSim.resDepletedYr} 年耗盡` : `✓ 全期足夠（期末餘 ${fmtW(baseSim.endResBal)}）`, baseSim.resDepletedYr ? 'var(--red)' : 'var(--green)');
-    const riTxt = RI > 0 ? `再投入 ${100-riToAcc}%配息/${riToAcc}%累積` : '再投入 0%';
+    const riTxt = RI > 0
+      ? (isCustomRi ? `專屬回流 ${RI}%→${riStats.active.map(f=>f.code).join('/')}` : `再投入 ${100-riToAcc}%配息/${riToAcc}%累積`)
+      : '再投入 0%';
     const srTxt = surplusRoute==='acc' ? '正結餘→累積' : (surplusRoute==='div' ? '正結餘→配息' : '正結餘→口袋');
     set('ms-route-status', `${riTxt} · ${srTxt}`);
   }
@@ -1720,21 +1951,21 @@ function calc(){
         set('vp', `目前每月提領 ${fmt(monthlyAccW)} 元低於房貸 ${fmt(fullPay)} 元；備用金可支撐 ${coverStr}，期滿總市值預估 ${fmtW(baseSim.endMkt)}。`);
       }
     }
-  } else if(accMode === 'shortfall' && hasAccTrack && repayAccShortfall > 0){
+  } else if(accMode === 'shortfall' && hasAnyAcc && repayAccShortfall > 0){
     vd.className = 'verd vv-win'; set('vi','✓');
     set('vh',`配息不足額由累積部位自動補齊！期滿總市值 ${fmtW(baseSim.endMkt)}`);
-    set('vp',`配息扣除再投入後若小於還款額，系統每月自動賣出約 ${fmt(repayAccShortfall)} 元累積單位補齊缺口（口袋 0 倒貼），剩餘累積部位繼續按 ${accR.toFixed(1)}% 複利成長。`);
+    set('vp',`配息扣除再投入後若小於還款額，系統每月自動賣出約 ${fmt(repayAccShortfall)} 元累積單位補齊缺口（口袋 0 倒貼），剩餘累積部位繼續按 ${(isCustomRi&&riAccShare>0?riAccRate:accR).toFixed(1)}% 複利成長。`);
   } else if(Math.abs(gap)<0.5){
     vd.className='verd vv-even'; set('vi','⚡'); set('vh','接近損益平衡');
     set('vp',`配息部位殖利率 ${fmtP(DR,1)} 與平衡點 ${fmtP(beYield)} 差距僅 ${fmtP(Math.abs(gap))}，微調即可跨越`);
   } else if(gap>0){
     vd.className='verd vv-win'; set('vi','✓');
     set('vh',`套利可行！${surplusRoute==='cash'?`每月口袋淨剩 ${fmt(monthlyFreeRepay)} 元`:`月結餘 ${fmt(monthlyFreeRepay)} 元全額轉入複利`}`);
-    set('vp',`現金流覆蓋房貸（利息+本金）。${hasAccTrack ? `雙軌累積（${RI>0&&riToAcc>0?`吃 ${riToAcc}% 再投入`:'獨立成長'}）將期滿總市值推升至 ${fmtW(baseSim.endMkt)}。` : `殖利率 ${fmtP(DR,1)} 超過平衡點 ${fmtP(beYield)}。`}${grN?` 寬限期月可動用高達 ${fmt(monthlyFreeGrace)} 元。`:''}`);
+    set('vp',`現金流覆蓋房貸（利息+本金）。${hasAnyAcc ? `雙軌累積（${isCustomRi?`專屬回流 ${riStats.active.map(f=>f.code).join('/')}`:(RI>0&&riToAcc>0?`吃 ${riToAcc}% 再投入`:'獨立成長')}）將期滿總市值推升至 ${fmtW(baseSim.endMkt)}。` : `殖利率 ${fmtP(DR,1)} 超過平衡點 ${fmtP(beYield)}。`}${grN?` 寬限期月可動用高達 ${fmt(monthlyFreeGrace)} 元。`:''}`);
   } else {
     vd.className='verd vv-lose'; set('vi','✗');
     set('vh',`每月現金流需倒貼 ${fmt(Math.abs(monthlyFreeRepay))} 元`);
-    set('vp',`配息${accMode==='withdraw'&&hasAccTrack?'與提領':''}扣除再投入與房貸後仍不足。${divShare>0?`配息部位需達 ${fmtP(beYield)}（目前 ${fmtP(DR,1)}）。`:''}${baseSim.resDepletedYr?`⚠ 備用金於第 ${baseSim.resDepletedYr} 年耗盡。`:`備用金全期足以支撐。`}${hasAccTrack?`累積部位期滿推升總市值至 ${fmtW(baseSim.endMkt)}。`:''}`);
+    set('vp',`配息${accMode==='withdraw'&&hasAnyAcc?'與提領':''}扣除再投入與房貸後仍不足。${divShare>0?`配息部位需達 ${fmtP(beYield)}（目前 ${fmtP(DR,1)}）。`:''}${baseSim.resDepletedYr?`⚠ 備用金於第 ${baseSim.resDepletedYr} 年耗盡。`:`備用金全期足以支撐。`}${hasAnyAcc?`累積部位期滿推升總市值至 ${fmtW(baseSim.endMkt)}。`:''}`);
   }
 
   const beMax = Math.max(20, Math.ceil(Math.max(DR, beYield)/5)*5);
@@ -1772,24 +2003,29 @@ function runDualTrackSim(cfg){
   const {
     LA, mr, n, grN, repN, grPay, fullPay, monthlyLevCost, RI, DR,
     totalInvested, reserveAmt, loanMode, divShare, accShare, accRate = 0,
-    accMode = 'compound', accWithdrawRate = 0, riToAcc = 0, surplusRoute = 'cash',
-    annualFeeRate = 0, divTaxRate = 0, resvRate = 0, initialNavShock = 0
+    accMode = 'compound', accWithdrawRate = 0, riToAcc = 0,
+    reinvestMode = 'portfolio', riDivShare = 1, riAccShare = 0, riDivRate = DR, riAccRate = accRate,
+    surplusRoute = 'cash', annualFeeRate = 0, divTaxRate = 0, resvRate = 0, initialNavShock = 0
   } = cfg;
   const isFin = (loanMode === 'financial');
   const shockScale = initialNavShock > 0 ? Math.max(0, 1 - initialNavShock / 100) : 1;
   let loanBal = LA;
   let divBal = totalInvested * divShare * shockScale;
   let accBal = totalInvested * accShare * shockScale;
+  let riDivBal = 0, riAccBal = 0;
   let resBal = reserveAmt;
   let cumNet = 0, cumPocketNet = 0, totPay = 0, totNet = 0, crossYr = null, resDepletedYr = null;
 
+  const isCustomRi = reinvestMode === 'custom';
   const riRate = (RI || 0) / 100;
   const toAccRatio = Math.max(0, Math.min(1, (riToAcc || 0) / 100));
   const annRate = (DR || 0) / 100;
+  const riAnnRate = (riDivRate || 0) / 100;
   const taxKeep = Math.max(0, 1 - (divTaxRate || 0) / 100);
   const feeMo = (annualFeeRate || 0) / 100 / 12;
   const resvMo = (resvRate || 0) / 100 / 12;
   const mAccGrowth = Math.pow(1 + accRate / 100, 1 / 12) - 1;
+  const mRiAccGrowth = Math.pow(1 + riAccRate / 100, 1 / 12) - 1;
   const mAccW = (accMode === 'withdraw' ? accWithdrawRate : 0) / 100 / 12;
 
   let y1DivSum = 0, y1DivCashNetSum = 0, y1AccWSum = 0, y1RiSum = 0, y1EndAccBal = accBal;
@@ -1807,33 +2043,43 @@ function runDualTrackSim(cfg){
       annPay += curPay;
 
       if(feeMo > 0){
-        divBal = Math.max(0, divBal * (1 - feeMo));
-        accBal = Math.max(0, accBal * (1 - feeMo));
+        const fScale = Math.max(0, 1 - feeMo);
+        divBal *= fScale; accBal *= fScale; riDivBal *= fScale; riAccBal *= fScale;
       }
       if(resvMo > 0 && resBal > 0) resBal *= (1 + resvMo);
 
-      const divCashNet = divBal * annRate / 12 * taxKeep;
+      const divCashNet = (divBal * annRate / 12 + riDivBal * riAnnRate / 12) * taxKeep;
       accBal = Math.max(0, accBal * (1 + mAccGrowth));
+      riAccBal = Math.max(0, riAccBal * (1 + mRiAccGrowth));
 
       const ri = Math.max(0, divCashNet) * riRate;
-      const riToAccAmt = ri * toAccRatio;
-      const riToDivAmt = ri - riToAccAmt;
-
+      const totAccBal = accBal + riAccBal;
       let accWithdraw = 0;
       if(accMode === 'withdraw'){
-        accWithdraw = Math.min(accBal, accBal * mAccW);
+        accWithdraw = Math.min(totAccBal, totAccBal * mAccW);
       } else if(accMode === 'shortfall'){
         const gapNeed = Math.max(0, curPay - (divCashNet - monthlyLevCost - ri));
-        accWithdraw = Math.min(accBal, gapNeed);
+        accWithdraw = Math.min(totAccBal, gapNeed);
       }
-      accBal = Math.max(0, accBal - accWithdraw);
+      if(accWithdraw > 0 && totAccBal > 0){
+        const keep = Math.max(0, 1 - accWithdraw / totAccBal);
+        accBal *= keep; riAccBal *= keep;
+      }
 
       const md = divCashNet + accWithdraw - monthlyLevCost;
       const free = md - ri - curPay;
       annDiv += md; annRi += ri; annFree += free;
 
-      divBal += riToDivAmt;
-      accBal += riToAccAmt;
+      if(ri > 0){
+        if(isCustomRi){
+          riDivBal += ri * riDivShare;
+          riAccBal += ri * riAccShare;
+        } else {
+          const riToAccAmt = ri * toAccRatio;
+          divBal += ri - riToAccAmt;
+          accBal += riToAccAmt;
+        }
+      }
 
       if(free >= 0){
         if(surplusRoute === 'acc'){ accBal += free; }
@@ -1851,14 +2097,16 @@ function runDualTrackSim(cfg){
 
       if(m <= 12){
         y1DivSum += md; y1DivCashNetSum += divCashNet; y1AccWSum += accWithdraw; y1RiSum += ri;
-        if(m === 12) y1EndAccBal = accBal;
+        if(m === 12) y1EndAccBal = accBal + riAccBal;
       }
     }
-    const invBal = divBal + accBal;
+    const totDivBal = divBal + riDivBal;
+    const totAccBal = accBal + riAccBal;
+    const invBal = totDivBal + totAccBal;
     if(crossYr === null && invBal >= loanBal) crossYr = yr;
     cumNet += annFree; totPay += annPay; totNet += annFree;
     rows.push({
-      yr, ms, me, gm, rm, divBal, accBal, invBal, loanBal, endAccBal: accBal,
+      yr, ms, me, gm, rm, divBal: totDivBal, accBal: totAccBal, invBal, loanBal, endAccBal: totAccBal,
       annPay, annDiv, annRi, annFree, cumNet, resBal, uncovered: annUncovered
     });
   }
@@ -1881,9 +2129,8 @@ function runDualTrackSim(cfg){
 }
 
 function renderTableFromSim(sim, meta){
-  const { LA, n, grN, LEV, RI, DR, divShare, accShare, accR, accMode, accW, loanMode, riToAcc, surplusRoute, annualFeeRate, divTaxRate, stressed, dc, nc } = meta;
+  const { LA, n, grN, LEV, RI, DR, divShare, accShare, accR, accMode, accW, loanMode, riToAcc, reinvestMode, riDivRate, riAccRate, riCodes, hasAnyAcc, surplusRoute, annualFeeRate, divTaxRate, stressed, dc, nc } = meta;
   const isFin = (loanMode === 'financial');
-  const hasAccTrack = accShare > 0 || (RI > 0 && riToAcc > 0) || surplusRoute === 'acc';
   const tbody = el('tbl-body'); tbody.innerHTML = '';
   el('th-prep-prin').style.display = isFin ? '' : 'none';
   el('tbl-note').colSpan = isFin ? 11 : 10;
@@ -1892,7 +2139,6 @@ function renderTableFromSim(sim, meta){
     const avgDiv = r.annDiv / 12, avgRi = r.annRi / 12, avgFree = r.annFree / 12;
     const prepPrinTd = isFin ? `<td class="vb" style="font-weight:700">${fmtW((LA / n) * r.me)}</td>` : '';
     const lastRow = sim.rows[sim.rows.length - 1];
-    const gp = r.gm > 0 ? Math.round(r.annPay / 12) : 0;
     let rc = '', tag = '', mpd = '';
     if(r.gm === 12){ rc='tr-grace'; tag='<span class="tag-sm tg-grace">寬限</span>'; mpd=fmt(lastParams.grPay)+' 元'; }
     else if(r.rm === 12){ tag='<span class="tag-sm tg-repay">還款</span>'; mpd=fmt(lastParams.fullPay)+' 元'; }
@@ -1919,11 +2165,16 @@ function renderTableFromSim(sim, meta){
     ${totPrepPrinTd}
   </tr>`);
 
+  const riDesc = (divShare>0 && RI>0)
+    ? (reinvestMode==='custom' && riCodes && riCodes.length
+        ? `每月配息 ${RI}% 專屬買入 [${riCodes.join('+')}]（配息率 ${Number(riDivRate||0).toFixed(1)}% / 累積預期 ${Number(riAccRate||0).toFixed(1)}%）。`
+        : `再投入 ${RI}%（${100-riToAcc}% 滾配息 / ${riToAcc}% 買累積）。`)
+    : '';
   set('tbl-note',[
     stressed ? `【壓力情境】已套用配息縮水 -${dc}%、期初淨值重挫 -${nc}%。` : '',
-    '月可動用 = 月現金收入(配息'+(hasAccTrack?(accMode==='withdraw'?'+累積提領':(accMode==='shortfall'?'+缺口自動補':'')):'')+') − 月還款 − 再投入。',
-    (divShare>0&&RI>0)?`再投入 ${RI}%（${100-riToAcc}% 滾配息 / ${riToAcc}% 買累積）。`:'',
-    hasAccTrack?`累積部位預期年化 ${accR.toFixed(1)}%（${accMode==='withdraw'?`年提領 ${accW.toFixed(1)}%`:(accMode==='shortfall'?'缺口自動補':'複利滾存')}）。`:'',
+    '月可動用 = 月現金收入(配息'+(hasAnyAcc?(accMode==='withdraw'?'+累積提領':(accMode==='shortfall'?'+缺口自動補':'')):'')+') − 月還款 − 再投入。',
+    riDesc,
+    hasAnyAcc?`累積部位按預期報酬複利（${accMode==='withdraw'?`年提領 ${accW.toFixed(1)}%`:(accMode==='shortfall'?'缺口自動補':'複利滾存')}）。`:'',
     surplusRoute!=='cash'?`月正結餘全額自動轉入${surplusRoute==='acc'?'累積型':'配息型'}複利。`:'',
     (annualFeeRate>0||divTaxRate>0)?`已扣除年費率 ${annualFeeRate.toFixed(2)}%${divTaxRate>0?`、配息稅 ${divTaxRate}%`:''}。`:'',
     grN>0?'寬限期只扣利息，不扣本金。':'',
@@ -2033,7 +2284,8 @@ function renderBTSyncedPortfolio(){
   const ri = el('reinvest') ? (+el('reinvest').value || 0) : 0;
   const riToAcc = el('reinvestToAcc') ? (+el('reinvestToAcc').value || 0) : 0;
   const sRoute = el('surplusRoute') ? el('surplusRoute').value : 'cash';
-  const showZeroAcc = (ri > 0 && riToAcc > 0) || sRoute === 'acc';
+  const isCustomRi = reinvestMode === 'custom' && ri > 0;
+  const showZeroAcc = (!isCustomRi && ri > 0 && riToAcc > 0) || sRoute === 'acc';
   const active = selectedFunds.filter(f => (Number(f.weight)||0) > 0);
   const inflowZeroAcc = showZeroAcc ? selectedFunds.filter(f => (Number(f.weight)||0) === 0 && !(getFundMeta(f.code).ey > 0)) : [];
   if(!active.length){
@@ -2041,20 +2293,31 @@ function renderBTSyncedPortfolio(){
     return;
   }
   const wSum = active.reduce((a,b) => a + Number(b.weight), 0) || 1;
-  const listToShow = active.concat(inflowZeroAcc);
-  wrap.innerHTML = listToShow.map(item => {
+  const mkChip = (item, pctStr, badgeStyle) => {
     const fObj = fundDB.funds[item.code] || DEFAULT_FUND_DB.funds[item.code];
     const m = getFundMeta(item.code);
     const hasReal = !!(fObj && fObj.months && fObj.months.length);
-    const w = Number(item.weight) || 0;
-    const pctStr = w > 0 ? (Math.round(w / wSum * 1000) / 10) + '%' : '0%(吃回流)';
     const tag = m.ey > 0 ? `均息 ${m.ey.toFixed(1)}%` : '不配息';
-    return `<div class="fav-chip active" style="cursor:default" title="${esc(m.name)}">
+    return `<div class="fav-chip active" style="cursor:default;${badgeStyle||''}" title="${esc(m.name)}">
       <span class="fav-chip-code">${esc(item.code)}</span>
       <span>${esc(shortFundName(m.name))}</span>
       <span class="fav-chip-meta">${pctStr} · ${esc(tag)} · ${hasReal?'實測':'推估'}</span>
     </div>`;
+  };
+  let html = active.concat(inflowZeroAcc).map(item => {
+    const w = Number(item.weight) || 0;
+    const pctStr = w > 0 ? (Math.round(w / wSum * 1000) / 10) + '%' : '0%(吃回流)';
+    return mkChip(item, pctStr);
   }).join('');
+  if(isCustomRi){
+    const riAct = reinvestFunds.filter(f => (Number(f.weight)||0) > 0);
+    const riSum = riAct.reduce((a,b) => a + Number(b.weight), 0) || 1;
+    if(riAct.length){
+      html += `<span style="font-size:.7rem;font-weight:800;color:var(--blue);align-self:center;margin:0 4px">→ 回流${ri}%專屬：</span>`;
+      html += riAct.map(item => mkChip(item, (Math.round(Number(item.weight)/riSum*1000)/10)+'%', 'border-color:rgba(29,95,212,.4);background:rgba(29,95,212,.06)')).join('');
+    }
+  }
+  wrap.innerHTML = html;
 }
 
 function removeFund(idx){
@@ -2084,9 +2347,12 @@ function equalizeWeights(){
 function refreshFundCatalogUI(syncRate){
   populateTypeFilters();
   renderP1FundOptions();
+  renderRiFundOptions();
   renderP1FavChips();
+  renderRiFavChips();
   updateP1StarBtn();
   renderP1Portfolio(!!syncRate);
+  renderRiPortfolio(!!syncRate);
   const catCnt = Object.keys(getCatalogMap()).length;
   const realCnt = Object.keys(fundDB.funds || {}).length;
   set('bt-src-badge', `✓ 支援富邦全標的 ${catCnt} 檔（實測 ${realCnt} 檔）`);
@@ -2222,11 +2488,16 @@ function runBacktest(){
   const wSum = activeFunds.reduce((a,b)=>a + Number(b.weight), 0);
   if(!activeFunds.length || wSum <= 0){ btData = []; return; }
 
+  const isCustomRi = p.reinvestMode === 'custom' && p.RI > 0;
+  const activeRiFunds = isCustomRi ? reinvestFunds.filter(f => (Number(f.weight) || 0) > 0) : [];
+  const riWSum = activeRiFunds.reduce((a,b)=>a + Number(b.weight), 0);
+  const useCustomRi = isCustomRi && activeRiFunds.length > 0 && riWSum > 0;
+
   const toAccRatio = Math.max(0, Math.min(1, (p.riToAcc || 0) / 100));
   const sRoute = p.surplusRoute || 'cash';
-  const needZeroAcc = (p.RI > 0 && toAccRatio > 0) || sRoute === 'acc';
+  const needZeroAcc = (!useCustomRi && p.RI > 0 && toAccRatio > 0) || sRoute === 'acc';
   const inflowZeroAcc = needZeroAcc ? selectedFunds.filter(f => (Number(f.weight)||0) === 0 && !(getFundMeta(f.code).ey > 0)) : [];
-  const allFundsForBT = activeFunds.concat(inflowZeroAcc);
+  const allMainForBT = activeFunds.concat(inflowZeroAcc);
 
   const startYear = parseInt(btStartYm.slice(0, 4), 10);
   const crashObj = CRASH_TOP10.find(c => c.ym === btStartYm) || { title: '歷史壓力起點' };
@@ -2237,25 +2508,38 @@ function runBacktest(){
   let loanBal = p.LA, resBal = p.reserveAmt, cumDiv = 0;
   let resDepletedYr = null, marginCallYr = null, minMargin = Infinity;
 
-  const holdings = allFundsForBT.map(f => {
+  const holdings = allMainForBT.map(f => {
     const ratio = (Number(f.weight) || 0) / wSum;
     const seq = buildFund240Months(f.code, btStartYm);
     const initAmt = p.totalInvested * ratio;
     const initUnits = (ratio > 0 && seq[0].nav > 0) ? initAmt / seq[0].nav : 0;
     const isAcc = !(getFundMeta(f.code).ey > 0);
-    return { code: f.code, ratio, seq, units: initUnits, isAcc };
+    return { code: f.code, pool: 'main', ratio, riRatio: 0, seq, units: initUnits, isAcc };
   });
+  if(useCustomRi){
+    activeRiFunds.forEach(f => {
+      const seq = buildFund240Months(f.code, btStartYm);
+      const isAcc = !(getFundMeta(f.code).ey > 0);
+      holdings.push({ code: f.code, pool: 'reinvest', ratio: 0, riRatio: Number(f.weight) / riWSum, seq, units: 0, isAcc });
+    });
+  }
   const accMonthlyWRate = (p.accMode === 'withdraw' && p.accWithdrawRate > 0) ? (p.accWithdrawRate / 100 / 12) : 0;
 
   const routeBuy = (amount, preferAcc, mIdx) => {
     if(amount <= 0) return;
-    let pool = holdings.filter(h => h.isAcc === preferAcc && (h.ratio > 0 || preferAcc));
-    if(!pool.length) pool = holdings.filter(h => h.ratio > 0);
+    let pool = holdings.filter(h => h.pool === 'main' && h.isAcc === preferAcc && (h.ratio > 0 || preferAcc));
+    if(!pool.length) pool = holdings.filter(h => h.pool === 'main' && h.ratio > 0);
     if(!pool.length) pool = holdings;
     const wTot = pool.reduce((s, h) => s + (h.ratio > 0 ? h.ratio : 1), 0) || 1;
     pool.forEach(h => {
       const share = (h.ratio > 0 ? h.ratio : 1) / wTot;
       if(h.seq[mIdx].nav > 0) h.units += (amount * share) / h.seq[mIdx].nav;
+    });
+  };
+  const routeCustomRiBuy = (amount, mIdx) => {
+    if(amount <= 0) return;
+    holdings.filter(h => h.pool === 'reinvest').forEach(h => {
+      if(h.seq[mIdx].nav > 0) h.units += (amount * h.riRatio) / h.seq[mIdx].nav;
     });
   };
   const calcTotalMkt = mIdx => holdings.reduce((sum, h) => sum + h.units * h.seq[mIdx].nav, 0);
@@ -2314,8 +2598,12 @@ function runBacktest(){
       cumDiv += cashDiv;
 
       if(ri > 0){
-        routeBuy(ri * (1 - toAccRatio), false, m);
-        routeBuy(ri * toAccRatio, true, m);
+        if(useCustomRi){
+          routeCustomRiBuy(ri, m);
+        } else {
+          routeBuy(ri * (1 - toAccRatio), false, m);
+          routeBuy(ri * toAccRatio, true, m);
+        }
       }
 
       const free = md - ri - curPay;
