@@ -125,15 +125,8 @@
         transition: background 0.3s ease, color 0.3s ease;
     }
 
-    .tool-btn.overview {
-        background: linear-gradient(135deg, #fffdf7 0%, #fef7e6 100%);
-        border-color: rgba(180, 120, 10, 0.22);
-    }
-    .tool-btn.overview:hover { border-color: rgba(180, 120, 10, 0.45); }
-    .tool-btn.overview .btn-icon {
-        background: linear-gradient(135deg, rgba(217, 119, 6, 0.16), rgba(124, 58, 237, 0.14));
-        color: #b45309;
-    }
+    .tool-btn.overview:hover { border-color: rgba(51, 65, 85, 0.2); }
+    .tool-btn.overview .btn-icon { background: rgba(51, 65, 85, 0.08); color: #334155; }
     
     .tool-btn.calc:hover { border-color: rgba(5, 150, 105, 0.2); }
     .tool-btn.calc .btn-icon { background: rgba(5, 150, 105, 0.08); color: #059669; }
@@ -211,31 +204,18 @@
         align-items: center;
         gap: 8px;
     }
-    .ov-btn {
-        border: 1px solid rgba(255, 255, 255, 0.18);
-        background: rgba(255, 255, 255, 0.08);
+    .ov-btn.close {
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        background: rgba(255, 255, 255, 0.1);
         color: #f1f5f9;
         border-radius: 9px;
-        padding: 6px 12px;
+        padding: 6px 14px;
         font-size: 0.78rem;
         font-weight: 700;
         cursor: pointer;
-        text-decoration: none;
         transition: background 0.15s;
     }
-    .ov-btn:hover { background: rgba(255, 255, 255, 0.18); }
-    .ov-btn.primary {
-        background: #059669;
-        border-color: #059669;
-        color: #fff;
-    }
-    .ov-btn.primary:hover { background: #047857; }
-    .ov-btn.close {
-        background: rgba(239, 68, 68, 0.18);
-        border-color: rgba(239, 68, 68, 0.35);
-        color: #fecaca;
-    }
-    .ov-btn.close:hover { background: rgba(239, 68, 68, 0.35); color: #fff; }
+    .ov-btn.close:hover { background: rgba(255, 255, 255, 0.22); color: #fff; }
     .overview-body {
         padding: 12px;
         overflow: auto;
@@ -246,23 +226,11 @@
     }
     .overview-body img {
         max-width: 100%;
-        max-height: calc(94vh - 82px);
+        max-height: calc(94vh - 76px);
         width: auto;
         height: auto;
         border-radius: 10px;
         box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
-        cursor: zoom-in;
-        transition: transform 0.2s ease;
-    }
-    .overview-body.zoomed {
-        align-items: flex-start;
-        justify-content: flex-start;
-    }
-    .overview-body.zoomed img {
-        max-width: none;
-        max-height: none;
-        width: 145%;
-        cursor: zoom-out;
     }
 </style>
 </head>
@@ -358,15 +326,11 @@
     <div class="overview-modal" id="overviewModal" role="dialog" aria-modal="true" aria-labelledby="overviewModalTitle" onclick="if(event.target===this) closeOverviewModal()">
         <div class="overview-box">
             <div class="overview-bar">
-                <div class="overview-title" id="overviewModalTitle">🏆 財務全貌｜從現金流到財務自由的完整布局</div>
-                <div class="overview-actions">
-                    <button type="button" class="ov-btn" id="btn-overview-zoom" onclick="toggleOverviewZoom()">🔍 放大檢視</button>
-                    <a href="calculator.html" class="ov-btn primary">進入試算器 →</a>
-                    <button type="button" class="ov-btn close" id="btn-overview-close" onclick="closeOverviewModal()">✕ 關閉</button>
-                </div>
+                <div class="overview-title" id="overviewModalTitle">財務全貌｜從現金流到財務自由的完整布局</div>
+                <button type="button" class="ov-btn close" id="btn-overview-close" onclick="closeOverviewModal()">✕ 關閉</button>
             </div>
             <div class="overview-body" id="overviewBody">
-                <img src="assets/financial-overview.jpg" alt="財務全貌：從現金流到財務自由的完整布局（Step 1 收入管理 → Step 2 儲蓄策略 → Step 3 投資配置 → Step 4 被動收入 → Step 5 財務自由）" onclick="toggleOverviewZoom()">
+                <img src="assets/financial-overview.jpg" alt="財務全貌：從現金流到財務自由的完整布局">
             </div>
         </div>
     </div>
@@ -374,10 +338,6 @@
     <script>
         function openOverviewModal() {
             const modal = document.getElementById('overviewModal');
-            const body = document.getElementById('overviewBody');
-            const zoomBtn = document.getElementById('btn-overview-zoom');
-            if (body) body.classList.remove('zoomed');
-            if (zoomBtn) zoomBtn.textContent = '🔍 放大檢視';
             if (modal) modal.classList.add('open');
             document.body.style.overflow = 'hidden';
         }
@@ -385,13 +345,6 @@
             const modal = document.getElementById('overviewModal');
             if (modal) modal.classList.remove('open');
             document.body.style.overflow = '';
-        }
-        function toggleOverviewZoom() {
-            const body = document.getElementById('overviewBody');
-            const zoomBtn = document.getElementById('btn-overview-zoom');
-            if (!body) return;
-            const zoomed = body.classList.toggle('zoomed');
-            if (zoomBtn) zoomBtn.textContent = zoomed ? '↩ 符合視窗' : '🔍 放大檢視';
         }
         document.addEventListener('keydown', function(e) {
             if (e.key === 'Escape') closeOverviewModal();
