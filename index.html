@@ -100,11 +100,14 @@
     .tool-btn {
         display: flex;
         align-items: center;
+        width: 100%;
         padding: 20px;
         background: #ffffff;
         border-radius: 20px;
         text-decoration: none;
         color: var(--text-dark);
+        font-family: inherit;
+        cursor: pointer;
         transition: all 0.3s ease;
         box-shadow: 0 4px 12px rgba(0,0,0,0.03);
         border: 1.5px solid transparent;
@@ -121,6 +124,16 @@
         flex-shrink: 0;
         transition: background 0.3s ease, color 0.3s ease;
     }
+
+    .tool-btn.overview {
+        background: linear-gradient(135deg, #fffdf7 0%, #fef7e6 100%);
+        border-color: rgba(180, 120, 10, 0.22);
+    }
+    .tool-btn.overview:hover { border-color: rgba(180, 120, 10, 0.45); }
+    .tool-btn.overview .btn-icon {
+        background: linear-gradient(135deg, rgba(217, 119, 6, 0.16), rgba(124, 58, 237, 0.14));
+        color: #b45309;
+    }
     
     .tool-btn.calc:hover { border-color: rgba(5, 150, 105, 0.2); }
     .tool-btn.calc .btn-icon { background: rgba(5, 150, 105, 0.08); color: #059669; }
@@ -135,7 +148,7 @@
     .tool-btn.crm .btn-icon { background: rgba(139, 92, 246, 0.08); color: #8b5cf6; }
 
     .btn-text {
-        display: flex; flex-direction: column; text-align: left;
+        display: flex; flex-direction: column; text-align: left; flex: 1;
     }
     .btn-title { font-size: 1rem; font-weight: 800; color: #1e293b; }
     .btn-sub { font-size: 0.75rem; font-weight: 600; color: #94a3b8; margin-top: 4px; }
@@ -145,6 +158,111 @@
         font-size: 0.75rem;
         color: #94a3b8;
         font-weight: 500;
+    }
+
+    /* ══ 輔銷簡報燈箱 Modal ══ */
+    .overview-modal {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.92);
+        z-index: 10000;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        opacity: 1;
+        transform: translateZ(0);
+    }
+    .overview-modal.open { display: flex; }
+    .overview-box {
+        background: #0f172a;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 18px;
+        max-width: 1180px;
+        width: 100%;
+        max-height: 94vh;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        position: relative;
+        z-index: 1;
+        box-shadow: 0 28px 64px rgba(0, 0, 0, 0.55);
+    }
+    .overview-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 12px 18px;
+        background: rgba(30, 41, 59, 0.96);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        flex-wrap: wrap;
+    }
+    .overview-title {
+        font-size: 0.92rem;
+        font-weight: 800;
+        color: #f8fafc;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .overview-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .ov-btn {
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        background: rgba(255, 255, 255, 0.08);
+        color: #f1f5f9;
+        border-radius: 9px;
+        padding: 6px 12px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        cursor: pointer;
+        text-decoration: none;
+        transition: background 0.15s;
+    }
+    .ov-btn:hover { background: rgba(255, 255, 255, 0.18); }
+    .ov-btn.primary {
+        background: #059669;
+        border-color: #059669;
+        color: #fff;
+    }
+    .ov-btn.primary:hover { background: #047857; }
+    .ov-btn.close {
+        background: rgba(239, 68, 68, 0.18);
+        border-color: rgba(239, 68, 68, 0.35);
+        color: #fecaca;
+    }
+    .ov-btn.close:hover { background: rgba(239, 68, 68, 0.35); color: #fff; }
+    .overview-body {
+        padding: 12px;
+        overflow: auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #0b1120;
+    }
+    .overview-body img {
+        max-width: 100%;
+        max-height: calc(94vh - 82px);
+        width: auto;
+        height: auto;
+        border-radius: 10px;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+        cursor: zoom-in;
+        transition: transform 0.2s ease;
+    }
+    .overview-body.zoomed {
+        align-items: flex-start;
+        justify-content: flex-start;
+    }
+    .overview-body.zoomed img {
+        max-width: none;
+        max-height: none;
+        width: 145%;
+        cursor: zoom-out;
     }
 </style>
 </head>
@@ -168,6 +286,20 @@
         </div>
 
         <div class="btn-group">
+            <button type="button" class="tool-btn overview" id="btn-financial-overview" onclick="openOverviewModal()">
+                <div class="btn-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 20h18"></path>
+                        <path d="M5 16v-4h4v-4h4V4h6"></path>
+                        <path d="M16 4l3 3-3 3"></path>
+                    </svg>
+                </div>
+                <div class="btn-text">
+                    <span class="btn-title">財務全貌的格局</span>
+                    <span class="btn-sub">從現金流到財務自由 · 輔銷簡報圖</span>
+                </div>
+            </button>
+
             <a href="calculator.html" class="tool-btn calc">
                 <div class="btn-icon">
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
@@ -221,6 +353,50 @@
             專屬理財規劃與試算系統 · 僅供團隊內部使用
         </div>
     </div>
+
+    <!-- 財務全貌輔銷簡報燈箱 -->
+    <div class="overview-modal" id="overviewModal" role="dialog" aria-modal="true" aria-labelledby="overviewModalTitle" onclick="if(event.target===this) closeOverviewModal()">
+        <div class="overview-box">
+            <div class="overview-bar">
+                <div class="overview-title" id="overviewModalTitle">🏆 財務全貌｜從現金流到財務自由的完整布局</div>
+                <div class="overview-actions">
+                    <button type="button" class="ov-btn" id="btn-overview-zoom" onclick="toggleOverviewZoom()">🔍 放大檢視</button>
+                    <a href="calculator.html" class="ov-btn primary">進入試算器 →</a>
+                    <button type="button" class="ov-btn close" id="btn-overview-close" onclick="closeOverviewModal()">✕ 關閉</button>
+                </div>
+            </div>
+            <div class="overview-body" id="overviewBody">
+                <img src="assets/financial-overview.jpg" alt="財務全貌：從現金流到財務自由的完整布局（Step 1 收入管理 → Step 2 儲蓄策略 → Step 3 投資配置 → Step 4 被動收入 → Step 5 財務自由）" onclick="toggleOverviewZoom()">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openOverviewModal() {
+            const modal = document.getElementById('overviewModal');
+            const body = document.getElementById('overviewBody');
+            const zoomBtn = document.getElementById('btn-overview-zoom');
+            if (body) body.classList.remove('zoomed');
+            if (zoomBtn) zoomBtn.textContent = '🔍 放大檢視';
+            if (modal) modal.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeOverviewModal() {
+            const modal = document.getElementById('overviewModal');
+            if (modal) modal.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+        function toggleOverviewZoom() {
+            const body = document.getElementById('overviewBody');
+            const zoomBtn = document.getElementById('btn-overview-zoom');
+            if (!body) return;
+            const zoomed = body.classList.toggle('zoomed');
+            if (zoomBtn) zoomBtn.textContent = zoomed ? '↩ 符合視窗' : '🔍 放大檢視';
+        }
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeOverviewModal();
+        });
+    </script>
 
 </body>
 </html>
