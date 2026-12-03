@@ -348,6 +348,17 @@ tfoot td{padding:9px 12px;font-size:.73rem;color:var(--txt3);font-style:italic;b
 .adv-details[open] summary{margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--border);color:var(--blue)}
 .route-bar{background:rgba(0,138,94,.05);border:1px solid rgba(0,138,94,.2);border-radius:10px;padding:10px 12px;margin-top:8px;margin-bottom:4px}
 .route-pills{display:flex;gap:5px;margin-top:6px;flex-wrap:wrap}
+
+.preset-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:6px}
+@media(max-width:860px){.preset-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.preset-grid{grid-template-columns:1fr}}
+.preset-card{text-align:left;background:var(--bg2);border:1.5px solid var(--border2);border-radius:12px;padding:10px 12px;cursor:pointer;transition:all .16s;display:flex;flex-direction:column;gap:4px}
+.preset-card:hover{border-color:var(--blue);background:var(--bdim);transform:translateY(-1px)}
+.preset-card.active{border-color:var(--green);background:rgba(0,138,94,.07);box-shadow:0 3px 10px rgba(0,138,94,.1)}
+.preset-top{display:flex;align-items:center;gap:6px;font-size:.82rem;font-weight:800;color:var(--txt)}
+.preset-card.active .preset-top{color:var(--green)}
+.preset-desc{font-size:.67rem;color:var(--txt2);line-height:1.4}
+.simple-pill-note{margin-top:6px;padding:7px 10px;border-radius:8px;background:rgba(29,95,212,.06);border:1px solid rgba(29,95,212,.16);font-size:.71rem;font-weight:700;color:var(--blue);line-height:1.45}
 </style>
 </head>
 <body>
@@ -436,45 +447,56 @@ tfoot td{padding:9px 12px;font-size:.73rem;color:var(--txt3);font-style:italic;b
 <!-- PAGE 1: 投資設定 -->
 <div class="page" id="page1">
 <div class="page-inner">
+
+  <!-- 🎯 快速選擇客戶方案（新手 / 簡化入口） -->
+  <div class="card" style="margin-bottom:14px;padding:14px 16px;background:linear-gradient(135deg,rgba(29,95,212,.03),rgba(0,138,94,.04))">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+      <div style="font-size:.86rem;font-weight:900;color:var(--txt)">🎯 不知道從哪調起？先點一個最符合客戶需求的情境</div>
+      <span style="font-size:.66rem;color:var(--txt3);font-weight:600">套用後仍可隨時微調數字或標的</span>
+    </div>
+    <div class="preset-grid">
+      <button type="button" class="preset-card" id="preset-steady" onclick="applyClientPreset('steady')">
+        <div class="preset-top">💵 月領配息繳房貸</div>
+        <div class="preset-desc">本金買穩健月配息，90% 息收拿來繳房貸、10% 滾回原基金</div>
+      </button>
+      <button type="button" class="preset-card" id="preset-mother_child" onclick="applyClientPreset('mother_child')">
+        <div class="preset-top">🌱 領息養成長股</div>
+        <div class="preset-desc">本金穩穩領配息繳貸，每月拿出 10% 息收定期買進台/美股成長型</div>
+      </button>
+      <button type="button" class="preset-card" id="preset-dual_shortfall" onclick="applyClientPreset('dual_shortfall')">
+        <div class="preset-top">⚖ 股債雙軌（自動補）</div>
+        <div class="preset-desc">配息＋成長各半，平常各滾各的；只有息不夠繳貸才自動賣一點補足</div>
+      </button>
+      <button type="button" class="preset-card" id="preset-pure_growth" onclick="applyClientPreset('pure_growth')">
+        <div class="preset-top">📈 純成長複利滾大</div>
+        <div class="preset-desc">全買不配息成長基金，自動補缺口或純複利，看第幾年市值超越貸款</div>
+      </button>
+    </div>
+  </div>
+
+  <!-- STEP 1: 挑選標的與比例 -->
   <div class="card">
     <div class="ch">
       <div class="ci ci-b"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1d5fd4" stroke-width="2.2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
       <div>
-        <div class="ct">富邦人壽投資標的與配置比例</div>
-        <div class="cs">收錄富邦人壽全系列可配置標的；配息率採往前 10 次配息平均，不配息標的直接參與模擬且不稀釋殖利率</div>
+        <div class="ct">1. 挑選投資標的與比例</div>
+        <div class="cs">配息率依各標的近 10 次平均自動帶入；不配息標的獨立計算，不稀釋配息率</div>
       </div>
       <div class="bt-src-badge" id="p1-catalog-badge">載入富邦全標的...</div>
     </div>
 
     <div class="fav-section">
       <div class="fav-head">
-        <div class="fav-title">★ 我的常用標的（點擊加入 / 切換下方配置組合）</div>
+        <div class="fav-title">★ 我的常用標的（點一下即可加入 / 取消）</div>
         <div class="fav-actions">
-          <button type="button" class="btn-xs green" onclick="applyFavPortfolio()">一鍵帶入常用組合（均分）</button>
-          <button type="button" class="btn-xs" onclick="resetFavFunds()">↺ 重設預設 (JFP11/MLE24/ACE17/DSE11)</button>
+          <button type="button" class="btn-xs green" onclick="applyFavPortfolio()">全部均分加入</button>
+          <button type="button" class="btn-xs" onclick="resetFavFunds()">↺ 重設預設</button>
         </div>
       </div>
       <div class="fav-chips" id="p1-fav-chips"></div>
     </div>
 
-    <div class="sec-title">搜尋全部富邦人壽可配置標的並加入配置</div>
-    <div class="p1-picker">
-      <input type="text" id="p1-fund-search" placeholder="搜尋代碼、A碼或中文名稱（如 ACE17、DSE11、安聯）..." oninput="renderP1FundOptions()">
-      <select id="p1-fund-type" onchange="renderP1FundOptions()">
-        <option value="">全部標的類型</option>
-      </select>
-      <select id="p1-fund-select" onchange="onP1FundSelectChange()"></select>
-      <button type="button" class="btn-star" id="p1-star-btn" onclick="toggleP1SelectedFav()" title="加入或移出常用標的">☆ 設為常用</button>
-      <button type="button" class="bt-btn-add" onclick="addP1SelectedFund()">＋ 加入配置</button>
-    </div>
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px">
-      <label class="p1-chk"><input type="checkbox" id="p1-div-only" onchange="renderP1FundOptions()"> 僅顯示有配息標的</label>
-      <span class="hint" style="margin-top:0" id="p1-match-count">共 0 檔符合條件</span>
-    </div>
-
-    <div class="fund-info-card" id="p1-fund-info" style="margin-bottom:12px"></div>
-
-    <div class="sec-title">目前試算標的與比例設定（輸入各標的 %；欲以配息養累積標的，可將累積型設為 0%）</div>
+    <div class="sec-title">目前已選標的與投入比例</div>
     <div class="bt-funds-grid" id="p1-portfolio-grid"></div>
     <div class="bt-w-bar" style="margin-bottom:0;flex-wrap:wrap;gap:8px">
       <span id="p1-w-sum">總配置比例：100%</span>
@@ -483,121 +505,153 @@ tfoot td{padding:9px 12px;font-size:.73rem;color:var(--txt3);font-style:italic;b
         <button type="button" class="bt-w-btn" onclick="equalizeWeights()">一鍵均分比例</button>
       </div>
     </div>
+
+    <details class="adv-details" id="p1-search-details" style="margin-top:12px">
+      <summary>
+        <span>🔍 從富邦全系列（601 檔）搜尋更多標的加入</span>
+        <span style="font-size:.66rem;color:var(--txt3)">點擊展開搜尋 ▾</span>
+      </summary>
+      <div class="p1-picker">
+        <input type="text" id="p1-fund-search" placeholder="搜尋代碼、A碼或中文名稱（如 ACE17、DSE11、安聯）..." oninput="renderP1FundOptions()">
+        <select id="p1-fund-type" onchange="renderP1FundOptions()">
+          <option value="">全部標的類型</option>
+        </select>
+        <select id="p1-fund-select" onchange="onP1FundSelectChange()"></select>
+        <button type="button" class="btn-star" id="p1-star-btn" onclick="toggleP1SelectedFav()" title="加入或移出常用標的">☆ 設為常用</button>
+        <button type="button" class="bt-btn-add" onclick="addP1SelectedFund()">＋ 加入配置</button>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px">
+        <label class="p1-chk"><input type="checkbox" id="p1-div-only" onchange="renderP1FundOptions()"> 僅顯示有配息標的</label>
+        <span class="hint" style="margin-top:0" id="p1-match-count">共 0 檔符合條件</span>
+      </div>
+      <div class="fund-info-card" id="p1-fund-info" style="margin-bottom:0"></div>
+    </details>
   </div>
 
+  <!-- STEP 2 & 3 -->
   <div class="two-col">
     <div class="card">
       <div class="ch">
         <div class="ci ci-g"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#008a5e" stroke-width="2.2"><polyline points="22,7 13.5,15.5 8.5,10.5 2,17"/><polyline points="16,7 22,7 22,13"/></svg></div>
-        <div><div class="ct">投資配置</div><div class="cs">資金 · 殖利率 · 備用金 · 雙向回流 · 累積策略</div></div>
+        <div><div class="ct">2. 本金怎麼投 · 配息怎麼用</div><div class="cs">設定金額、預留備用金與每月息收去向</div></div>
       </div>
-      <!-- 預設金額與房貸相同（1000萬元） -->
-      <div class="fg"><div class="fl2">投資配息資金</div><div class="iw"><input type="number" id="invAmt" value="1000" min="0" max="100000" step="10" oninput="onInvChange()"><span class="sx">萬元</span></div><div class="hint">預設與房貸金額相同，可自由調整為自有資金或增貸撥款</div></div>
-      <div class="fg"><div class="fl2">投資手續費</div><div class="rr"><input type="range" id="feeRate" min="0" max="5" step="0.1" value="1.5" oninput="calc()"><div class="rv" id="l-fee">1.5%</div></div><div class="hint">從總資金一次性扣除，影響實際投入本金</div></div>
+
+      <div class="fg"><div class="fl2">準備投入總金額</div><div class="iw"><input type="number" id="invAmt" value="1000" min="0" max="100000" step="10" oninput="onInvChange()"><span class="sx">萬元</span></div><div class="hint">預設與貸款同額，可依自備款或增貸金額調整</div></div>
+
+      <div class="fg"><div class="fl2">預留多少％當安全備用金</div><div class="rr"><input type="range" id="resv" min="0" max="60" step="1" value="15" oninput="onResvChange()"><div class="rv" id="l-resv">15%</div></div></div>
+      <div class="resbar">
+        <div class="rb-h"><span>資金分配</span><span id="rb-detail" style="color:var(--txt3)">—</span></div>
+        <div class="rb-t"><div class="rb-i" id="rb-i" style="width:83.5%"></div><div class="rb-r" id="rb-r" style="width:15%"></div><div style="height:100%;background:var(--red);transition:width .4s" id="rb-f"></div></div>
+        <div class="rb-s"><span><span class="dot" style="background:var(--green)"></span><span id="rb-il">—</span></span><span><span class="dot" style="background:var(--gold)"></span><span id="rb-rl">—</span></span><span><span class="dot" style="background:var(--red)"></span><span id="rb-fl">手續費 —</span></span></div>
+      </div>
+
       <div class="fg" id="fg-drate">
-        <div class="fl2">配息型年化殖利率 <span id="drate-share-badge" style="font-size:.63rem;color:var(--green);font-weight:700">佔配置 100%</span></div>
+        <div class="fl2">預估年配息殖利率 <span id="drate-share-badge" style="font-size:.63rem;color:var(--green);font-weight:700">佔配置 100%</span></div>
         <div class="rr"><input type="range" id="dRate" min="0" max="25" step="0.1" value="10" oninput="onManualDRate()"><div class="rv" id="l-dr">10.0%</div></div>
-        <div class="hint" id="drate-hint">僅套用於配息型部位；不配息標的不會稀釋此殖利率</div>
+        <div class="hint" id="drate-hint">已依配息標的自動代入；不配息標的不會拉低此數字</div>
       </div>
 
       <div id="acc-config-box" style="display:none;background:linear-gradient(135deg,rgba(29,95,212,.05),rgba(0,138,94,.04));border:1.5px solid rgba(29,95,212,.22);border-radius:11px;padding:12px 13px;margin-bottom:13px">
         <div class="fl2" style="color:var(--blue);margin-bottom:8px">
-          <span>📈 累積型標的設定（無配息 · 淨值複利成長）</span>
+          <span>📈 成長型（不配息）部位怎麼處理？</span>
           <span id="acc-share-badge" style="font-weight:800">佔配置 25%</span>
         </div>
         <div class="fg" style="margin-bottom:10px">
-          <div class="fl2">累積型預期年化報酬率 <span id="acc-ref-note" style="font-size:.62rem;color:var(--txt3);text-transform:none"></span></div>
+          <div class="fl2">預估年化漲幅（複利速度） <span id="acc-ref-note" style="font-size:.62rem;color:var(--txt3);text-transform:none"></span></div>
           <div class="rr"><input type="range" id="accRate" min="0" max="25" step="0.5" value="12" oninput="onManualAccRate()"><div class="rv" id="l-accr">12.0%</div></div>
         </div>
-        <div class="fl2" style="margin-bottom:6px">累積型現金流運用方式</div>
+        <div class="fl2" style="margin-bottom:6px">房貸繳款怎麼搭配這筆錢？</div>
         <div class="loan-mode-toggle" style="margin-bottom:8px">
-          <button type="button" class="lm-btn active" id="btn-acc-compound" onclick="setAccMode('compound')">複利滾存<br><span style="font-size:.58rem;opacity:.75">不賣出 · 淨值滾大</span></button>
-          <button type="button" class="lm-btn financial" id="btn-acc-withdraw" onclick="setAccMode('withdraw')">定期提領<br><span style="font-size:.58rem;opacity:.75">固定年提領繳貸</span></button>
-          <button type="button" class="lm-btn" id="btn-acc-shortfall" onclick="setAccMode('shortfall')">缺口自動補<br><span style="font-size:.58rem;opacity:.75">不夠才贖回補足</span></button>
+          <button type="button" class="lm-btn active" id="btn-acc-compound" onclick="setAccMode('compound')">放著一直長大<br><span style="font-size:.58rem;opacity:.75">複利滾存不賣出</span></button>
+          <button type="button" class="lm-btn financial" id="btn-acc-withdraw" onclick="setAccMode('withdraw')">每年固定領 %<br><span style="font-size:.58rem;opacity:.75">定期提領繳房貸</span></button>
+          <button type="button" class="lm-btn" id="btn-acc-shortfall" onclick="setAccMode('shortfall')">不夠才自動賣<br><span style="font-size:.58rem;opacity:.75">缺口自動補 0倒貼</span></button>
         </div>
         <div id="acc-withdraw-wrap" style="display:none">
           <div class="fg" style="margin-bottom:0">
-            <div class="fl2">累積型年化提領比例</div>
+            <div class="fl2">每年提領賣出比例</div>
             <div class="rr"><input type="range" id="accWithdrawRate" min="1" max="20" step="0.5" value="8" oninput="calc()"><div class="rv" id="l-accw">8.0%</div></div>
-            <div class="hint" id="acc-withdraw-hint">每月自累積型部位賣出部分單位轉為現金流，剩餘本金繼續複利</div>
+            <div class="hint" id="acc-withdraw-hint">每月賣出部分單位轉為現金繳貸，剩餘繼續複利</div>
           </div>
         </div>
-        <div id="acc-shortfall-hint" class="hint" style="display:none;margin-top:2px;color:var(--blue)">配息足夠繳貸時完全不動用累積型；若現金流不足，自動贖回累積部位補足缺口（做到 0 元自掏腰包），剩餘全數複利。</div>
-        <div id="acc-compound-hint" class="hint" style="margin-top:2px">累積型部位不主動賣出，專注淨值複利成長，並於總覽與試算表呈現總資產增值。</div>
+        <div id="acc-shortfall-hint" class="hint" style="display:none;margin-top:2px;color:var(--blue)">配息夠還房貸時完全不賣；一旦出現缺口才自動贖回剛好的金額補齊。</div>
+        <div id="acc-compound-hint" class="hint" style="margin-top:2px">完全不主動賣出，讓成長部位專心複利滾大。</div>
       </div>
 
-      <div class="fg"><div class="fl2">備用金比例</div><div class="rr"><input type="range" id="resv" min="0" max="60" step="1" value="15" oninput="onResvChange()"><div class="rv" id="l-resv">15%</div></div></div>
-      <div class="resbar">
-        <div class="rb-h"><span>資金配置</span><span id="rb-detail" style="color:var(--txt3)">—</span></div>
-        <div class="rb-t"><div class="rb-i" id="rb-i" style="width:83.5%"></div><div class="rb-r" id="rb-r" style="width:15%"></div><div style="height:100%;background:var(--red);transition:width .4s" id="rb-f"></div></div>
-        <div class="rb-s"><span><span class="dot" style="background:var(--green)"></span><span id="rb-il">—</span></span><span><span class="dot" style="background:var(--gold)"></span><span id="rb-rl">—</span></span><span><span class="dot" style="background:var(--red)"></span><span id="rb-fl">手續費 —</span></span></div>
-      </div>
-      <div class="fg">
-        <div class="fl2">每月配息回流再投入比例</div>
+      <div class="fg" style="margin-bottom:4px">
+        <div class="fl2">每月配息拿出幾％再投資（存小金雞）？</div>
         <div class="rr"><input type="range" id="reinvest" min="0" max="100" step="1" value="10" oninput="onReinvestChange()"><div class="rv" id="l-ri">10%</div></div>
-        <div class="hint">配息中此比例滾入再投資，剩餘為現金流繳貸／可動用</div>
+        <div class="simple-pill-note" id="l-ri-human">👉 每月配息的 90% 拿來繳房貸／花用，10% 自動再投資滾大</div>
       </div>
 
       <div class="route-bar" id="reinvest-route-box">
         <div class="fl2" style="color:var(--green);margin-bottom:6px">
-          <span>🔀 回流再投入去向設定（每月配息之 <span id="l-ri-pct-tag">10%</span>）</span>
+          <span>🔀 再投資的 <span id="l-ri-pct-tag">10%</span> 要買誰？</span>
           <span id="l-ri-route" style="font-weight:800;font-size:.72rem">配息 100% / 累積 0%</span>
         </div>
         <div class="loan-mode-toggle" style="margin-bottom:10px">
-          <button type="button" class="lm-btn active" id="btn-ri-portfolio" onclick="setReinvestMode('portfolio')">依主配置分流<br><span style="font-size:.58rem;opacity:.75">調整配息 / 累積比例</span></button>
-          <button type="button" class="lm-btn" id="btn-ri-custom" onclick="setReinvestMode('custom')">另外指定回流標的<br><span style="font-size:.58rem;opacity:.75">自訂標的·比例·報酬率</span></button>
+          <button type="button" class="lm-btn active" id="btn-ri-portfolio" onclick="setReinvestMode('portfolio')">買回原本的基金<br><span style="font-size:.58rem;opacity:.75">依現有組合分流</span></button>
+          <button type="button" class="lm-btn" id="btn-ri-custom" onclick="setReinvestMode('custom')">另外指定買別檔<br><span style="font-size:.58rem;opacity:.75">自訂標的與比例</span></button>
         </div>
 
         <div id="ri-portfolio-sub">
-          <div class="rr"><input type="range" id="reinvestToAcc" min="0" max="100" step="5" value="0" oninput="onReinvestRouteChange()"><div class="rv" id="l-ri-acc" style="min-width:66px;font-size:.74rem">累積 0%</div></div>
-          <div class="route-pills">
-            <button type="button" class="btn-xs" onclick="setReinvestToAcc(0)">全回流配息型</button>
-            <button type="button" class="btn-xs" onclick="setReinvestToAcc(50)">各半 50/50</button>
-            <button type="button" class="btn-xs" onclick="setReinvestToAcc(100)">全買累積型(母子滾大)</button>
+          <div class="route-pills" style="margin-top:0;margin-bottom:8px">
+            <button type="button" class="btn-xs" onclick="setReinvestToAcc(0)">全買回配息型</button>
+            <button type="button" class="btn-xs" onclick="setReinvestToAcc(50)">各半（50%息/50%漲）</button>
+            <button type="button" class="btn-xs" onclick="setReinvestToAcc(100)">全買成長型（母子滾大）</button>
           </div>
-          <div class="hint" id="ri-route-hint">可設定一部分滾回配息型、一部分買進累積型（如配息養科技股）</div>
+          <div class="rr"><input type="range" id="reinvestToAcc" min="0" max="100" step="5" value="0" oninput="onReinvestRouteChange()"><div class="rv" id="l-ri-acc" style="min-width:66px;font-size:.74rem">累積 0%</div></div>
+          <div class="hint" id="ri-route-hint">調整有多少比例轉進不配息成長股</div>
         </div>
 
         <div id="ri-custom-sub" style="display:none">
-          <div style="font-size:.66rem;font-weight:700;color:var(--txt2);margin-bottom:5px">★ 快速點擊加入常用標的到回流清單：</div>
+          <div style="font-size:.66rem;font-weight:700;color:var(--txt2);margin-bottom:5px">★ 點常用標的快速加入回流清單：</div>
           <div class="fav-chips" id="ri-fav-chips" style="margin-bottom:8px"></div>
           <div style="display:grid;grid-template-columns:1fr 1.35fr auto;gap:6px;margin-bottom:8px">
-            <input type="text" id="ri-fund-search" placeholder="搜尋回流標的代碼或名稱..." oninput="renderRiFundOptions()" style="padding:7px 9px;font-size:.78rem">
+            <input type="text" id="ri-fund-search" placeholder="搜尋其他標的代碼或名稱..." oninput="renderRiFundOptions()" style="padding:7px 9px;font-size:.78rem">
             <select id="ri-fund-select" style="padding:7px 8px;font-size:.78rem"></select>
-            <button type="button" class="bt-btn-add" onclick="addRiSelectedFund()" style="padding:7px 11px;font-size:.76rem">＋ 加入回流</button>
+            <button type="button" class="bt-btn-add" onclick="addRiSelectedFund()" style="padding:7px 11px;font-size:.76rem">＋ 加入</button>
           </div>
           <div class="bt-funds-grid" id="ri-portfolio-grid" style="grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:8px;margin-bottom:8px"></div>
-          <div class="bt-w-bar" style="margin-bottom:8px;padding:7px 10px">
+          <div class="bt-w-bar" style="margin-bottom:6px;padding:7px 10px">
             <span id="ri-w-sum" style="font-size:.72rem">回流配置總計：100%</span>
-            <button type="button" class="bt-w-btn" onclick="equalizeRiWeights()" style="margin-left:auto">均分回流比例</button>
+            <button type="button" class="bt-w-btn" onclick="equalizeRiWeights()" style="margin-left:auto">均分比例</button>
           </div>
-          <div id="ri-custom-rates-row" class="rg2" style="gap:8px;margin-bottom:4px">
-            <div class="fg" id="ri-div-rate-wrap" style="margin-bottom:0">
-              <div class="fl2" style="font-size:.64rem">回流配息標的殖利率 <span id="ri-div-ref" style="color:var(--txt3);text-transform:none"></span></div>
-              <div class="iw"><input type="number" id="riDivRate" value="8.0" min="0" max="25" step="0.1" oninput="onManualRiRates()" style="padding:7px 26px 7px 9px;font-size:.82rem"><span class="sx" style="right:8px">%</span></div>
+          <details class="adv-details" style="margin-top:4px;background:var(--bg2)">
+            <summary>
+              <span>⚙ 微調回流標的預估殖利率 / 年報酬（已自動帶入）</span>
+              <span style="font-size:.64rem;color:var(--txt3)">展開 ▾</span>
+            </summary>
+            <div id="ri-custom-rates-row" class="rg2" style="gap:8px;margin-bottom:0">
+              <div class="fg" id="ri-div-rate-wrap" style="margin-bottom:0">
+                <div class="fl2" style="font-size:.64rem">回流配息標的殖利率 <span id="ri-div-ref" style="color:var(--txt3);text-transform:none"></span></div>
+                <div class="iw"><input type="number" id="riDivRate" value="8.0" min="0" max="25" step="0.1" oninput="onManualRiRates()" style="padding:7px 26px 7px 9px;font-size:.82rem"><span class="sx" style="right:8px">%</span></div>
+              </div>
+              <div class="fg" id="ri-acc-rate-wrap" style="margin-bottom:0">
+                <div class="fl2" style="font-size:.64rem">回流累積標的預期報酬 <span id="ri-acc-ref" style="color:var(--txt3);text-transform:none"></span></div>
+                <div class="iw"><input type="number" id="riAccRate" value="10.0" min="0" max="25" step="0.5" oninput="onManualRiRates()" style="padding:7px 26px 7px 9px;font-size:.82rem"><span class="sx" style="right:8px">%</span></div>
+              </div>
             </div>
-            <div class="fg" id="ri-acc-rate-wrap" style="margin-bottom:0">
-              <div class="fl2" style="font-size:.64rem">回流累積標的預期報酬 <span id="ri-acc-ref" style="color:var(--txt3);text-transform:none"></span></div>
-              <div class="iw"><input type="number" id="riAccRate" value="10.0" min="0" max="25" step="0.5" oninput="onManualRiRates()" style="padding:7px 26px 7px 9px;font-size:.82rem"><span class="sx" style="right:8px">%</span></div>
-            </div>
-          </div>
-          <div class="hint" id="ri-custom-hint">可把每月 10% 回流指定買跟本金完全不同的標的（如本金領穩定債息、10% 回流買科技股／其他配息基金），殖利率與報酬率獨立計算。</div>
+          </details>
         </div>
       </div>
 
       <details class="adv-details">
         <summary>
-          <span>⚙ 進階情境設定（結餘流向 · 管理費 · 稅負 · 備用金利率）</span>
-          <span style="font-size:.66rem;color:var(--txt3)">點擊展開 ▾</span>
+          <span>⚙ 進階微調（手續費 · 結餘再投資 · 管理費與稅負）</span>
+          <span style="font-size:.66rem;color:var(--txt3)">選填展開 ▾</span>
         </summary>
         <div class="fg">
-          <div class="fl2">月淨結餘（繳貸後剩餘現金）流向</div>
+          <div class="fl2">進場申購手續費</div>
+          <div class="rr"><input type="range" id="feeRate" min="0" max="5" step="0.1" value="1.5" oninput="calc()"><div class="rv" id="l-fee">1.5%</div></div>
+          <div class="hint">期初一次性扣除，會影響實際投入本金</div>
+        </div>
+        <div class="fg">
+          <div class="fl2">繳完房貸後「多出來的現金」怎麼辦？</div>
           <select id="surplusRoute" onchange="onReinvestRouteChange()">
-            <option value="cash">口袋領回（自由可動用生活費）</option>
-            <option value="acc">結餘自動加碼買進「累積型部位」</option>
-            <option value="div">結餘自動加碼買進「配息型部位」</option>
+            <option value="cash">直接領進口袋（自由生活費）</option>
+            <option value="acc">自動加碼買進「成長型部位」</option>
+            <option value="div">自動加碼買進「配息型部位」</option>
           </select>
-          <div class="hint">例如寬限期省下的每月現金流，選擇領回花用或滾入複利</div>
         </div>
         <div class="rg3" style="gap:8px;margin-top:8px">
           <div class="fg" style="margin-bottom:0">
@@ -613,36 +667,41 @@ tfoot td{padding:9px 12px;font-size:.73rem;color:var(--txt3);font-style:italic;b
             <div class="iw"><input type="number" id="resvRate" value="1.5" min="0" max="8" step="0.25" oninput="calc()" style="padding:7px 26px 7px 9px;font-size:.82rem"><span class="sx" style="right:8px">%</span></div>
           </div>
         </div>
-        <div class="hint">實務評估用：保單/平台年管理費由市值內扣；配息稅負從現金配息扣除；備用金可計入活定存利息並真實補貼現金流缺口</div>
       </details>
     </div>
 
     <div class="card">
       <div class="ch">
         <div class="ci ci-r"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#d42b2b" stroke-width="2.2"><line x1="12" y1="2" x2="12" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
-        <div><div class="ct">槓桿 &amp; 壓力測試</div><div class="cs">借貸放大 · 風險情境模擬</div></div>
+        <div><div class="ct">3. 風險壓力與槓桿測試（選填）</div><div class="cs">模擬配息縮水、市場大跌或額外質借加碼</div></div>
       </div>
-      <div class="sec-title">槓桿設定</div>
-      <div class="fg">
-        <div class="fl2">槓桿比例（最高 50%）<span id="levWarn" style="font-size:.6rem;font-weight:700;color:rgba(212,43,43,0);transition:color .25s">⚠ 已達上限</span></div>
-        <div class="rr"><input type="range" id="lev" min="0" max="50" step="1" value="0" oninput="onLevPctChange()"><div class="rv" id="l-lev">0%</div></div>
-        <div style="display:flex;align-items:center;gap:6px;margin-top:6px;padding:7px 10px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;font-size:.72rem;">
-          <span style="color:var(--txt3)">借入：</span><span style="font-weight:800;color:var(--red);font-variant-numeric:tabular-nums" id="lev-amt-display">0 萬元</span>
-          <span style="color:var(--txt3);margin-left:auto">上限：<span id="levCapAmt">—</span> 萬元</span>
+
+      <div class="sec-title">如果市場變差了？（長期壓力測試）</div>
+      <div class="fg"><div class="fl2">假設配息每年縮水</div><div class="rr"><input type="range" id="divCut" min="0" max="60" step="1" value="0" oninput="calc()"><div class="rv" id="l-dc">0%</div></div></div>
+      <div class="fg"><div class="fl2">假設本金淨值下跌</div><div class="rr"><input type="range" id="navCut" min="0" max="60" step="1" value="0" oninput="calc()"><div class="rv" id="l-nc">0%</div></div><div class="hint">可於下一頁「結果總覽」及「年度試算表」看抗跌表現</div></div>
+
+      <details class="adv-details" id="lev-details">
+        <summary>
+          <span>⚡ 是否額外質借／槓桿加碼？（<span id="lev-summary-tag">目前未開啟 0%</span>）</span>
+          <span style="font-size:.66rem;color:var(--txt3)">點擊設定 ▾</span>
+        </summary>
+        <div class="fg">
+          <div class="fl2">槓桿比例（最高 50%）<span id="levWarn" style="font-size:.6rem;font-weight:700;color:rgba(212,43,43,0);transition:color .25s">⚠ 已達上限</span></div>
+          <div class="rr"><input type="range" id="lev" min="0" max="50" step="1" value="0" oninput="onLevPctChange()"><div class="rv" id="l-lev">0%</div></div>
+          <div style="display:flex;align-items:center;gap:6px;margin-top:6px;padding:7px 10px;background:var(--bg2);border:1px solid var(--border);border-radius:8px;font-size:.72rem;">
+            <span style="color:var(--txt3)">借入：</span><span style="font-weight:800;color:var(--red);font-variant-numeric:tabular-nums" id="lev-amt-display">0 萬元</span>
+            <span style="color:var(--txt3);margin-left:auto">上限：<span id="levCapAmt">—</span> 萬元</span>
+          </div>
         </div>
-      </div>
-      <div class="fg"><div class="fl2">槓桿借貸成本（年利率）</div><div class="rr"><input type="range" id="levRate" min="1" max="15" step="0.25" value="4" oninput="calc()"><div class="rv" id="l-lr">4.00%</div></div><div class="hint">正利差（殖利率 − 借貸成本）才是有效槓桿</div></div>
-      <div id="lev-spread-row" style="display:none;padding:7px 10px;border-radius:8px;border:1px solid;font-size:.72rem;justify-content:space-between;align-items:center;margin-bottom:10px"><span style="color:var(--txt2)">槓桿利差</span><span style="font-weight:800" id="lev-spread">—</span></div>
-      <div class="margin-box mb-off" id="margin-box">
-        <div class="mb-title"><span id="mb-title-text">開啟槓桿後顯示維持率</span></div>
-        <div class="mb-grid" id="mb-grid" style="display:none"><div class="mb-item"><div class="mb-label">總資產市值</div><div class="mb-value" id="mb-asset">—</div></div><div class="mb-item"><div class="mb-label">槓桿借入</div><div class="mb-value vr" id="mb-debt">—</div></div><div class="mb-item"><div class="mb-label">維持率</div><div class="mb-value" id="mb-ratio">—</div></div></div>
-        <div class="mb-bar-wrap" id="mb-bar-wrap" style="display:none"><div class="mb-bar-label"><span>0%</span><span id="mb-bar-mid">130% 警示線</span><span>300%+</span></div><div class="mb-bar-track"><div class="mb-bar-fill" id="mb-bar-fill"></div></div></div>
-        <div class="mb-note" id="mb-note"></div>
-      </div>
-      <div class="div"></div>
-      <div class="sec-title">長期壓力測試</div>
-      <div class="fg"><div class="fl2">配息每年縮減幅度</div><div class="rr"><input type="range" id="divCut" min="0" max="60" step="1" value="0" oninput="calc()"><div class="rv" id="l-dc">0%</div></div></div>
-      <div class="fg"><div class="fl2">本金每年縮減幅度</div><div class="rr"><input type="range" id="navCut" min="0" max="60" step="1" value="0" oninput="calc()"><div class="rv" id="l-nc">0%</div></div><div class="hint">模擬淨值下跌對維持率與帳面損益的影響</div></div>
+        <div class="fg"><div class="fl2">槓桿借貸成本（年利率）</div><div class="rr"><input type="range" id="levRate" min="1" max="15" step="0.25" value="4" oninput="calc()"><div class="rv" id="l-lr">4.00%</div></div></div>
+        <div id="lev-spread-row" style="display:none;padding:7px 10px;border-radius:8px;border:1px solid;font-size:.72rem;justify-content:space-between;align-items:center;margin-bottom:10px"><span style="color:var(--txt2)">槓桿利差</span><span style="font-weight:800" id="lev-spread">—</span></div>
+        <div class="margin-box mb-off" id="margin-box">
+          <div class="mb-title"><span id="mb-title-text">開啟槓桿後顯示維持率</span></div>
+          <div class="mb-grid" id="mb-grid" style="display:none"><div class="mb-item"><div class="mb-label">總資產市值</div><div class="mb-value" id="mb-asset">—</div></div><div class="mb-item"><div class="mb-label">槓桿借入</div><div class="mb-value vr" id="mb-debt">—</div></div><div class="mb-item"><div class="mb-label">維持率</div><div class="mb-value" id="mb-ratio">—</div></div></div>
+          <div class="mb-bar-wrap" id="mb-bar-wrap" style="display:none"><div class="mb-bar-label"><span>0%</span><span id="mb-bar-mid">130% 警示線</span><span>300%+</span></div><div class="mb-bar-track"><div class="mb-bar-fill" id="mb-bar-fill"></div></div></div>
+          <div class="mb-note" id="mb-note"></div>
+        </div>
+      </details>
     </div>
   </div>
   <div class="page-nav">
@@ -1184,6 +1243,47 @@ function calcAccSuggestedRate(meta){
 let reinvestMode = 'portfolio'; // 'portfolio' | 'custom'
 let reinvestFunds = [{ code: 'DSE11', weight: 100 }];
 let riDivRateManual = false, riAccRateManual = false;
+let activePresetKey = null;
+
+const CLIENT_PRESETS = {
+  steady: {
+    title: '月領配息繳房貸',
+    funds: [{ code: 'JFP11', weight: 50 }, { code: 'ACE17', weight: 50 }],
+    reinvest: 10, riMode: 'portfolio', riToAcc: 0, accMode: 'compound', surplus: 'cash'
+  },
+  mother_child: {
+    title: '領息養成長股',
+    funds: [{ code: 'JFP11', weight: 100 }],
+    riFunds: [{ code: 'DSE11', weight: 100 }],
+    reinvest: 10, riMode: 'custom', riToAcc: 0, accMode: 'compound', surplus: 'cash'
+  },
+  dual_shortfall: {
+    title: '股債雙軌（自動補）',
+    funds: [{ code: 'JFP11', weight: 50 }, { code: 'DSE11', weight: 50 }],
+    reinvest: 0, riMode: 'portfolio', riToAcc: 0, accMode: 'shortfall', surplus: 'cash'
+  },
+  pure_growth: {
+    title: '純成長複利滾大',
+    funds: [{ code: 'DSE11', weight: 100 }],
+    reinvest: 0, riMode: 'portfolio', riToAcc: 0, accMode: 'shortfall', surplus: 'cash'
+  }
+};
+
+function applyClientPreset(key){
+  const cfg = CLIENT_PRESETS[key]; if(!cfg) return;
+  activePresetKey = key;
+  document.querySelectorAll('.preset-card').forEach(c => c.classList.toggle('active', c.id === 'preset-' + key));
+  selectedFunds = cfg.funds.map(x => ({ ...x }));
+  if(cfg.riFunds) reinvestFunds = cfg.riFunds.map(x => ({ ...x }));
+  accRateManual = false; riDivRateManual = false; riAccRateManual = false;
+  if(el('reinvest')) el('reinvest').value = cfg.reinvest;
+  if(el('reinvestToAcc')) el('reinvestToAcc').value = cfg.riToAcc;
+  if(el('surplusRoute')) el('surplusRoute').value = cfg.surplus;
+  renderP1Portfolio(true);
+  setReinvestMode(cfg.riMode);
+  setAccMode(cfg.accMode);
+  showExportToast(`已套用「${cfg.title}」方案，可直接點「查看結果總覽」`);
+}
 
 function setReinvestMode(mode){
   reinvestMode = mode === 'custom' ? 'custom' : 'portfolio';
@@ -1729,6 +1829,10 @@ function calc(){
 
   set('l-fee',fmtP(FEE,1));set('l-dr',fmtP(DR,1));set('l-resv',RES+'%');set('l-lr',fmtP(LR));
   set('l-dc',DC?'-'+DC+'%':'0%');set('l-nc',NC?'-'+NC+'%':'0%');set('l-ri',RI+'%');
+  set('l-ri-human', RI === 0
+    ? '👉 每月配息 100% 全部領出來繳房貸／花用（不再投入）'
+    : `👉 每月配息的 ${100-RI}% 拿來繳房貸／花用，${RI}% 自動再投資滾大`);
+  set('lev-summary-tag', LEV > 0 ? `已開啟 ${LEV}%` : '目前未開啟 0%');
 
   let grPay,fullPay,totalPaid,totalInt,grN,repN,n;
   if(loanMode==='financial'){
