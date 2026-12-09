@@ -18,7 +18,7 @@
   --txt:#1a2848;--txt2:#5a6e90;--txt3:#98a8c0;
   --sh:0 2px 12px rgba(20,40,100,.07),0 1px 3px rgba(20,40,100,.05);
   --shc:0 4px 20px rgba(20,40,100,.08),0 1px 4px rgba(20,40,100,.04);
-  --nav-h:60px;--tab-h:52px;
+  --nav-h:54px;--tab-h:46px;
 }
 html,body{height:100%;overflow:hidden}
 body{background:var(--bg);color:var(--txt);font-family:-apple-system,'SF Pro Display','Helvetica Neue',sans-serif;font-size:15px;display:flex;flex-direction:column}
@@ -358,7 +358,57 @@ tfoot td{padding:9px 12px;font-size:.73rem;color:var(--txt3);font-style:italic;b
 .preset-top{display:flex;align-items:center;gap:6px;font-size:.82rem;font-weight:800;color:var(--txt)}
 .preset-card.active .preset-top{color:var(--green)}
 .preset-desc{font-size:.67rem;color:var(--txt2);line-height:1.4}
-.simple-pill-note{margin-top:6px;padding:7px 10px;border-radius:8px;background:rgba(29,95,212,.06);border:1px solid rgba(29,95,212,.16);font-size:.71rem;font-weight:700;color:var(--blue);line-height:1.45}
+.simple-pill-note{margin-top:6px;padding:6px 10px;border-radius:8px;background:rgba(29,95,212,.06);border:1px solid rgba(29,95,212,.16);font-size:.7rem;font-weight:700;color:var(--blue);line-height:1.4}
+
+/* ══ PAGE 1 單頁免捲動精簡佈局 & 投資比例手動輸入面板 ══ */
+#page1.page{padding:8px 20px}
+#page1 .page-inner{max-width:1280px}
+#page1 .card{padding:10px 14px;border-radius:14px;margin-bottom:0}
+#page1 .ch{margin-bottom:6px;flex-wrap:nowrap}
+#page1 .ch>div:nth-child(2){display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+#page1 .ci{width:26px;height:26px}
+#page1 .ct{font-size:.88rem}
+#page1 .cs{font-size:.61rem;margin-top:0}
+#page1 .two-col{gap:12px;align-items:start}
+#page1 .fg{margin-bottom:6px}
+#page1 .fl2{margin-bottom:2px;font-size:.64rem}
+#page1 .hint{margin-top:1px;font-size:.6rem;line-height:1.25}
+#page1 input[type=number],#page1 input[type=text],#page1 select{padding:5px 26px 5px 9px;font-size:.81rem;border-radius:7px}
+#page1 select{padding:5px 10px}
+#page1 .sx{right:8px;font-size:.71rem}
+#page1 .rr{margin-top:2px;gap:7px}
+#page1 .adv-details{margin-top:6px;padding:6px 10px}
+#page1 .adv-details[open] summary{margin-bottom:6px;padding-bottom:5px}
+#page1 .route-bar{padding:7px 10px;margin-top:5px;margin-bottom:3px}
+#page1 .page-nav{margin-top:7px}
+#page1 .btn-prev,#page1 .btn-next{padding:6px 16px;font-size:.79rem}
+
+.preset-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:linear-gradient(135deg,rgba(29,95,212,.04),rgba(0,138,94,.05));border:1px solid var(--border);border-radius:11px;padding:5px 12px;margin-bottom:7px;box-shadow:var(--sh)}
+.preset-bar-title{font-size:.76rem;font-weight:900;color:var(--txt);white-space:nowrap}
+.preset-pills{display:flex;gap:6px;flex-wrap:wrap;flex:1;justify-content:flex-end}
+.preset-chip{background:var(--bg2);border:1.5px solid var(--border2);border-radius:7px;padding:4px 9px;font-size:.71rem;font-weight:800;color:var(--txt);cursor:pointer;transition:all .15s;white-space:nowrap}
+.preset-chip:hover{border-color:var(--blue);background:var(--bdim)}
+.preset-chip.active{border-color:var(--green);background:rgba(0,138,94,.09);color:var(--green)}
+
+input.ro-locked{background:var(--bg4)!important;color:var(--blue)!important;border-color:rgba(29,95,212,.22)!important;cursor:not-allowed;font-weight:800!important}
+.rr-num{width:68px;flex-shrink:0}
+.rr-num input{padding:3px 20px 3px 6px!important;font-size:.76rem!important;text-align:right}
+.rr-num .sx{right:6px!important;font-size:.65rem!important}
+
+.alloc-box{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:7px 10px;margin-bottom:6px}
+.alloc-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;font-size:.68rem;font-weight:800;color:var(--txt)}
+.alloc-bar-t{height:6px;background:var(--bg4);border-radius:6px;overflow:hidden;display:flex;margin-bottom:4px}
+.alloc-bar-div{height:100%;background:var(--green);transition:width .3s}
+.alloc-bar-acc{height:100%;background:var(--blue);transition:width .3s}
+.alloc-bar-res{height:100%;background:var(--gold);transition:width .3s}
+.alloc-bar-fee{height:100%;background:var(--red);transition:width .3s}
+.alloc-legend{display:flex;gap:10px;flex-wrap:wrap;font-size:.61rem;color:var(--txt2);margin-bottom:5px}
+.alloc-rows{display:flex;flex-direction:column;gap:4px}
+.alloc-row{display:grid;grid-template-columns:1fr 86px 96px;gap:6px;align-items:center;background:var(--bg2);border:1px solid var(--border);border-radius:7px;padding:3px 6px}
+.alloc-row-lbl{font-size:.71rem;font-weight:800;color:var(--txt);display:flex;align-items:center;gap:5px}
+.alloc-row .iw input{padding:4px 22px 4px 6px!important;font-size:.76rem!important;text-align:right}
+.alloc-row .iw .sx{right:6px!important;font-size:.64rem!important}
+@media(max-width:520px){.alloc-row{grid-template-columns:1fr 78px 84px}}
 </style>
 </head>
 <body>
@@ -454,142 +504,192 @@ tfoot td{padding:9px 12px;font-size:.73rem;color:var(--txt3);font-style:italic;b
 <div class="page" id="page1">
 <div class="page-inner">
 
-  <!-- 🎯 快速選擇客戶方案（新手 / 簡化入口） -->
-  <div class="card" style="margin-bottom:14px;padding:14px 16px;background:linear-gradient(135deg,rgba(29,95,212,.03),rgba(0,138,94,.04))">
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
-      <div style="font-size:.86rem;font-weight:900;color:var(--txt)">🎯 不知道從哪調起？先點一個最符合客戶需求的情境</div>
-      <span style="font-size:.66rem;color:var(--txt3);font-weight:600">套用後仍可隨時微調數字與比例</span>
-    </div>
-    <div class="preset-grid">
-      <button type="button" class="preset-card" id="preset-steady" onclick="applyClientPreset('steady')">
-        <div class="preset-top">💵 月領配息繳房貸</div>
-        <div class="preset-desc">100% 配息型配置，90% 息收拿來繳房貸、10% 滾回配息部位</div>
-      </button>
-      <button type="button" class="preset-card" id="preset-mother_child" onclick="applyClientPreset('mother_child')">
-        <div class="preset-top">🌱 領息養成長</div>
-        <div class="preset-desc">本金 100% 穩穩領配息，每月將 10% 配息自動轉入成長型部位滾大</div>
-      </button>
-      <button type="button" class="preset-card" id="preset-dual_shortfall" onclick="applyClientPreset('dual_shortfall')">
-        <div class="preset-top">⚖ 雙軌配置（自動補）</div>
-        <div class="preset-desc">配息 50% ＋ 成長 50%，不夠繳房貸時才自動從成長部位贖回補足</div>
-      </button>
-      <button type="button" class="preset-card" id="preset-pure_growth" onclick="applyClientPreset('pure_growth')">
-        <div class="preset-top">📈 純成長複利滾大</div>
-        <div class="preset-desc">100% 不配息成長部位，不需預領息，專注淨值成長並自動補缺口</div>
-      </button>
+  <!-- 🎯 精簡單列客戶方案快選列 -->
+  <div class="preset-bar">
+    <div class="preset-bar-title">🎯 客戶配置快選 <span style="font-size:.66rem;color:var(--txt3);font-weight:600">（點選後仍可自由輸入數字）</span></div>
+    <div class="preset-pills">
+      <button type="button" class="preset-chip" id="preset-steady" onclick="applyClientPreset('steady')">💵 月領配息繳房貸</button>
+      <button type="button" class="preset-chip" id="preset-mother_child" onclick="applyClientPreset('mother_child')">🌱 領息養成長</button>
+      <button type="button" class="preset-chip" id="preset-dual_shortfall" onclick="applyClientPreset('dual_shortfall')">⚖ 雙軌配置（自動補）</button>
+      <button type="button" class="preset-chip" id="preset-pure_growth" onclick="applyClientPreset('pure_growth')">📈 純成長複利滾大</button>
     </div>
   </div>
 
-  <!-- STEP 1 & 2 -->
+  <!-- 雙欄平衡佈局：單頁即可完成所有設定，無需上下捲動 -->
   <div class="two-col">
+    <!-- 左欄：總配置金額 · 手續費 · 投資比例設定 · 報酬率 -->
     <div class="card">
       <div class="ch">
         <div class="ci ci-g"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#008a5e" stroke-width="2.2"><polyline points="22,7 13.5,15.5 8.5,10.5 2,17"/><polyline points="16,7 22,7 22,13"/></svg></div>
-        <div><div class="ct">1. 本金配置 · 手續費與回流設定</div><div class="cs">設定投入本金、進場與回流手續費級距及配息去向</div></div>
+        <div><div class="ct">1. 總配置金額 · 手續費與投資比例設定</div><div class="cs">總配置金額鎖定連動貸款金額；各項比例與金額皆可直接手動輸入數字</div></div>
       </div>
 
-      <div class="fg"><div class="fl2">準備投入總金額</div><div class="iw"><input type="number" id="invAmt" value="1000" min="0" max="100000" step="10" oninput="onInvChange()"><span class="sx">萬元</span></div><div class="hint">預設與貸款同額，可依自備款或增貸金額調整</div></div>
-
-      <div class="fg">
-        <div class="fl2">
-          <span>本金進場手續費 <span id="fee-tier-badge" style="font-size:.63rem;color:var(--blue);font-weight:700">自動級距 2.5%</span></span>
-          <button type="button" class="btn-xs" onclick="resetFeeToTier()" style="padding:2px 8px;font-size:.63rem">↺ 套用級距</button>
+      <div class="rg2" style="gap:10px;margin-top:0;margin-bottom:8px">
+        <div class="fg" style="margin-bottom:0">
+          <div class="fl2">總配置金額 <span style="font-size:.6rem;color:var(--blue);font-weight:700">🔒 同貸款金額</span></div>
+          <div class="iw"><input type="number" id="invAmt" value="1000" readonly disabled class="ro-locked"><span class="sx">萬元</span></div>
+          <div class="hint">不可修改，自動與「① 貸款設定」一致</div>
         </div>
-        <div class="rr" style="gap:8px">
-          <input type="range" id="feeRate" min="0" max="8" step="0.1" value="2.5" oninput="onManualFeeSlider(this.value)">
-          <div class="iw" style="width:82px;flex-shrink:0">
-            <input type="number" id="feeRateInput" value="2.5" min="0" max="15" step="0.1" oninput="onManualFeeInput(this.value)" style="padding:5px 22px 5px 7px;font-size:.78rem;text-align:right"><span class="sx" style="right:7px;font-size:.68rem">%</span>
+        <div class="fg" style="margin-bottom:0">
+          <div class="fl2">
+            <span>本金進場手續費 <span id="fee-tier-badge" style="font-size:.6rem;color:var(--blue);font-weight:700">自動 2.5%</span></span>
+            <button type="button" class="btn-xs" onclick="resetFeeToTier()" style="padding:1px 6px;font-size:.58rem">↺ 級距</button>
+          </div>
+          <div class="rr">
+            <input type="range" id="feeRate" min="0" max="8" step="0.1" value="2.5" oninput="onManualFeeSlider(this.value)">
+            <div class="iw rr-num"><input type="number" id="feeRateInput" value="2.5" min="0" max="15" step="any" oninput="onManualFeeInput(this.value)"><span class="sx">%</span></div>
+          </div>
+          <div class="hint">&lt;200萬 5%｜200–500萬 4%｜500–1000萬 3%｜≥1000萬 2.5%</div>
+        </div>
+      </div>
+
+      <!-- 投資比例設定（手動輸入任意 % 或 萬元） -->
+      <div class="alloc-box">
+        <div class="alloc-head">
+          <span>📊 投資比例設定 <span style="font-size:.62rem;color:var(--txt3);font-weight:600">（可直接輸入任意 % 或萬元，不受級距限制）</span></span>
+          <span id="rb-detail" style="font-size:.64rem;color:var(--txt2)">—</span>
+        </div>
+        <div class="alloc-bar-t">
+          <div class="alloc-bar-div" id="rb-div" style="width:82.5%"></div>
+          <div class="alloc-bar-acc" id="rb-acc" style="width:0%"></div>
+          <div class="alloc-bar-res" id="rb-r" style="width:15%"></div>
+          <div class="alloc-bar-fee" id="rb-f" style="width:2.5%"></div>
+        </div>
+        <div class="alloc-legend">
+          <span><span class="dot" style="background:var(--green)"></span>配息 <strong id="rb-div-lbl">—</strong></span>
+          <span><span class="dot" style="background:var(--blue)"></span>成長 <strong id="rb-acc-lbl">—</strong></span>
+          <span><span class="dot" style="background:var(--gold)"></span>備用 <strong id="rb-rl">—</strong></span>
+          <span><span class="dot" style="background:var(--red)"></span>手續費 <strong id="rb-fl">—</strong></span>
+        </div>
+        <div class="alloc-rows">
+          <div class="alloc-row">
+            <div class="alloc-row-lbl"><span class="dot" style="background:var(--gold);margin-right:0"></span>安全備用金 <span style="font-size:.6rem;color:var(--txt3);font-weight:600">(佔總配置)</span></div>
+            <div class="iw"><input type="number" id="resvInput" value="15" min="0" max="100" step="any" oninput="onResvPctInput(this.value)"><span class="sx">%</span></div>
+            <div class="iw"><input type="number" id="resvWanInput" value="150" min="0" step="any" oninput="onResvWanInput(this.value)"><span class="sx">萬</span></div>
+          </div>
+          <div class="alloc-row">
+            <div class="alloc-row-lbl"><span class="dot" style="background:var(--green);margin-right:0"></span>配息型部位 <span style="font-size:.6rem;color:var(--txt3);font-weight:600">(佔實投)</span></div>
+            <div class="iw"><input type="number" id="divPctInput" value="100" min="0" max="100" step="any" oninput="onDivPctInput(this.value)"><span class="sx">%</span></div>
+            <div class="iw"><input type="number" id="divWanInput" value="825" min="0" step="any" oninput="onDivWanInput(this.value)"><span class="sx">萬</span></div>
+          </div>
+          <div class="alloc-row">
+            <div class="alloc-row-lbl"><span class="dot" style="background:var(--blue);margin-right:0"></span>成長型部位 <span style="font-size:.6rem;color:var(--txt3);font-weight:600">(佔實投)</span></div>
+            <div class="iw"><input type="number" id="accPctInput" value="0" min="0" max="100" step="any" oninput="onAccPctInput(this.value)"><span class="sx">%</span></div>
+            <div class="iw"><input type="number" id="accWanInput" value="0" min="0" step="any" oninput="onAccWanInput(this.value)"><span class="sx">萬</span></div>
           </div>
         </div>
-        <div class="hint">級距：&lt;200萬 5%｜200–500萬 4%｜500–1000萬 3%｜1000萬(含)以上 2.5%（可自由手動調整）</div>
-      </div>
-
-      <div class="fg"><div class="fl2">預留多少％當安全備用金</div><div class="rr"><input type="range" id="resv" min="0" max="60" step="1" value="15" oninput="onResvChange()"><div class="rv" id="l-resv">15%</div></div></div>
-      <div class="resbar">
-        <div class="rb-h"><span>資金配置</span><span id="rb-detail" style="color:var(--txt3)">—</span></div>
-        <div class="rb-t"><div class="rb-i" id="rb-i" style="width:82.5%"></div><div class="rb-r" id="rb-r" style="width:15%"></div><div style="height:100%;background:var(--red);transition:width .4s" id="rb-f"></div></div>
-        <div class="rb-s"><span><span class="dot" style="background:var(--green)"></span><span id="rb-il">—</span></span><span><span class="dot" style="background:var(--gold)"></span><span id="rb-rl">—</span></span><span><span class="dot" style="background:var(--red)"></span><span id="rb-fl">手續費 —</span></span></div>
-      </div>
-
-      <div class="fg">
-        <div class="fl2">本金配置比例（配息型 vs 成長型）<span id="l-divpct" style="font-size:.66rem;color:var(--green);font-weight:800">配息 100% / 成長 0%</span></div>
-        <div class="rr"><input type="range" id="divPct" min="0" max="100" step="5" value="100" oninput="onDivPctChange()"><div class="rv" id="l-divpct-v" style="min-width:46px">100%</div></div>
-        <div class="hint">設 100% 為純配息型；設 0% 為純累積（不配息）成長型；中間為雙軌混搭</div>
       </div>
 
       <div class="fg" id="fg-drate">
-        <div class="fl2">配息型預估年殖利率 <span id="drate-share-badge" style="font-size:.63rem;color:var(--green);font-weight:700">佔配置 100%</span></div>
-        <div class="rr"><input type="range" id="dRate" min="0" max="25" step="0.1" value="10" oninput="onManualDRate()"><div class="rv" id="l-dr">10.0%</div></div>
-        <div class="hint" id="drate-hint">僅套用於配息型部位；不配息成長部位不會拉低此殖利率</div>
+        <div class="fl2">
+          <span>配息型預估年殖利率 <span id="drate-share-badge" style="font-size:.61rem;color:var(--green);font-weight:700">佔配置 100%</span></span>
+          <span id="drate-hint" style="font-size:.6rem;color:var(--txt3);text-transform:none">僅套用配息型部位</span>
+        </div>
+        <div class="rr">
+          <input type="range" id="dRate" min="0" max="25" step="0.1" value="10" oninput="onRangePair('dRate','dRateInput')">
+          <div class="iw rr-num"><input type="number" id="dRateInput" value="10" min="0" max="50" step="any" oninput="onNumPair('dRate','dRateInput',25)"><span class="sx">%</span></div>
+        </div>
       </div>
 
-      <div id="acc-config-box" style="display:none;background:linear-gradient(135deg,rgba(29,95,212,.05),rgba(0,138,94,.04));border:1.5px solid rgba(29,95,212,.22);border-radius:11px;padding:12px 13px;margin-bottom:13px">
-        <div class="fl2" style="color:var(--blue);margin-bottom:8px">
-          <span>📈 成長型（不配息）部位怎麼處理？</span>
+      <div id="acc-config-box" style="display:none;background:linear-gradient(135deg,rgba(29,95,212,.05),rgba(0,138,94,.04));border:1.5px solid rgba(29,95,212,.22);border-radius:10px;padding:8px 10px">
+        <div class="fl2" style="color:var(--blue);margin-bottom:4px">
+          <span>📈 成長型（不配息）報酬與領取方式</span>
           <span id="acc-share-badge" style="font-weight:800">佔配置 0%</span>
         </div>
-        <div class="fg" style="margin-bottom:10px">
-          <div class="fl2">預估年化漲幅（複利速度） <span id="acc-ref-note" style="font-size:.62rem;color:var(--txt3);text-transform:none"></span></div>
-          <div class="rr"><input type="range" id="accRate" min="0" max="25" step="0.5" value="10" oninput="onManualAccRate()"><div class="rv" id="l-accr">10.0%</div></div>
-        </div>
-        <div class="fl2" style="margin-bottom:6px">房貸繳款怎麼搭配這筆錢？</div>
-        <div class="loan-mode-toggle" style="margin-bottom:8px">
-          <button type="button" class="lm-btn active" id="btn-acc-compound" onclick="setAccMode('compound')">放著一直長大<br><span style="font-size:.58rem;opacity:.75">複利滾存不賣出</span></button>
-          <button type="button" class="lm-btn financial" id="btn-acc-withdraw" onclick="setAccMode('withdraw')">每年固定領 %<br><span style="font-size:.58rem;opacity:.75">定期提領繳房貸</span></button>
-          <button type="button" class="lm-btn" id="btn-acc-shortfall" onclick="setAccMode('shortfall')">不夠才自動賣<br><span style="font-size:.58rem;opacity:.75">缺口自動補 0倒貼</span></button>
-        </div>
-        <div id="acc-withdraw-wrap" style="display:none">
-          <div class="fg" style="margin-bottom:0">
-            <div class="fl2">每年提領賣出比例</div>
-            <div class="rr"><input type="range" id="accWithdrawRate" min="1" max="20" step="0.5" value="8" oninput="calc()"><div class="rv" id="l-accw">8.0%</div></div>
-            <div class="hint" id="acc-withdraw-hint">每月賣出部分單位轉為現金繳貸，剩餘繼續複利</div>
+        <div class="fg" style="margin-bottom:6px">
+          <div class="fl2">預估年化漲幅 <span id="acc-ref-note" style="font-size:.6rem;color:var(--txt3);text-transform:none"></span></div>
+          <div class="rr">
+            <input type="range" id="accRate" min="0" max="25" step="0.5" value="10" oninput="onRangePair('accRate','accRateInput',true)">
+            <div class="iw rr-num"><input type="number" id="accRateInput" value="10" min="0" max="50" step="any" oninput="onNumPair('accRate','accRateInput',25,true)"><span class="sx">%</span></div>
           </div>
         </div>
-        <div id="acc-shortfall-hint" class="hint" style="display:none;margin-top:2px;color:var(--blue)">配息夠還房貸時完全不賣；一旦出現缺口才自動贖回剛好的金額補齊。</div>
-        <div id="acc-compound-hint" class="hint" style="margin-top:2px">完全不主動賣出，讓成長部位專心複利滾大。</div>
+        <div class="loan-mode-toggle" style="margin-bottom:4px">
+          <button type="button" class="lm-btn active" id="btn-acc-compound" onclick="setAccMode('compound')" style="padding:5px 4px;font-size:.7rem">複利滾存<br><span style="font-size:.55rem;opacity:.75">不主動賣出</span></button>
+          <button type="button" class="lm-btn financial" id="btn-acc-withdraw" onclick="setAccMode('withdraw')" style="padding:5px 4px;font-size:.7rem">每年固定領 %<br><span style="font-size:.55rem;opacity:.75">定期提領繳貸</span></button>
+          <button type="button" class="lm-btn" id="btn-acc-shortfall" onclick="setAccMode('shortfall')" style="padding:5px 4px;font-size:.7rem">不夠才自動賣<br><span style="font-size:.55rem;opacity:.75">缺口自動補足</span></button>
+        </div>
+        <div id="acc-withdraw-wrap" style="display:none;margin-top:4px">
+          <div class="rr">
+            <span style="font-size:.64rem;color:var(--txt2);white-space:nowrap">年提領比例</span>
+            <input type="range" id="accWithdrawRate" min="1" max="20" step="0.5" value="8" oninput="onRangePair('accWithdrawRate','accWithdrawRateInput')">
+            <div class="iw rr-num"><input type="number" id="accWithdrawRateInput" value="8" min="0" max="100" step="any" oninput="onNumPair('accWithdrawRate','accWithdrawRateInput',20)"><span class="sx">%</span></div>
+          </div>
+          <div class="hint" id="acc-withdraw-hint">每月賣出部分單位繳貸，剩餘繼續複利</div>
+        </div>
+        <div id="acc-shortfall-hint" class="hint" style="display:none;color:var(--blue)">配息足夠時不賣出；出現缺口才自動贖回剛好金額補齊。</div>
+        <div id="acc-compound-hint" class="hint">不主動賣出，讓成長部位專心複利滾大。</div>
+      </div>
+    </div>
+
+    <!-- 右欄：配息再投入與回流 · 壓力測試 · 進階微調與槓桿 -->
+    <div class="card">
+      <div class="ch">
+        <div class="ci ci-b"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1d5fd4" stroke-width="2.2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></div>
+        <div><div class="ct">2. 配息再投入・回流手續費與風險設定</div><div class="cs">設定每月配息回流比例、手續費與壓力測試</div></div>
       </div>
 
       <div class="fg" style="margin-bottom:4px">
-        <div class="fl2">每月配息拿出幾％再投資（存小金雞）？</div>
-        <div class="rr"><input type="range" id="reinvest" min="0" max="100" step="1" value="10" oninput="onReinvestChange()"><div class="rv" id="l-ri">10%</div></div>
+        <div class="fl2">每月配息拿出幾％再投資（存小金雞）</div>
+        <div class="rr">
+          <input type="range" id="reinvest" min="0" max="100" step="1" value="10" oninput="onRangePair('reinvest','reinvestInput')">
+          <div class="iw rr-num"><input type="number" id="reinvestInput" value="10" min="0" max="100" step="any" oninput="onNumPair('reinvest','reinvestInput',100)"><span class="sx">%</span></div>
+        </div>
         <div class="simple-pill-note" id="l-ri-human">👉 每月配息的 90% 拿來繳房貸／花用，10% 自動再投資滾大</div>
       </div>
 
       <div class="route-bar" id="reinvest-route-box">
-        <div class="fl2" style="color:var(--green);margin-bottom:6px">
+        <div class="fl2" style="color:var(--green);margin-bottom:4px">
           <span>🔀 回流再投資 <span id="l-ri-pct-tag">10%</span> 去向與手續費</span>
-          <span id="l-ri-route" style="font-weight:800;font-size:.72rem">配息 100% / 成長 0%</span>
+          <span id="l-ri-route" style="font-weight:800;font-size:.68rem">配息 100% / 成長 0%</span>
         </div>
 
-        <div class="route-pills" style="margin-top:0;margin-bottom:8px">
-          <button type="button" class="btn-xs" onclick="setReinvestToAcc(0)">全買回配息型</button>
-          <button type="button" class="btn-xs" onclick="setReinvestToAcc(50)">各半（50%息/50%漲）</button>
-          <button type="button" class="btn-xs" onclick="setReinvestToAcc(100)">全買成長型（母子滾大）</button>
+        <div class="route-pills" style="margin-top:0;margin-bottom:5px">
+          <button type="button" class="btn-xs" onclick="setReinvestToAcc(0)">全買配息型</button>
+          <button type="button" class="btn-xs" onclick="setReinvestToAcc(50)">各半（50/50）</button>
+          <button type="button" class="btn-xs" onclick="setReinvestToAcc(100)">全買成長型</button>
         </div>
-        <div class="rr"><input type="range" id="reinvestToAcc" min="0" max="100" step="5" value="0" oninput="onReinvestRouteChange()"><div class="rv" id="l-ri-acc" style="min-width:66px;font-size:.74rem">成長 0%</div></div>
-        <div class="hint" id="ri-route-hint" style="margin-bottom:10px">調整有多少比例轉入不配息成長型複利</div>
+        <div class="rr" style="margin-bottom:5px">
+          <span style="font-size:.64rem;color:var(--txt2);white-space:nowrap">回流至成長型</span>
+          <input type="range" id="reinvestToAcc" min="0" max="100" step="1" value="0" oninput="onRangePair('reinvestToAcc','reinvestToAccInput')">
+          <div class="iw rr-num"><input type="number" id="reinvestToAccInput" value="0" min="0" max="100" step="any" oninput="onNumPair('reinvestToAcc','reinvestToAccInput',100)"><span class="sx">%</span></div>
+        </div>
 
-        <div class="fg" style="margin-bottom:0;padding-top:9px;border-top:1px dashed rgba(0,138,94,.25)">
+        <div class="fg" style="margin-bottom:0;padding-top:6px;border-top:1px dashed rgba(0,138,94,.25)">
           <div class="fl2">
-            <span>回流再投入手續費 <span id="ri-fee-tier-badge" style="font-size:.63rem;color:var(--blue);font-weight:700">自動級距 5.0%</span></span>
-            <button type="button" class="btn-xs" onclick="resetRiFeeToTier()" style="padding:2px 8px;font-size:.63rem">↺ 套用級距</button>
+            <span>回流再投入手續費 <span id="ri-fee-tier-badge" style="font-size:.6rem;color:var(--blue);font-weight:700">自動 5.0%</span></span>
+            <button type="button" class="btn-xs" onclick="resetRiFeeToTier()" style="padding:1px 6px;font-size:.58rem">↺ 級距</button>
           </div>
-          <div class="rr" style="gap:8px">
+          <div class="rr">
             <input type="range" id="riFeeRate" min="0" max="8" step="0.1" value="5" oninput="onManualRiFeeSlider(this.value)">
-            <div class="iw" style="width:82px;flex-shrink:0">
-              <input type="number" id="riFeeRateInput" value="5.0" min="0" max="15" step="0.1" oninput="onManualRiFeeInput(this.value)" style="padding:5px 22px 5px 7px;font-size:.78rem;text-align:right"><span class="sx" style="right:7px;font-size:.68rem">%</span>
-            </div>
+            <div class="iw rr-num"><input type="number" id="riFeeRateInput" value="5.0" min="0" max="15" step="any" oninput="onManualRiFeeInput(this.value)"><span class="sx">%</span></div>
           </div>
-          <div class="hint" id="ri-fee-hint">依單次回流金額自動套用級距（可自由調整為與進場不同的費率）</div>
+          <div class="hint" id="ri-fee-hint">依單次回流金額自動套用級距（可調整為與進場不同費率）</div>
+        </div>
+      </div>
+
+      <div class="rg2" style="gap:10px;margin-top:8px">
+        <div class="fg" style="margin-bottom:0">
+          <div class="fl2" style="color:var(--red)">配息每年縮水（壓力測試）</div>
+          <div class="rr">
+            <input type="range" id="divCut" min="0" max="60" step="1" value="0" oninput="onRangePair('divCut','divCutInput')">
+            <div class="iw rr-num"><input type="number" id="divCutInput" value="0" min="0" max="100" step="any" oninput="onNumPair('divCut','divCutInput',60)"><span class="sx">%</span></div>
+          </div>
+        </div>
+        <div class="fg" style="margin-bottom:0">
+          <div class="fl2" style="color:var(--red)">本金淨值下跌（壓力測試）</div>
+          <div class="rr">
+            <input type="range" id="navCut" min="0" max="60" step="1" value="0" oninput="onRangePair('navCut','navCutInput')">
+            <div class="iw rr-num"><input type="number" id="navCutInput" value="0" min="0" max="100" step="any" oninput="onNumPair('navCut','navCutInput',60)"><span class="sx">%</span></div>
+          </div>
         </div>
       </div>
 
       <details class="adv-details">
         <summary>
-          <span>⚙ 進階微調（結餘再投資 · 管理費與稅負）</span>
-          <span style="font-size:.66rem;color:var(--txt3)">選填展開 ▾</span>
+          <span>⚙ 進階微調（結餘再投資 · 管理費 · 稅負 · 備用利率）</span>
+          <span style="font-size:.62rem;color:var(--txt3)">選填展開 ▾</span>
         </summary>
-        <div class="fg">
+        <div class="fg" style="margin-bottom:6px">
           <div class="fl2">繳完房貸後「多出來的現金」怎麼辦？</div>
           <select id="surplusRoute" onchange="onReinvestRouteChange()">
             <option value="cash">直接領進口袋（自由生活費）</option>
@@ -597,48 +697,28 @@ tfoot td{padding:9px 12px;font-size:.73rem;color:var(--txt3);font-style:italic;b
             <option value="div">自動加碼買進「配息型部位」</option>
           </select>
         </div>
-        <div class="rg3" style="gap:8px;margin-top:8px">
-          <div class="fg" style="margin-bottom:0">
-            <div class="fl2" style="font-size:.62rem">年管理費率</div>
-            <div class="iw"><input type="number" id="annualFeeRate" value="0" min="0" max="5" step="0.1" oninput="calc()" style="padding:7px 26px 7px 9px;font-size:.82rem"><span class="sx" style="right:8px">%</span></div>
-          </div>
-          <div class="fg" style="margin-bottom:0">
-            <div class="fl2" style="font-size:.62rem">配息稅/健保</div>
-            <div class="iw"><input type="number" id="divTaxRate" value="0" min="0" max="35" step="0.5" oninput="calc()" style="padding:7px 26px 7px 9px;font-size:.82rem"><span class="sx" style="right:8px">%</span></div>
-          </div>
-          <div class="fg" style="margin-bottom:0">
-            <div class="fl2" style="font-size:.62rem">備用金利率</div>
-            <div class="iw"><input type="number" id="resvRate" value="1.5" min="0" max="8" step="0.25" oninput="calc()" style="padding:7px 26px 7px 9px;font-size:.82rem"><span class="sx" style="right:8px">%</span></div>
-          </div>
+        <div class="rg3" style="gap:8px;margin-top:4px">
+          <div class="fg" style="margin-bottom:0"><div class="fl2" style="font-size:.6rem">年管理費率</div><div class="iw"><input type="number" id="annualFeeRate" value="0" min="0" max="5" step="0.1" oninput="calc()"><span class="sx">%</span></div></div>
+          <div class="fg" style="margin-bottom:0"><div class="fl2" style="font-size:.6rem">配息稅/健保</div><div class="iw"><input type="number" id="divTaxRate" value="0" min="0" max="35" step="0.5" oninput="calc()"><span class="sx">%</span></div></div>
+          <div class="fg" style="margin-bottom:0"><div class="fl2" style="font-size:.6rem">備用金利率</div><div class="iw"><input type="number" id="resvRate" value="1.5" min="0" max="8" step="0.25" oninput="calc()"><span class="sx">%</span></div></div>
         </div>
       </details>
-    </div>
-
-    <div class="card">
-      <div class="ch">
-        <div class="ci ci-r"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#d42b2b" stroke-width="2.2"><line x1="12" y1="2" x2="12" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
-        <div><div class="ct">2. 風險壓力與槓桿測試（選填）</div><div class="cs">模擬配息縮水、市場大跌或額外質借加碼</div></div>
-      </div>
-
-      <div class="sec-title">如果市場變差了？（長期壓力測試）</div>
-      <div class="fg"><div class="fl2">假設配息每年縮水</div><div class="rr"><input type="range" id="divCut" min="0" max="60" step="1" value="0" oninput="calc()"><div class="rv" id="l-dc">0%</div></div></div>
-      <div class="fg"><div class="fl2">假設本金淨值下跌</div><div class="rr"><input type="range" id="navCut" min="0" max="60" step="1" value="0" oninput="calc()"><div class="rv" id="l-nc">0%</div></div><div class="hint">可於下一頁「結果總覽」及「年度試算表」看抗跌表現</div></div>
 
       <details class="adv-details" id="lev-details">
         <summary>
           <span>⚡ 是否額外質借／槓桿加碼？（<span id="lev-summary-tag">目前未開啟 0%</span>）</span>
-          <span style="font-size:.66rem;color:var(--txt3)">點擊設定 ▾</span>
+          <span style="font-size:.62rem;color:var(--txt3)">點擊設定 ▾</span>
         </summary>
         <div class="fg">
-          <div class="fl2">槓桿比例（最高 50%）<span id="levWarn" style="font-size:.6rem;font-weight:700;color:rgba(212,43,43,0);transition:color .25s">⚠ 已達上限</span></div>
+          <div class="fl2">槓桿比例（最高 50%）<span id="levWarn" style="font-size:.6rem;font-weight:700;color:rgba(212,43,43,0)">⚠ 已達上限</span></div>
           <div class="rr"><input type="range" id="lev" min="0" max="50" step="1" value="0" oninput="onLevPctChange()"><div class="rv" id="l-lev">0%</div></div>
-          <div style="display:flex;align-items:center;gap:6px;margin-top:6px;padding:7px 10px;background:var(--bg2);border:1px solid var(--border);border-radius:8px;font-size:.72rem;">
-            <span style="color:var(--txt3)">借入：</span><span style="font-weight:800;color:var(--red);font-variant-numeric:tabular-nums" id="lev-amt-display">0 萬元</span>
+          <div style="display:flex;align-items:center;gap:6px;margin-top:4px;padding:5px 8px;background:var(--bg2);border:1px solid var(--border);border-radius:7px;font-size:.68rem;">
+            <span style="color:var(--txt3)">借入：</span><span style="font-weight:800;color:var(--red)" id="lev-amt-display">0 萬元</span>
             <span style="color:var(--txt3);margin-left:auto">上限：<span id="levCapAmt">—</span> 萬元</span>
           </div>
         </div>
         <div class="fg"><div class="fl2">槓桿借貸成本（年利率）</div><div class="rr"><input type="range" id="levRate" min="1" max="15" step="0.25" value="4" oninput="calc()"><div class="rv" id="l-lr">4.00%</div></div></div>
-        <div id="lev-spread-row" style="display:none;padding:7px 10px;border-radius:8px;border:1px solid;font-size:.72rem;justify-content:space-between;align-items:center;margin-bottom:10px"><span style="color:var(--txt2)">槓桿利差</span><span style="font-weight:800" id="lev-spread">—</span></div>
+        <div id="lev-spread-row" style="display:none;padding:6px 9px;border-radius:7px;border:1px solid;font-size:.68rem;justify-content:space-between;align-items:center;margin-bottom:8px"><span style="color:var(--txt2)">槓桿利差</span><span style="font-weight:800" id="lev-spread">—</span></div>
         <div class="margin-box mb-off" id="margin-box">
           <div class="mb-title"><span id="mb-title-text">開啟槓桿後顯示維持率</span></div>
           <div class="mb-grid" id="mb-grid" style="display:none"><div class="mb-item"><div class="mb-label">總資產市值</div><div class="mb-value" id="mb-asset">—</div></div><div class="mb-item"><div class="mb-label">槓桿借入</div><div class="mb-value vr" id="mb-debt">—</div></div><div class="mb-item"><div class="mb-label">維持率</div><div class="mb-value" id="mb-ratio">—</div></div></div>
@@ -795,12 +875,12 @@ tfoot td{padding:9px 12px;font-size:.73rem;color:var(--txt3);font-style:italic;b
             <tr>
               <th style="text-align:left;min-width:70px">年份</th>
               <th>月配息</th><th>− 月還款</th><th id="th-fin-prin-ded" style="display:none">− 預扣本金</th><th>− 再投入</th><th>= 可動用</th>
-              <th>年還款</th><th>配息型市值</th><th>成長型市值</th>
+              <th>配息型市值</th><th>成長型市值</th>
               <th>投資市值</th><th>貸款餘額</th><th id="th-prep-prin" style="display:none">已準備還款本金</th>
             </tr>
           </thead>
           <tbody id="tbl-body"></tbody>
-          <tfoot><tr><td colspan="10" id="tbl-note">—</td></tr></tfoot>
+          <tfoot><tr><td colspan="9" id="tbl-note">—</td></tr></tfoot>
         </table>
       </div>
     </div>
@@ -874,14 +954,15 @@ function getRiFeeRate(){
   return Math.max(0, Math.min(100, Number(raw) || 0));
 }
 function syncEntryFeeTier(){
-  const IA = (+el('invAmt').value || 0) * W;
+  const IA = (+el('loanAmt').value || 0) * W;
+  if(el('invAmt')) el('invAmt').value = el('loanAmt').value;
   const tier = calcTierFeeRate(IA);
   if(!feeRateManual){
     if(el('feeRate')) el('feeRate').value = Math.min(8, tier);
     if(el('feeRateInput')) el('feeRateInput').value = tier.toFixed(1);
-    set('fee-tier-badge', `自動級距 ${tier.toFixed(1)}%`, 'var(--blue)');
+    set('fee-tier-badge', `自動 ${tier.toFixed(1)}%`, 'var(--blue)');
   } else {
-    set('fee-tier-badge', `已手動（原級距 ${tier.toFixed(1)}%）`, 'var(--orange)');
+    set('fee-tier-badge', `手動 (級距 ${tier.toFixed(1)}%)`, 'var(--orange)');
   }
 }
 function onManualFeeSlider(val){
@@ -921,39 +1002,129 @@ function resetRiFeeToTier(){
   calc();
 }
 
-function getDivPct(){
-  return el('divPct') ? Math.max(0, Math.min(100, Number(el('divPct').value) || 0)) : 100;
+const fmtTrim = (v, d=2) => {
+  const n = Number((+v || 0).toFixed(d));
+  return isFinite(n) ? n : 0;
+};
+function syncInputIfIdle(id, val){
+  const e = el(id);
+  if(e && document.activeElement !== e) e.value = val;
 }
+function getNumVal(id, min=0, max=Infinity, fallback=0){
+  const e = el(id);
+  if(!e) return fallback;
+  const v = Number(e.value);
+  return Math.max(min, Math.min(max, isFinite(v) ? v : fallback));
+}
+function getResvPct(){ return getNumVal('resvInput', 0, 100, 15); }
+function getDivPct(){ return getNumVal('divPctInput', 0, 100, 100); }
+function getReinvestPct(){ return getNumVal('reinvestInput', 0, 100, 10); }
+function getReinvestToAccPct(){ return getNumVal('reinvestToAccInput', 0, 100, 0); }
+
+function onRangePair(rangeId, numId, markAccManual){
+  const r = el(rangeId), n = el(numId);
+  if(r && n) n.value = r.value;
+  if(markAccManual) accRateManual = true;
+  syncAllocUI();
+  calc();
+}
+function onNumPair(rangeId, numId, rangeMax, markAccManual){
+  const r = el(rangeId), n = el(numId);
+  if(r && n){
+    const v = Math.max(0, Math.min(rangeMax, Number(n.value) || 0));
+    r.value = v;
+  }
+  if(markAccManual) accRateManual = true;
+  syncAllocUI();
+  calc();
+}
+
+function getAvailPoolAmt(){
+  const LA = (+el('loanAmt').value || 0) * W;
+  const FEE = getEntryFeeRate();
+  const resvPct = getResvPct();
+  return { LA, FEE, resvPct, feeAmt: LA*FEE/100, reserveAmt: LA*resvPct/100, investedAmt: Math.max(0, LA*(1 - resvPct/100 - FEE/100)) };
+}
+function onResvPctInput(val){
+  const pct = Math.max(0, Math.min(100, Number(val) || 0));
+  const { LA } = getAvailPoolAmt();
+  syncInputIfIdle('resvWanInput', fmtTrim((LA * pct / 100) / W, 2));
+  syncLevDisplay();
+  calc();
+}
+function onResvWanInput(val){
+  const wan = Math.max(0, Number(val) || 0);
+  const LA = (+el('loanAmt').value || 0) * W;
+  const pct = LA > 0 ? Math.max(0, Math.min(100, (wan * W / LA) * 100)) : 0;
+  syncInputIfIdle('resvInput', fmtTrim(pct, 2));
+  syncLevDisplay();
+  calc();
+}
+function onDivPctInput(val){
+  const divPct = Math.max(0, Math.min(100, Number(val) || 0));
+  const accPct = Math.max(0, 100 - divPct);
+  syncInputIfIdle('accPctInput', fmtTrim(accPct, 2));
+  const { investedAmt } = getAvailPoolAmt();
+  syncInputIfIdle('divWanInput', fmtTrim((investedAmt * divPct / 100) / W, 2));
+  syncInputIfIdle('accWanInput', fmtTrim((investedAmt * accPct / 100) / W, 2));
+  syncAllocUI();
+  calc();
+}
+function onAccPctInput(val){
+  const accPct = Math.max(0, Math.min(100, Number(val) || 0));
+  const divPct = Math.max(0, 100 - accPct);
+  syncInputIfIdle('divPctInput', fmtTrim(divPct, 2));
+  const { investedAmt } = getAvailPoolAmt();
+  syncInputIfIdle('divWanInput', fmtTrim((investedAmt * divPct / 100) / W, 2));
+  syncInputIfIdle('accWanInput', fmtTrim((investedAmt * accPct / 100) / W, 2));
+  syncAllocUI();
+  calc();
+}
+function onDivWanInput(val){
+  const wan = Math.max(0, Number(val) || 0);
+  const { investedAmt } = getAvailPoolAmt();
+  const divPct = investedAmt > 0 ? Math.max(0, Math.min(100, (wan * W / investedAmt) * 100)) : 0;
+  const accPct = Math.max(0, 100 - divPct);
+  syncInputIfIdle('divPctInput', fmtTrim(divPct, 2));
+  syncInputIfIdle('accPctInput', fmtTrim(accPct, 2));
+  syncInputIfIdle('accWanInput', fmtTrim((investedAmt * accPct / 100) / W, 2));
+  syncAllocUI();
+  calc();
+}
+function onAccWanInput(val){
+  const wan = Math.max(0, Number(val) || 0);
+  const { investedAmt } = getAvailPoolAmt();
+  const accPct = investedAmt > 0 ? Math.max(0, Math.min(100, (wan * W / investedAmt) * 100)) : 0;
+  const divPct = Math.max(0, 100 - accPct);
+  syncInputIfIdle('accPctInput', fmtTrim(accPct, 2));
+  syncInputIfIdle('divPctInput', fmtTrim(divPct, 2));
+  syncInputIfIdle('divWanInput', fmtTrim((investedAmt * divPct / 100) / W, 2));
+  syncAllocUI();
+  calc();
+}
+
 function syncAllocUI(){
   const divPct = getDivPct();
-  const accPct = 100 - divPct;
-  const ri = el('reinvest') ? (+el('reinvest').value || 0) : 0;
-  const riToAcc = el('reinvestToAcc') ? (+el('reinvestToAcc').value || 0) : 0;
+  const accPct = Math.max(0, 100 - divPct);
+  const ri = getReinvestPct();
+  const riToAcc = getReinvestToAccPct();
   const sRoute = el('surplusRoute') ? el('surplusRoute').value : 'cash';
   const hasAccFlow = accPct > 0 || (divPct > 0 && ri > 0 && riToAcc > 0) || sRoute === 'acc';
 
-  set('l-divpct', `配息 ${divPct}% / 成長 ${accPct}%`);
-  set('l-divpct-v', `${divPct}%`);
-  set('drate-share-badge', `佔配置 ${divPct}%`);
-  set('acc-share-badge', accPct > 0 ? `期初佔 ${accPct}%` : '由回流/結餘累積');
+  set('drate-share-badge', `佔實投 ${fmtTrim(divPct, 1)}%`);
+  set('acc-share-badge', accPct > 0 ? `期初佔 ${fmtTrim(accPct, 1)}%` : '由回流/結餘累積');
   if(el('fg-drate')) el('fg-drate').style.opacity = divPct === 0 ? '0.55' : '1';
-  set('drate-hint', divPct === 0
-    ? '目前為 100% 成長型無配息（配息部位 0%），此欄位不參與配息計算'
-    : '僅套用於配息型部位；成長型部位不會拉低此殖利率');
+  set('drate-hint', divPct === 0 ? '純成長型無配息（0%）' : '僅套用配息型部位');
 
   const accBox = el('acc-config-box');
   if(accBox) accBox.style.display = hasAccFlow ? 'block' : 'none';
 
-  set('l-ri-pct-tag', ri + '%');
+  set('l-ri-pct-tag', fmtTrim(ri, 1) + '%');
   const rBox = el('reinvest-route-box');
   if(rBox){
     rBox.style.display = (divPct > 0 && ri > 0) ? 'block' : 'none';
-    const riToDiv = 100 - riToAcc;
-    set('l-ri-route', `配息 ${riToDiv}% / 成長 ${riToAcc}%`);
-    set('l-ri-acc', `成長 ${riToAcc}%`);
-    set('ri-route-hint', riToAcc > 0
-      ? `每月再投入扣除回流手續費後，${riToAcc}% 轉入成長型部位，${riToDiv}% 滾回配息型部位`
-      : '目前 100% 滾回配息型部位；可向右滑動分流部分至成長型');
+    const riToDiv = Math.max(0, 100 - riToAcc);
+    set('l-ri-route', `配息 ${fmtTrim(riToDiv, 1)}% / 成長 ${fmtTrim(riToAcc, 1)}%`);
   }
 }
 function onDivPctChange(){
@@ -974,8 +1145,9 @@ function setAccMode(mode){
   calc();
 }
 function setReinvestToAcc(pct){
-  const r = el('reinvestToAcc');
-  if(r){ r.value = Math.max(0, Math.min(100, pct)); }
+  const p = Math.max(0, Math.min(100, pct));
+  if(el('reinvestToAcc')) el('reinvestToAcc').value = p;
+  if(el('reinvestToAccInput')) el('reinvestToAccInput').value = p;
   onReinvestRouteChange();
 }
 function onReinvestChange(){
@@ -1016,10 +1188,13 @@ const CLIENT_PRESETS = {
 function applyClientPreset(key){
   const cfg = CLIENT_PRESETS[key]; if(!cfg) return;
   activePresetKey = key;
-  document.querySelectorAll('.preset-card').forEach(c => c.classList.toggle('active', c.id === 'preset-' + key));
-  if(el('divPct')) el('divPct').value = cfg.divPct;
+  document.querySelectorAll('.preset-chip').forEach(c => c.classList.toggle('active', c.id === 'preset-' + key));
+  if(el('divPctInput')) el('divPctInput').value = cfg.divPct;
+  if(el('accPctInput')) el('accPctInput').value = 100 - cfg.divPct;
   if(el('reinvest')) el('reinvest').value = cfg.reinvest;
+  if(el('reinvestInput')) el('reinvestInput').value = cfg.reinvest;
   if(el('reinvestToAcc')) el('reinvestToAcc').value = cfg.riToAcc;
+  if(el('reinvestToAccInput')) el('reinvestToAccInput').value = cfg.riToAcc;
   if(el('surplusRoute')) el('surplusRoute').value = cfg.surplus;
   syncAllocUI();
   setAccMode(cfg.accMode);
@@ -1032,15 +1207,15 @@ function syncClientName(val){
   if(p3 && p3.value !== val) p3.value = val;
 }
 function updateExportAndTargetBanners(LA, MR, TM, GR, IA, DR, RES, RI, LEV, divPct, feeRate, riFeeRate){
-  const accPct = 100 - divPct;
-  const riToAcc = el('reinvestToAcc') ? (+el('reinvestToAcc').value||0) : 0;
-  const accR = el('accRate') ? (+el('accRate').value||0) : 0;
-  const accW = el('accWithdrawRate') ? (+el('accWithdrawRate').value||0) : 0;
+  const accPct = Math.max(0, 100 - divPct);
+  const riToAcc = getReinvestToAccPct();
+  const accR = getNumVal('accRateInput', 0, 100, 10);
+  const accW = getNumVal('accWithdrawRateInput', 0, 100, 8);
   const sRoute = el('surplusRoute') ? el('surplusRoute').value : 'cash';
   const annFee = el('annualFeeRate') ? (+el('annualFeeRate').value||0) : 0;
   const divTax = el('divTaxRate') ? (+el('divTaxRate').value||0) : 0;
 
-  const allocLabel = `配息型 ${divPct}% / 成長型 ${accPct}%`;
+  const allocLabel = `配息型 ${fmtTrim(divPct, 1)}% / 成長型 ${fmtTrim(accPct, 1)}%`;
   const allocNoteParts = [`進場費 ${feeRate.toFixed(1)}%`];
   if(divPct > 0) allocNoteParts.push(`配息殖利率 ${DR.toFixed(1)}%`);
   if(accPct > 0 || (RI > 0 && riToAcc > 0) || sRoute === 'acc'){
@@ -1190,7 +1365,7 @@ function onInvChange(){
 function onResvChange(){syncLevDisplay();calc();}
 function onLevPctChange(){syncLevDisplay();calc();}
 function getInvestedAmt(){
-  const ia=(+el('invAmt').value||0)*W, resv=+el('resv').value||0, fee=getEntryFeeRate();
+  const ia=(+el('loanAmt').value||0)*W, resv=getResvPct(), fee=getEntryFeeRate();
   return Math.max(0,ia*(1-resv/100-fee/100));
 }
 function syncLevDisplay(){
@@ -1242,16 +1417,24 @@ function calc(){
   syncLevDisplay();
 
   const LA=(+el('loanAmt').value||0)*W, MR=+el('mRate').value||0, TM=+el('term').value||0, GR=+el('grace').value||0;
-  const IA=(+el('invAmt').value||0)*W, DR=+el('dRate').value||0, RES=+el('resv').value||0;
-  const DC=+el('divCut').value||0, NC=+el('navCut').value||0, LEV=+el('lev').value||0, LR=+el('levRate').value||0;
-  const RI=+el('reinvest').value||0, FEE=getEntryFeeRate();
-  const divPct = getDivPct(), divShare = divPct / 100, accShare = 1 - divShare;
+  const IA=LA, DR=getNumVal('dRateInput', 0, 100, 10), RES=getResvPct();
+  const DC=getNumVal('divCutInput', 0, 100, 0), NC=getNumVal('navCutInput', 0, 100, 0), LEV=+el('lev').value||0, LR=+el('levRate').value||0;
+  const RI=getReinvestPct(), FEE=getEntryFeeRate();
+  const divPct = getDivPct(), accPct = Math.max(0, 100 - divPct), divShare = divPct / 100, accShare = accPct / 100;
 
   const feeAmt=IA*FEE/100, reserveAmt=IA*RES/100, investedAmt=Math.max(0,IA-reserveAmt-feeAmt);
+  const divAmt=investedAmt*divShare, accAmt=investedAmt*accShare;
   const leverageAmt=investedAmt*LEV/100, totalInvested=investedAmt+leverageAmt;
   const monthlyLevCost=leverageAmt*LR/100/12;
 
-  const riToAcc = el('reinvestToAcc') ? (+el('reinvestToAcc').value || 0) : 0;
+  syncInputIfIdle('resvInput', fmtTrim(RES, 2));
+  syncInputIfIdle('resvWanInput', fmtTrim(reserveAmt / W, 2));
+  syncInputIfIdle('divPctInput', fmtTrim(divPct, 2));
+  syncInputIfIdle('accPctInput', fmtTrim(accPct, 2));
+  syncInputIfIdle('divWanInput', fmtTrim(divAmt / W, 2));
+  syncInputIfIdle('accWanInput', fmtTrim(accAmt / W, 2));
+
+  const riToAcc = getReinvestToAccPct();
   const surplusRoute = el('surplusRoute') ? el('surplusRoute').value : 'cash';
   const annualFeeRate = el('annualFeeRate') ? (+el('annualFeeRate').value || 0) : 0;
   const divTaxRate = el('divTaxRate') ? (+el('divTaxRate').value || 0) : 0;
@@ -1265,24 +1448,23 @@ function calc(){
   if(!riFeeRateManual){
     if(el('riFeeRate')) el('riFeeRate').value = Math.min(8, estRiTier);
     if(el('riFeeRateInput')) el('riFeeRateInput').value = estRiTier.toFixed(1);
-    set('ri-fee-tier-badge', `自動級距 ${estRiTier.toFixed(1)}%`, 'var(--blue)');
+    set('ri-fee-tier-badge', `自動 ${estRiTier.toFixed(1)}%`, 'var(--blue)');
   } else {
-    set('ri-fee-tier-badge', `已手動（原級距 ${estRiTier.toFixed(1)}%）`, 'var(--orange)');
+    set('ri-fee-tier-badge', `手動 (級距 ${estRiTier.toFixed(1)}%)`, 'var(--orange)');
   }
   const RI_FEE = getRiFeeRate();
   if(el('ri-fee-hint')){
     set('ri-fee-hint', divShare > 0 && RI > 0
-      ? `預估單次回流約 ${fmt(estSingleRiAmt)} 元 → 對應級距 ${estRiTier.toFixed(1)}%（可調整為與進場不同的費率）`
-      : '依單次回流金額自動套用級距（可自由調整為與進場不同的費率）');
+      ? `預估單次回流約 ${fmt(estSingleRiAmt)} 元（級距 ${estRiTier.toFixed(1)}%），可調整為不同費率`
+      : '依單次回流金額自動套用級距（可自由調整費率）');
   }
 
-  set('l-dr',fmtP(DR,1));set('l-resv',RES+'%');set('l-lr',fmtP(LR));
-  set('l-dc',DC?'-'+DC+'%':'0%');set('l-nc',NC?'-'+NC+'%':'0%');set('l-ri',RI+'%');
+  set('l-lr',fmtP(LR));
   set('l-ri-human', divShare === 0
     ? '👉 目前為 100% 純成長型配置（無配息可再投入）'
     : (RI === 0
-      ? '👉 每月配息 100% 全部領出來繳房貸／花用（不再投入）'
-      : `👉 每月配息的 ${100-RI}% 拿來繳房貸／花用，${RI}% 自動再投資（扣回流費 ${RI_FEE.toFixed(1)}%）`));
+      ? '👉 每月配息 100% 領出繳貸／花用（不再投入）'
+      : `👉 配息 ${fmtTrim(100-RI,1)}% 領出繳貸、${fmtTrim(RI,1)}% 再投資（回流費 ${RI_FEE.toFixed(1)}%）`));
   set('lev-summary-tag', LEV > 0 ? `已開啟 ${LEV}%` : '目前未開啟 0%');
 
   let grPay,fullPay,totalPaid,totalInt,grN,repN,n;
@@ -1311,8 +1493,8 @@ function calc(){
   set('r-tp',fmt(totalPaid)+' 元');set('r-ti',fmt(totalInt)+' 元');
 
   const hasAnyAcc = accShare > 0 || (divShare > 0 && RI > 0 && riToAcc > 0) || surplusRoute === 'acc';
-  const accR = (hasAnyAcc && el('accRate')) ? (+el('accRate').value || 0) : 0;
-  const accW = (hasAnyAcc && accMode === 'withdraw' && el('accWithdrawRate')) ? (+el('accWithdrawRate').value || 0) : 0;
+  const accR = hasAnyAcc ? getNumVal('accRateInput', 0, 100, 10) : 0;
+  const accW = (hasAnyAcc && accMode === 'withdraw') ? getNumVal('accWithdrawRateInput', 0, 100, 8) : 0;
   set('l-accr', fmtP(accR, 1));
   set('l-accw', fmtP(accW, 1));
   set('l-afee', fmtP(annualFeeRate, 2));
@@ -1361,11 +1543,16 @@ function calc(){
     set('lev-spread',(levSpread>=0?'+':'')+fmtP(levSpread)+(levSpread<0?' ⚠ 負槓桿':''),levSpread>=0?'var(--green)':'var(--red)');
   }else{lsr.style.display='none';}
 
-  const safeIA=IA||1, iPct=(investedAmt/safeIA)*100, rPct=(reserveAmt/safeIA)*100, fPct=(feeAmt/safeIA)*100;
-  el('rb-i').style.width=iPct+'%'; el('rb-r').style.width=rPct+'%';
-  const rbf=el('rb-f'); if(rbf) rbf.style.width=fPct+'%';
-  set('rb-il','投入 '+fmtW(investedAmt)); set('rb-rl','備用 '+fmtW(reserveAmt)); set('rb-fl','手續費 '+fmtW(feeAmt));
-  set('rb-detail',fmtP(iPct,0)+' / '+fmtP(rPct,0)+' / '+fmtP(fPct,0));
+  const safeIA=IA||1, divBarPct=(divAmt/safeIA)*100, accBarPct=(accAmt/safeIA)*100, rPct=(reserveAmt/safeIA)*100, fPct=(feeAmt/safeIA)*100;
+  if(el('rb-div')) el('rb-div').style.width=divBarPct+'%';
+  if(el('rb-acc')) el('rb-acc').style.width=accBarPct+'%';
+  if(el('rb-r')) el('rb-r').style.width=rPct+'%';
+  if(el('rb-f')) el('rb-f').style.width=fPct+'%';
+  set('rb-div-lbl', fmtW(divAmt));
+  set('rb-acc-lbl', fmtW(accAmt));
+  set('rb-rl', fmtW(reserveAmt));
+  set('rb-fl', fmtW(feeAmt));
+  set('rb-detail', `實投 ${fmtW(investedAmt)} (${fmtTrim((investedAmt/safeIA)*100,1)}%)`);
 
   const monthlyFreeGrace = monthlyDiv - monthlyReinvest - grPay;
   const monthlyFreeRepay = monthlyDivRepayDisplay - monthlyReinvest - fullPay;
@@ -1664,7 +1851,7 @@ function renderTableFromSim(sim, meta){
   const tbody = el('tbl-body'); tbody.innerHTML = '';
   el('th-fin-prin-ded').style.display = showFinReserve ? '' : 'none';
   el('th-prep-prin').style.display = showFinReserve ? '' : 'none';
-  el('tbl-note').colSpan = showFinReserve ? 12 : 10;
+  el('tbl-note').colSpan = showFinReserve ? 11 : 9;
 
   const lastRow = sim.rows[sim.rows.length - 1];
   sim.rows.forEach(r => {
@@ -1695,7 +1882,6 @@ function renderTableFromSim(sim, meta){
       ${prinDedTd}
       <td class="${(divShare>0&&RI>0)?'tnum-g':'tnum-dim'}">${(divShare>0&&RI>0)?fmt(avgRi)+' 元':'—'}</td>
       <td class="${avgFree>=0?'tnum-g':'tnum-r'}">${ss(Math.round(avgFree))} 元</td>
-      <td class="tnum-dim">${fmt(r.annPay)} 元</td>
       <td class="tnum-g">${fmtW(r.divBal)}</td>
       <td class="vb" style="font-weight:700">${fmtW(r.accBal)}</td>
       <td class="tnum-g" style="font-weight:800">${fmtW(r.invBal)}</td>
@@ -1708,7 +1894,6 @@ function renderTableFromSim(sim, meta){
   const totPrepPrinTd = showFinReserve ? `<td class="vb" style="font-weight:800">${fmtW(sim.reservedPrinEnd)}</td>` : '';
   tbody.insertAdjacentHTML('beforeend',`<tr class="tr-total">
     <td>合計 / 期末</td><td>—</td><td>—</td>${totPrinDedTd}<td>—</td><td>—</td>
-    <td class="tnum-r">${fmt(sim.totPay)} 元</td>
     <td class="tnum-g">${fmtW(sim.endDivBal)}</td>
     <td class="vb" style="font-weight:800">${fmtW(sim.endAccBal)}</td>
     <td class="tnum-g">${fmtW(sim.endMkt)}</td><td>—</td>
