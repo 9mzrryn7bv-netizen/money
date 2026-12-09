@@ -408,6 +408,13 @@ tfoot td{padding:9px 12px;font-size:.73rem;color:var(--txt3);font-style:italic;b
       <div class="fg"><div class="fl2">一般型期間（科目一）</div><div class="iw"><input type="number" id="finGrace" value="3" min="0" max="39" step="0.5" oninput="calc()"><span class="sx">年</span></div><div class="hint">此期間只繳利息；結束後自動轉回復型</div></div>
       <div class="fg"><div class="fl2">科目四利率（回復型）</div><div class="iw"><input type="number" id="finRate2" value="2.5" min="0.1" max="20" step="0.05" oninput="calc()"><span class="sx">%</span></div></div>
       <div class="fg"><div class="fl2">理財型總年期</div><div class="iw"><input type="number" id="finTerm" value="20" min="1" max="40" step="1" oninput="calc()"><span class="sx">年</span></div><div class="hint">到期一次還清全部本金（科目一 + 科目四，共此年期）</div></div>
+      <div class="fg" style="margin-bottom:4px">
+        <div class="fl2">回復型期間是否預留還款本金？</div>
+        <div class="loan-mode-toggle" style="margin-bottom:4px">
+          <button type="button" class="lm-btn active" id="btn-fin-reserve" onclick="setFinReserveMode(true)">預留還款本金<br><span style="font-size:.6rem;opacity:.75">按月預扣攤提 · 到期還本</span></button>
+          <button type="button" class="lm-btn" id="btn-fin-noreserve" onclick="setFinReserveMode(false)">不預扣本金<br><span style="font-size:.6rem;opacity:.75">只繳利息 · 不預扣本金</span></button>
+        </div>
+      </div>
     </div>
 
     <div class="div"></div>
@@ -428,14 +435,14 @@ tfoot td{padding:9px 12px;font-size:.73rem;color:var(--txt3);font-style:italic;b
         <div class="rg3">
           <div class="frb-item"><div class="frb-label">科目一月繳（利息）</div><div class="frb-value vgold" id="fin-r-s1pay">—</div></div>
           <div class="frb-item"><div class="frb-label">科目四月繳（利息）</div><div class="frb-value vr" id="fin-r-s4pay">—</div></div>
-          <div class="frb-item"><div class="frb-label">每月應計本金（參考）</div><div class="frb-value vb" id="fin-r-monthly-principal">—</div></div>
+          <div class="frb-item"><div class="frb-label" id="fin-r-prin-lbl">每月應計本金（預留）</div><div class="frb-value vb" id="fin-r-monthly-principal">—</div></div>
         </div>
         <div class="rg2" style="margin-top:8px">
           <div class="frb-item"><div class="frb-label">到期應還本金</div><div class="frb-value vr" id="fin-r-balloon">—</div></div>
           <div class="frb-item"><div class="frb-label">總利息支出</div><div class="frb-value vr" id="fin-r-total-int">—</div></div>
         </div>
-        <div style="margin-top:10px;padding:8px 10px;background:rgba(154,111,0,.08);border-radius:8px;border:1px solid rgba(154,111,0,.2);font-size:.67rem;color:var(--gold);line-height:1.5">
-          ⚠ <span id="fin-r-term-label">到期</span>須一次還清全部本金 <strong id="fin-r-balloon2">—</strong>，請提前規劃資金。
+        <div id="fin-r-warn-box" style="margin-top:10px;padding:8px 10px;background:rgba(154,111,0,.08);border-radius:8px;border:1px solid rgba(154,111,0,.2);font-size:.67rem;color:var(--gold);line-height:1.5">
+          ⚠ <span id="fin-r-term-label">到期</span>須一次還清全部本金 <strong id="fin-r-balloon2">—</strong>，<span id="fin-r-warn-tail">目前按月預留準備還款本金。</span>
         </div>
       </div>
     </div>
@@ -1642,7 +1649,7 @@ function updateExportAndTargetBanners(LA, MR, TM, GR, IA, DR, RES, RI, LEV){
   const clientName = (el('clientName-p2')?.value || el('clientName-p3')?.value || '').trim();
   const nowStr = new Date().toLocaleString('zh-TW', { hour12: false });
   const loanDesc = loanMode === 'financial'
-    ? `理財型 · 貸款 ${fmtW(LA)} · 科目一 ${(+(el('finRate1').value||0)).toFixed(2)}% (${el('finGrace').value||0}年) / 科目四 ${(+(el('finRate2').value||0)).toFixed(2)}% · 共 ${el('finTerm').value||20} 年`
+    ? `理財型 · 貸款 ${fmtW(LA)} · 科目一 ${(+(el('finRate1').value||0)).toFixed(2)}% (${el('finGrace').value||0}年) / 科目四 ${(+(el('finRate2').value||0)).toFixed(2)}% · 共 ${el('finTerm').value||20} 年（${finReservePrincipal ? '預留還款本金' : '不預扣本金'}）`
     : `${TM<7?'信貸':'房貸'}（一般型）· 貸款 ${fmtW(LA)} · 年利率 ${MR.toFixed(2)}% · ${TM} 年${GR>0?'（寬限 '+GR+' 年）':''}`;
   const accR = el('accRate') ? (+el('accRate').value||0) : 0;
   const accW = el('accWithdrawRate') ? (+el('accWithdrawRate').value||0) : 0;
@@ -1810,6 +1817,14 @@ function renderMarginBox(totalInvested,leverageAmt,navCutPct){
 }
 
 let loanMode='normal';
+let finReservePrincipal=true;
+function setFinReserveMode(reserve){
+  finReservePrincipal=!!reserve;
+  const br=el('btn-fin-reserve'), bn=el('btn-fin-noreserve');
+  if(br) br.className='lm-btn'+(finReservePrincipal?' active':'');
+  if(bn) bn.className='lm-btn'+(!finReservePrincipal?' active':'');
+  calc();
+}
 function setLoanMode(mode){
   loanMode=mode;
   el('btn-normal').className='lm-btn'+(mode==='normal'?' active':'');
@@ -1838,11 +1853,15 @@ function calc(){
   if(loanMode==='financial'){
     const FR1=+el('finRate1').value||0,FR2=+el('finRate2').value||0, FG=+el('finGrace').value||0, FT=+el('finTerm').value||20;
     const FIN=Math.round(FT*12), s1m=Math.round(Math.min(FG*12,FIN)), s4m=FIN-s1m;
-    const s1pay=LA*(FR1/100/12), s4pay=LA*(FR2/100/12), finInt=s1pay*s1m+s4pay*s4m, mPrin=LA/FIN;
+    const s1pay=LA*(FR1/100/12), s4pay=LA*(FR2/100/12), finInt=s1pay*s1m+s4pay*s4m, mPrin=finReservePrincipal ? LA/FIN : 0;
     grPay=s1pay;fullPay=s4pay;grN=s1m;repN=s4m;n=FIN;totalPaid=finInt+LA;totalInt=finInt;
-    set('fin-r-s1pay',fmt(s1pay)+' 元');set('fin-r-s4pay',fmt(s4pay)+' 元');set('fin-r-monthly-principal',fmt(mPrin)+' 元');
+    set('fin-r-s1pay',fmt(s1pay)+' 元');set('fin-r-s4pay',fmt(s4pay)+' 元');
+    set('fin-r-prin-lbl',finReservePrincipal?'每月應計本金（預留）':'每月預扣本金');
+    set('fin-r-monthly-principal',finReservePrincipal?fmt(mPrin)+' 元':'0 元（不預扣）');
     set('fin-r-balloon',fmtW(LA));set('fin-r-balloon2',fmtW(LA));set('fin-r-total-int',fmt(finInt)+' 元');set('fin-r-term-label',FT+' 年後');
-    el('ltag').textContent='理財型';el('ltag').className='ltag lt-m';set('lhint',`${FT}年內只繳利息，到期一次還清本金`);
+    set('fin-r-warn-tail',finReservePrincipal?'目前按月預留準備還款本金，請依規劃累積本金部位。':'不逐月預扣本金（僅扣利息），到期須以投資資產或自有資金一次清償。');
+    el('ltag').textContent='理財型';el('ltag').className='ltag lt-m';
+    set('lhint',finReservePrincipal?`${FT}年內只繳利息，並按月預留還款本金`:`${FT}年內只繳利息，不預扣還款本金`);
   } else {
     const mr=MR/100/12; n=TM*12; grN=Math.round(Math.min(GR*12,n)); repN=n-grN; grPay=LA*mr;
     fullPay = mr===0 ? (repN>0?LA/repN:0) : (repN<=0 ? grPay : LA*mr*Math.pow(1+mr,repN)/(Math.pow(1+mr,repN)-1));
@@ -1885,7 +1904,7 @@ function calc(){
   const mr_for_table = loanMode==='financial' ? (+el('finRate2').value||0)/100/12 : MR/100/12;
   const simCfg = {
     LA, mr: mr_for_table, n, grN, repN, grPay, fullPay, monthlyLevCost, LEV, RI, DR,
-    totalInvested, reserveAmt, loanMode, divShare, accShare, accRate: accR, accMode, accWithdrawRate: accW,
+    totalInvested, reserveAmt, loanMode, finReservePrincipal, divShare, accShare, accRate: accR, accMode, accWithdrawRate: accW,
     riToAcc, reinvestMode, riDivShare, riAccShare, riDivRate, riAccRate,
     surplusRoute, annualFeeRate, divTaxRate, resvRate
   };
@@ -1974,11 +1993,11 @@ function calc(){
   const metBox = el('met-net-box');
 
   const mr_normal = loanMode==='normal' ? MR/100/12 : 0;
-  const finMonthlyPrincipal = loanMode==='financial' ? LA / n : 0;
+  const finMonthlyPrincipal = (loanMode==='financial' && finReservePrincipal) ? LA / n : 0;
   const dispInterest = loanMode==='financial' ? fullPay : LA * mr_normal;
   const dispPrincipal = loanMode==='financial' ? finMonthlyPrincipal : Math.max(0, fullPay - dispInterest);
   set('fv-interest', fmt(dispInterest)+' 元');
-  set('fv-principal', fmt(dispPrincipal)+' 元'+(loanMode==='financial' ? '（應計）' : ''));
+  set('fv-principal', loanMode==='financial' ? (finReservePrincipal ? fmt(dispPrincipal)+' 元（應計）' : '0 元（不預扣）') : fmt(dispPrincipal)+' 元');
 
   const monthlyFreeAdj = loanMode==='financial' ? monthlyFreeRepay - finMonthlyPrincipal : monthlyFreeRepay;
   set('fv-free', ss(monthlyFreeAdj)+' 元', monthlyFreeAdj>=0 ? 'var(--green)' : 'var(--red)');
@@ -1996,7 +2015,7 @@ function calc(){
   updateExportAndTargetBanners(LA, MR, TM, GR, IA, DR, RES, RI, LEV);
   renderTableFromSim(tblSim, {
     LA, n, grN, LEV, RI, DR, divShare, accShare, accR, accMode, accW,
-    loanMode, riToAcc, reinvestMode, riDivRate, riAccRate, riCodes: riStats.active.map(f=>f.code),
+    loanMode, finReservePrincipal, riToAcc, reinvestMode, riDivRate, riAccRate, riCodes: riStats.active.map(f=>f.code),
     hasAnyAcc, surplusRoute, annualFeeRate, divTaxRate, resvRate,
     stressed: tblStress, dc: DC, nc: NC
   });
@@ -2233,15 +2252,16 @@ function runDualTrackSim(cfg){
 }
 
 function renderTableFromSim(sim, meta){
-  const { LA, n, grN, LEV, RI, DR, divShare, accShare, accR, accMode, accW, loanMode, riToAcc, reinvestMode, riDivRate, riAccRate, riCodes, hasAnyAcc, surplusRoute, annualFeeRate, divTaxRate, stressed, dc, nc } = meta;
+  const { LA, n, grN, LEV, RI, DR, divShare, accShare, accR, accMode, accW, loanMode, finReservePrincipal = true, riToAcc, reinvestMode, riDivRate, riAccRate, riCodes, hasAnyAcc, surplusRoute, annualFeeRate, divTaxRate, stressed, dc, nc } = meta;
   const isFin = (loanMode === 'financial');
+  const showPrepPrin = isFin && finReservePrincipal;
   const tbody = el('tbl-body'); tbody.innerHTML = '';
-  el('th-prep-prin').style.display = isFin ? '' : 'none';
-  el('tbl-note').colSpan = isFin ? 11 : 10;
+  el('th-prep-prin').style.display = showPrepPrin ? '' : 'none';
+  el('tbl-note').colSpan = showPrepPrin ? 11 : 10;
 
   sim.rows.forEach(r => {
     const avgDiv = r.annDiv / 12, avgRi = r.annRi / 12, avgFree = r.annFree / 12;
-    const prepPrinTd = isFin ? `<td class="vb" style="font-weight:700">${fmtW((LA / n) * r.me)}</td>` : '';
+    const prepPrinTd = showPrepPrin ? `<td class="vb" style="font-weight:700">${fmtW((LA / n) * r.me)}</td>` : '';
     const lastRow = sim.rows[sim.rows.length - 1];
     let rc = '', tag = '', mpd = '';
     if(r.gm === 12){ rc='tr-grace'; tag='<span class="tag-sm tg-grace">寬限</span>'; mpd=fmt(lastParams.grPay)+' 元'; }
@@ -2261,7 +2281,7 @@ function renderTableFromSim(sim, meta){
     </tr>`);
   });
 
-  const totPrepPrinTd = isFin ? `<td class="vb">${fmtW(LA)}</td>` : '';
+  const totPrepPrinTd = showPrepPrin ? `<td class="vb">${fmtW(LA)}</td>` : '';
   tbody.insertAdjacentHTML('beforeend',`<tr class="tr-total">
     <td>合計</td><td>—</td><td>—</td><td>—</td><td>—</td>
     <td class="tnum-r">${fmt(sim.totPay)} 元</td><td class="${sim.totNet>=0?'tnum-g':'tnum-r'}">${ss(sim.totNet)} 元</td>
@@ -2283,7 +2303,7 @@ function renderTableFromSim(sim, meta){
     (annualFeeRate>0||divTaxRate>0)?`已扣除年費率 ${annualFeeRate.toFixed(2)}%${divTaxRate>0?`、配息稅 ${divTaxRate}%`:''}。`:'',
     grN>0?'寬限期只扣利息，不扣本金。':'',
     LEV>0?'月淨收入已扣除槓桿月成本。':'',
-    isFin?'理財型全程只扣利息，已準備還款本金為按月攤提之累計金額。':''
+    isFin?(finReservePrincipal?'理財型全程只扣利息，已準備還款本金為按月攤提之累計金額。':'理財型不預扣還款本金，全程只扣利息，到期須以投資資產或另籌資金一次還本。'):''
   ].filter(Boolean).join(' '));
 }
 
