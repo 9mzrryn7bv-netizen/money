@@ -1144,7 +1144,7 @@ input[type=range]::-webkit-slider-thumb:hover {
   <div class="nav-right">
     <button class="btn-xs settings-toggle" id="open-calculator-settings" type="button" aria-haspopup="dialog">設定</button>
     <button type="button" class="btn-wiz-toggle" id="btn-wiz-toggle" onclick="toggleWizardMode()">互動問答模式</button>
-    <div class="nav-ver" id="app-version" title="版本序號">v2.16</div>
+    <div class="nav-ver" id="app-version" title="版本序號">v2.17</div>
   </div>
 </header>
 
@@ -1338,14 +1338,14 @@ input[type=range]::-webkit-slider-thumb:hover {
         </div>
         <div class="fg" style="margin-bottom:0">
           <div class="fl2">
-            <span>本金進場手續費 <span id="fee-tier-badge" style="font-size:.74rem;color:var(--blue);font-weight:700">自動 2.5%</span></span>
+            <span>本金進場手續費 <span id="fee-tier-badge" style="font-size:.74rem;color:var(--blue);font-weight:700">自動 2.0%</span></span>
             <button type="button" class="btn-xs" onclick="resetFeeToTier()" style="padding:2px 8px;font-size:.72rem">重設</button>
           </div>
           <div class="rr">
-            <input type="range" id="feeRate" min="0" max="8" step="0.1" value="2.5" oninput="onManualFeeSlider(this.value)">
-            <div class="iw rr-num"><input type="number" id="feeRateInput" value="2.5" min="0" max="15" step="any" oninput="onManualFeeInput(this.value)"><span class="sx">%</span></div>
+            <input type="range" id="feeRate" min="0" max="8" step="0.1" value="2" oninput="onManualFeeSlider(this.value)">
+            <div class="iw rr-num"><input type="number" id="feeRateInput" value="2.0" min="0" max="15" step="any" oninput="onManualFeeInput(this.value)"><span class="sx">%</span></div>
           </div>
-          <div class="hint">依配息＋成長投入加總：&lt;200萬 5%｜200–500萬 4%｜500–1000萬 3%｜≥1000萬 2.5%</div>
+          <div class="hint">依配息＋成長投入加總：&lt;200萬 5%｜200–500萬 4%｜500–1000萬 3%｜≥1000萬 2%</div>
         </div>
       </div>
 
@@ -1641,7 +1641,7 @@ input[type=range]::-webkit-slider-thumb:hover {
     <div class="card"><div class="sh">操作策略建議</div><div id="strats"></div></div>
 
     <div class="export-only export-report-footer">
-      <span>專業財務顧問團隊 · 貸款配息試算系統 v2.16</span>
+      <span>專業財務顧問團隊 · 貸款配息試算系統 v2.17</span>
       <span>本報表僅供財務規劃參考，實際配息與淨值波動依市場及商品條款為準</span>
     </div>
   </div>
@@ -1714,7 +1714,7 @@ input[type=range]::-webkit-slider-thumb:hover {
     </div>
 
     <div class="export-only export-report-footer">
-      <span>專業財務顧問團隊 · 貸款配息試算系統 v2.16</span>
+      <span>專業財務顧問團隊 · 貸款配息試算系統 v2.17</span>
       <span>本報表僅供財務規劃參考，實際配息與淨值波動依市場及商品條款為準</span>
     </div>
   </div>
@@ -1765,7 +1765,7 @@ function calcTierFeeRate(amountYuan){
   if(wan < 200) return 5.0;
   if(wan < 500) return 4.0;
   if(wan < 1000) return 3.0;
-  return 2.5;
+  return 2.0;
 }
 
 let feeRateManual = false;
@@ -3301,7 +3301,7 @@ function renderWizardStep(autoFocus=true){
   } else if(st.id === 'entryFee'){
     const tier = calcTierFeeRate(alloc.grossInvestAmt);
     bodyHtml = numStepHtml('請確認「本金進場手續費」費率', `依進入投資加總 ${fmtW(alloc.grossInvestAmt)} 自動帶入級距 ${tier.toFixed(1)}%，如需專案優惠可直接修改。`, 'feeRateInput', getEntryFeeRate(), '%', 'entryFee',
-      [{l:`自動級距 ${tier.toFixed(1)}%`,v:tier},{l:'0%',v:0},{l:'2.5%',v:2.5},{l:'3%',v:3},{l:'4%',v:4},{l:'5%',v:5}],
+      [{l:`自動級距 ${tier.toFixed(1)}%`,v:tier},{l:'0%',v:0},{l:'2%',v:2},{l:'3%',v:3},{l:'4%',v:4},{l:'5%',v:5}],
       `<button type="button" class="btn-prev" onclick="resetFeeToTier();renderWizardStep(false)" style="padding:12px 14px;white-space:nowrap">重設級距</button>`);
   } else if(st.id === 'strategy'){
     bodyHtml = `
@@ -3345,7 +3345,7 @@ function renderWizardStep(autoFocus=true){
       [{l:'0% (全買配息型)',v:0},{l:'50% (各半)',v:50},{l:'100% (全買成長型)',v:100}]);
   } else if(st.id === 'riFee'){
     bodyHtml = numStepHtml('請確認每月「回流再投入手續費」費率', '預設依單次回流金額自動套用級距，可設定與進場不同的費率。', 'riFeeRateInput', getRiFeeRate(), '%', 'riFee',
-      [{l:'0%',v:0},{l:'2.5%',v:2.5},{l:'3%',v:3},{l:'5% (小額級距)',v:5}],
+      [{l:'0%',v:0},{l:'2%',v:2},{l:'3%',v:3},{l:'5% (小額級距)',v:5}],
       `<button type="button" class="btn-prev" onclick="resetRiFeeToTier();renderWizardStep(false)" style="padding:12px 14px;white-space:nowrap">重設級距</button>`);
   } else if(st.id === 'summary'){
     calc();

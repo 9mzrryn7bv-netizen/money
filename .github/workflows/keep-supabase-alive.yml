@@ -1,0 +1,36 @@
+name: Keep Supabase Alive
+
+on:
+  schedule:
+    # 每 3 天執行一次（UTC 02:17 = 台灣時間 10:17），避免 Supabase 免費版因 7 天無活動自動暫停
+    - cron: '17 2 */3 * *'
+  workflow_dispatch:
+
+jobs:
+  ping-supabase:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase Database & Auth
+        env:
+          SUPABASE_URL: https://roiupxausybcfplexwsk.supabase.co
+          SUPABASE_KEY: sb_publishable_Jlalv3BaKF4-2TRpDRx7CQ_X5ILexY_
+        run: |
+          set -e
+          echo "Checking Supabase Auth health..."
+          AUTH_CODE=$(curl -sS -o /dev/null -w "%{http_code}" --max-time 15 \
+            -H "apikey: ${SUPABASE_KEY}" \
+            "${SUPABASE_URL}/auth/v1/health")
+          echo "Auth health HTTP status: ${AUTH_CODE}"
+
+          echo "Running lightweight REST query on reports table..."
+          DB_CODE=$(curl -sS -o /dev/null -w "%{http_code}" --max-time 15 \
+            -H "apikey: ${SUPABASE_KEY}" \
+            -H "Authorization: Bearer ${SUPABASE_KEY}" \
+            "${SUPABASE_URL}/rest/v1/reports?select=id&limit=1")
+          echo "REST query HTTP status: ${DB_CODE}"
+
+          if [ "${AUTH_CODE}" -ge 500 ] || [ "${AUTH_CODE}" -eq 000 ] || [ "${DB_CODE}" -ge 500 ] || [ "${DB_CODE}" -eq 000 ]; then
+            echo "Supabase appears paused or unreachable!"
+            exit 1
+          fi
+          echo "Supabase keep-alive ping succeeded."
