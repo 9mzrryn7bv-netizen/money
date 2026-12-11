@@ -1206,7 +1206,7 @@ input[type=range]::-webkit-slider-thumb:hover {
   </div>
 </div>
 
-<div class="pages" id="main-pages">
+<div class="pages" id="main-pages" style="display:none">
 
 <!-- PAGE 0: 貸款設定 -->
 <div class="page active" id="page0" role="region" aria-labelledby="step-title-0">
@@ -2984,6 +2984,8 @@ function chooseEntryMode(mode){
   else exitWizard(0);
 }
 function openWizard(){
+  const entry = el('entry-view');
+  if(entry) entry.classList.remove('open');
   wizardOpen = true;
   wizardStepIdx = 0;
   wizardStrategy = activePresetKey || 'custom';
@@ -2995,6 +2997,8 @@ function openWizard(){
   renderWizardStep();
 }
 function exitWizard(targetTab){
+  const entry = el('entry-view');
+  if(entry) entry.classList.remove('open');
   wizardOpen = false;
   if(el('main-tabbar')) el('main-tabbar').style.display = '';
   if(el('main-pages')) el('main-pages').style.display = '';
