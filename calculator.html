@@ -342,6 +342,37 @@ input.ro-locked{background:var(--bg3)!important;color:var(--navy)!important;bord
 .btn-wiz-toggle:hover{background:var(--theme-accent-fill);border-color:var(--theme-accent-light)}
 .btn-wiz-toggle.active{background:var(--theme-accent);color:#ffffff;border-color:var(--theme-accent)}
 
+/* ── 進場模式選擇（新手友善 / 資深老手） ── */
+.entry-view{display:none;flex:1;overflow-y:auto;padding:28px 20px;background:var(--bg)}
+.entry-view.open{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.entry-shell{width:100%;max-width:780px;margin:auto 0;display:flex;flex-direction:column;gap:22px;animation:wizFade .2s ease}
+.entry-head{text-align:center}
+.entry-badge{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.06em;color:var(--theme-accent-hover);background:var(--theme-accent-soft);border:1px solid var(--theme-accent-border);padding:4px 12px;border-radius:20px;margin-bottom:10px}
+.entry-title{font-size:1.68rem;font-weight:800;color:var(--navy);line-height:1.35;margin-bottom:8px}
+.entry-sub{font-size:.96rem;color:var(--txt2);line-height:1.6}
+.entry-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.entry-card{text-align:left;background:var(--bg2);border:1.5px solid var(--border);border-radius:16px;padding:26px 24px 22px;cursor:pointer;transition:all .18s ease;font-family:inherit;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shc);position:relative}
+.entry-card:hover{border-color:var(--theme-accent);transform:translateY(-2px);box-shadow:0 8px 24px rgba(var(--theme-accent-rgb),.12)}
+.entry-card:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.entry-card.featured{border-color:var(--theme-accent-border);background:linear-gradient(180deg,var(--theme-accent-soft) 0%,var(--bg2) 44%)}
+.entry-card-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.entry-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:var(--theme-accent-soft);border:1px solid var(--theme-accent-border);color:var(--theme-accent);flex-shrink:0}
+.entry-card.pro .entry-icon{background:var(--bg3);border-color:var(--border2);color:var(--navy)}
+.entry-pill{font-size:.74rem;font-weight:700;padding:3px 10px;border-radius:20px;background:var(--theme-accent);color:#ffffff}
+.entry-card.pro .entry-pill{background:var(--bg3);color:var(--txt2);border:1px solid var(--border2)}
+.entry-card-title{font-size:1.28rem;font-weight:800;color:var(--navy);margin-top:4px}
+.entry-card-sub{font-size:.9rem;font-weight:700;color:var(--theme-accent-hover)}
+.entry-card.pro .entry-card-sub{color:var(--txt2)}
+.entry-card-desc{font-size:.86rem;color:var(--txt2);line-height:1.6;flex:1}
+.entry-card-cta{margin-top:8px;padding-top:12px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;font-size:.92rem;font-weight:700;color:var(--theme-accent)}
+.entry-card.pro .entry-card-cta{color:var(--navy)}
+.entry-foot{text-align:center;font-size:.82rem;color:var(--txt3)}
+@media(max-width:640px){
+  .entry-title{font-size:1.36rem}
+  .entry-grid{grid-template-columns:1fr}
+  .entry-card{padding:20px 18px}
+}
+
 /* ── 互動問答模式（一題一欄位引導） ── */
 .wiz-view{display:none;flex:1;overflow-y:auto;padding:24px 20px;background:var(--bg)}
 .wiz-view.open{display:flex;flex-direction:column;align-items:center}
@@ -428,11 +459,49 @@ input.ro-locked{background:var(--bg3)!important;color:var(--navy)!important;bord
     <button class="btn-xs settings-toggle" id="open-calculator-settings" type="button" aria-haspopup="dialog">設定</button>
     <button type="button" class="btn-wiz-toggle" id="btn-wiz-toggle" onclick="toggleWizardMode()">互動問答模式</button>
     <div class="nav-badge">財務試算 · 僅供參考</div>
-    <div class="nav-ver" id="app-version" title="版本序號">v2.11</div>
+    <div class="nav-ver" id="app-version" title="版本序號">v2.12</div>
   </div>
 </nav>
 
-<div class="tabbar" id="main-tabbar">
+<div class="entry-view open" id="entry-view">
+  <div class="entry-shell">
+    <div class="entry-head">
+      <div class="entry-badge">選擇操作方式</div>
+      <h1 class="entry-title">請問您想如何開始試算？</h1>
+      <p class="entry-sub">兩種模式共用同一套試算引擎，過程中隨時都能在右上角自由切換。</p>
+    </div>
+    <div class="entry-grid">
+      <button type="button" class="entry-card featured" id="btn-entry-novice" onclick="chooseEntryMode('wizard')">
+        <div class="entry-card-top">
+          <div class="entry-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 10h8"/><path d="M8 14h5"/></svg>
+          </div>
+          <span class="entry-pill">推薦新手</span>
+        </div>
+        <div class="entry-card-title">新手友善</div>
+        <div class="entry-card-sub">一題一題互動問答引導</div>
+        <div class="entry-card-desc">透過直覺問答依序填入房貸類型、金額、配置比例與目標策略，完成後直接產出結果總覽與年度試算表。</div>
+        <div class="entry-card-cta"><span>進入互動問答</span><span aria-hidden="true">→</span></div>
+      </button>
+
+      <button type="button" class="entry-card pro" id="btn-entry-pro" onclick="chooseEntryMode('calculator')">
+        <div class="entry-card-top">
+          <div class="entry-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          </div>
+          <span class="entry-pill">快速直達</span>
+        </div>
+        <div class="entry-card-title">資深老手</div>
+        <div class="entry-card-sub">完整試算器介面</div>
+        <div class="entry-card-desc">直接進入標準四步驟試算表單，自由調整貸款結構、手續費級距、投資比例、壓力測試與進階參數。</div>
+        <div class="entry-card-cta"><span>進入試算器介面</span><span aria-hidden="true">→</span></div>
+      </button>
+    </div>
+    <div class="entry-foot">提示：進入後可隨時點擊右上角「互動問答模式 / 返回一般模式」切換介面</div>
+  </div>
+</div>
+
+<div class="tabbar" id="main-tabbar" style="display:none">
   <button class="tab-btn active" id="tab0" onclick="goTab(0)"><span class="tab-num">1</span>貸款設定</button>
   <span class="tab-sep"></span>
   <button class="tab-btn" id="tab1" onclick="goTab(1)"><span class="tab-num">2</span>投資設定</button>
@@ -453,7 +522,7 @@ input.ro-locked{background:var(--bg3)!important;color:var(--navy)!important;bord
   </div>
 </div>
 
-<div class="pages" id="main-pages">
+<div class="pages" id="main-pages" style="display:none">
 
 <!-- PAGE 0: 貸款設定 -->
 <div class="page active" id="page0">
@@ -858,7 +927,7 @@ input.ro-locked{background:var(--bg3)!important;color:var(--navy)!important;bord
     <div class="card"><div class="sh">操作策略建議</div><div id="strats"></div></div>
 
     <div class="export-only export-report-footer">
-      <span>專業財務顧問團隊 · 貸款配息試算系統 v2.11</span>
+      <span>專業財務顧問團隊 · 貸款配息試算系統 v2.12</span>
       <span>本報表僅供財務規劃參考，實際配息與淨值波動依市場及商品條款為準</span>
     </div>
   </div>
@@ -920,7 +989,7 @@ input.ro-locked{background:var(--bg3)!important;color:var(--navy)!important;bord
     </div>
 
     <div class="export-only export-report-footer">
-      <span>專業財務顧問團隊 · 貸款配息試算系統 v2.11</span>
+      <span>專業財務顧問團隊 · 貸款配息試算系統 v2.12</span>
       <span>本報表僅供財務規劃參考，實際配息與淨值波動依市場及商品條款為準</span>
     </div>
   </div>
@@ -2167,6 +2236,17 @@ function buildStrats(MR,DR,LR,be,LA,IA,grN,GR,netFull,cover,TM,isP,gap,resv,inv,
   el('strats').innerHTML=items.map((it,i)=>`<div class="si"><div class="sn">${i+1}</div><div class="st"><strong>${it.t}</strong>${it.d}</div></div>`).join('');
 }
 
+/* ── 進場模式選擇（新手友善 / 資深老手） ── */
+function chooseEntryMode(mode){
+  const entry = el('entry-view');
+  if(entry) entry.classList.remove('open');
+  if(mode === 'wizard'){
+    openWizard();
+  } else {
+    exitWizard(0);
+  }
+}
+
 /* ── 互動問答精靈（一題一欄位引導輸入） ── */
 let wizardOpen = false;
 let wizardStepIdx = 0;
@@ -2177,6 +2257,8 @@ function toggleWizardMode(){
   else openWizard();
 }
 function openWizard(){
+  const entry = el('entry-view');
+  if(entry) entry.classList.remove('open');
   wizardOpen = true;
   wizardStepIdx = 0;
   wizardStrategy = activePresetKey || 'custom';
@@ -2188,6 +2270,8 @@ function openWizard(){
   renderWizardStep();
 }
 function exitWizard(targetTab){
+  const entry = el('entry-view');
+  if(entry) entry.classList.remove('open');
   wizardOpen = false;
   if(el('main-tabbar')) el('main-tabbar').style.display = '';
   if(el('main-pages')) el('main-pages').style.display = '';
