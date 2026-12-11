@@ -7,21 +7,26 @@
 <script>
 const calculatorThemes = ['teal', 'navy', 'plum', 'terracotta', 'rose', 'ochre', 'graphite'];
 const calculatorThemeKey = 'loan-calculator-theme';
+const calculatorAppearanceKey = 'loan-calculator-appearance';
+const calculatorAppearances = ['light', 'soft', 'dark'];
+document.documentElement.dataset.appearance = 'soft';
 try {
   const savedTheme = localStorage.getItem(calculatorThemeKey);
   if (calculatorThemes.includes(savedTheme)) document.documentElement.dataset.theme = savedTheme;
+  const savedAppearance = localStorage.getItem(calculatorAppearanceKey);
+  if (calculatorAppearances.includes(savedAppearance)) document.documentElement.dataset.appearance = savedAppearance;
 } catch {}
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <style>
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 :root{
-  --bg:var(--theme-page);--bg2:#ffffff;--bg3:var(--theme-page);--bg4:var(--theme-border);
+  --bg:var(--theme-page);--bg2:var(--theme-surface);--bg3:var(--theme-neutral);--bg4:var(--theme-border);
   --border:var(--theme-border);--border2:var(--theme-border-strong);
   --navy:var(--theme-heading);--navy2:var(--theme-secondary);
   --blue:var(--theme-accent);--bdim:var(--theme-accent-soft);
-  --green:#276b37;--gdim:#edf6e9;
-  --red:#b12d46;--rdim:#fceef0;
+  --green:var(--success);--gdim:#edf6e9;
+  --red:var(--danger);--rdim:#fceef0;
   --gold:var(--theme-muted);--goldim:var(--theme-neutral);
   --orange:#965615;
   --txt:var(--theme-text);--txt2:var(--theme-muted);--txt3:var(--theme-subtle);
@@ -34,7 +39,7 @@ html,body{height:100%;overflow:hidden}
 body{background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,'PingFang TC','Noto Sans TC','Microsoft JhengHei','Helvetica Neue',sans-serif;font-size:16px;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
 
 /* ── 頂部導覽 ── */
-.nav{height:var(--nav-h);background:#ffffff;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 24px;flex-shrink:0;z-index:100}
+.nav{height:var(--nav-h);background:var(--bg2);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 24px;flex-shrink:0;z-index:100}
 .nav-brand{display:flex;align-items:center;gap:10px}
 .nav-logo{width:32px;height:32px;border-radius:9px;background:var(--theme-accent-soft);border:1px solid var(--theme-accent-border);display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .nav-title{font-size:1.08rem;font-weight:700;letter-spacing:.02em;color:var(--txt)}
@@ -48,7 +53,7 @@ body{background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSys
 .tab-btn:hover{color:var(--txt2);background:var(--bg3)}
 .tab-num{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--border2);display:inline-flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700;color:var(--txt3);transition:all .18s;flex-shrink:0}
 .tab-btn.active{color:var(--theme-accent-hover);background:var(--theme-accent-soft)}
-.tab-btn.active .tab-num{background:var(--theme-accent);border-color:var(--theme-accent);color:#ffffff;font-weight:700}
+.tab-btn.active .tab-num{background:var(--theme-accent);border-color:var(--theme-accent);color:var(--on-accent);font-weight:700}
 .tab-btn.done{color:var(--txt2)}
 .tab-btn.done .tab-num{background:var(--gdim);border-color:var(--green);color:var(--green)}
 .tab-sep{width:28px;height:1px;background:var(--border2);flex-shrink:0}
@@ -81,8 +86,8 @@ input:hover,select:hover{border-color:var(--theme-input-hover)}
 input:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(var(--theme-accent-rgb),.12)}
 .rr{display:flex;align-items:center;gap:9px;margin-top:4px}
 input[type=range]{flex:1;-webkit-appearance:none;height:4px;border-radius:4px;background:var(--bg4);outline:none;border:none;cursor:pointer}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;background:var(--theme-accent);border:2px solid #ffffff;border-radius:50%;box-shadow:0 1px 3px rgba(var(--theme-accent-rgb),.3);cursor:pointer}
-input[type=range]::-moz-range-thumb{width:14px;height:14px;background:var(--theme-accent);border:2px solid #ffffff;border-radius:50%}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;background:var(--theme-accent);border:2px solid var(--bg2);border-radius:50%;box-shadow:0 1px 3px rgba(var(--theme-accent-rgb),.3);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;background:var(--theme-accent);border:2px solid var(--bg2);border-radius:50%}
 .rv{min-width:54px;text-align:right;font-size:.92rem;font-weight:700;color:var(--txt);font-variant-numeric:tabular-nums}
 .hint{font-size:.78rem;color:var(--txt3);margin-top:4px;line-height:1.5}
 .div{height:1px;background:var(--border);margin:14px 0}
@@ -92,8 +97,8 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;background:var(--them
 .loan-mode-toggle{display:flex;background:var(--bg4);padding:3px;border-radius:9px;margin-bottom:14px;gap:3px}
 .lm-btn{flex:1;padding:9px 6px;font-size:.88rem;font-weight:600;border:1px solid transparent;background:transparent;color:var(--txt2);cursor:pointer;border-radius:7px;transition:all .15s;text-align:center;line-height:1.3;font-family:inherit}
 .lm-btn:hover{color:var(--txt)}
-.lm-btn.active{background:#ffffff;color:var(--theme-accent-hover);border-color:var(--theme-accent-border);box-shadow:0 1px 3px rgba(var(--theme-accent-rgb),.12)}
-.lm-btn.active.financial{background:#ffffff;color:var(--theme-accent-hover);border-color:var(--theme-accent-border);box-shadow:0 1px 3px rgba(var(--theme-accent-rgb),.12)}
+.lm-btn.active{background:var(--bg2);color:var(--theme-accent-hover);border-color:var(--theme-accent-border);box-shadow:0 1px 3px rgba(var(--theme-accent-rgb),.12)}
+.lm-btn.active.financial{background:var(--bg2);color:var(--theme-accent-hover);border-color:var(--theme-accent-border);box-shadow:0 1px 3px rgba(var(--theme-accent-rgb),.12)}
 .gen-only{display:block}.gen-only.hide{display:none}
 .fin-only{display:none}.fin-only.show{display:block}
 
@@ -112,13 +117,13 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;background:var(--them
 .frb-item{background:var(--bg2);border-radius:8px;padding:10px 12px;border:1px solid var(--border)}
 .frb-label{font-size:.78rem;color:var(--txt2);margin-bottom:4px}
 .frb-value{font-size:1.12rem;font-weight:700;font-variant-numeric:tabular-nums}
-.warn-note{margin-top:10px;padding:10px 12px;background:rgba(150,86,21,.06);border-radius:8px;border:1px solid rgba(150,86,21,.18);font-size:.82rem;color:#77480d;line-height:1.55}
+.warn-note{margin-top:10px;padding:10px 12px;background:rgba(var(--warning-rgb),.06);border-radius:8px;border:1px solid rgba(var(--warning-rgb),.18);font-size:.82rem;color:var(--warning);line-height:1.55}
 
 /* ── 槓桿維持率 ── */
 .margin-box{border-radius:10px;padding:12px 14px;border:1px solid;margin-top:10px;transition:all .3s}
-.mb-safe{background:rgba(39,107,55,.05);border-color:rgba(39,107,55,.22)}
-.mb-warn{background:rgba(150,86,21,.06);border-color:rgba(150,86,21,.26)}
-.mb-danger{background:rgba(177,45,70,.06);border-color:rgba(177,45,70,.26)}
+.mb-safe{background:rgba(var(--success-rgb),.05);border-color:rgba(var(--success-rgb),.22)}
+.mb-warn{background:rgba(var(--warning-rgb),.06);border-color:rgba(var(--warning-rgb),.26)}
+.mb-danger{background:rgba(var(--danger-rgb),.06);border-color:rgba(var(--danger-rgb),.26)}
 .mb-off{background:var(--bg3);border-color:var(--border)}
 .mb-title{font-size:.72rem;font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:5px}
 .mb-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
@@ -140,9 +145,9 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;background:var(--them
 
 /* ── 結論橫幅 ── */
 .verd{display:flex;align-items:center;gap:14px;padding:15px 18px;border-radius:var(--r);border:1px solid;border-left-width:4px;margin-bottom:14px;background:var(--bg2);box-shadow:var(--sh);transition:all .3s}
-.vv-win{border-color:rgba(39,107,55,.25);border-left-color:var(--green)}
-.vv-lose{border-color:rgba(177,45,70,.25);border-left-color:var(--red)}
-.vv-even{border-color:rgba(150,86,21,.25);border-left-color:var(--gold)}
+.vv-win{border-color:rgba(var(--success-rgb),.25);border-left-color:var(--green)}
+.vv-lose{border-color:rgba(var(--danger-rgb),.25);border-left-color:var(--red)}
+.vv-even{border-color:rgba(var(--warning-rgb),.25);border-left-color:var(--gold)}
 .vi{width:38px;height:38px;min-width:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.05rem;font-weight:800}
 .vv-win .vi{background:var(--gdim);color:var(--green)}
 .vv-lose .vi{background:var(--rdim);color:var(--red)}
@@ -153,8 +158,8 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;background:var(--them
 .mets{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
 @media(max-width:700px){.mets{grid-template-columns:repeat(2,1fr)}}
 .met{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:13px 14px;box-shadow:var(--sh)}
-.met.highlight-metric{border-color:rgba(39,107,55,.3);background:linear-gradient(180deg,rgba(39,107,55,.05),#fff)}
-.met.highlight-metric.is-red{border-color:rgba(177,45,70,.3);background:linear-gradient(180deg,rgba(177,45,70,.05),#fff)}
+.met.highlight-metric{border-color:rgba(var(--success-rgb),.3);background:linear-gradient(180deg,rgba(var(--success-rgb),.05),var(--bg2))}
+.met.highlight-metric.is-red{border-color:rgba(var(--danger-rgb),.3);background:linear-gradient(180deg,rgba(var(--danger-rgb),.05),var(--bg2))}
 .ml{font-size:.8rem;color:var(--txt2);margin-bottom:6px;font-weight:500}
 .mv{font-size:1.28rem;font-weight:700;font-variant-numeric:tabular-nums}
 .ms{font-size:.76rem;color:var(--txt3);margin-top:4px}
@@ -183,8 +188,8 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;background:var(--them
 .fi{display:none}
 .fl-l{font-size:.8rem;color:var(--txt2);text-align:center;white-space:nowrap}
 .fl-v{font-size:1.02rem;font-weight:700;text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--txt)}
-.fs-net{background:rgba(39,107,55,.06);padding:14px 18px;border-left:1px solid var(--border)}
-.fs-net.is-red{background:rgba(177,45,70,.06)}
+.fs-net{background:rgba(var(--success-rgb),.06);padding:14px 18px;border-left:1px solid var(--border)}
+.fs-net.is-red{background:rgba(var(--danger-rgb),.06)}
 
 /* ── 表格 ── */
 .sh{font-size:.94rem;font-weight:700;color:var(--txt);margin-bottom:10px}
@@ -216,13 +221,13 @@ tfoot td{padding:11px 12px;font-size:.8rem;color:var(--txt2);line-height:1.6;bor
 /* ── 按鈕 ── */
 .calc-btn-wrap{display:flex;justify-content:flex-end;margin-top:14px}
 .page-nav{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
-.btn-next{display:inline-flex;align-items:center;gap:6px;background:var(--theme-accent);color:#ffffff;border:none;border-radius:8px;padding:10px 22px;font-size:.92rem;font-weight:600;cursor:pointer;transition:all .15s;font-family:inherit}
+.btn-next{display:inline-flex;align-items:center;gap:6px;background:var(--theme-accent);color:var(--on-accent);border:none;border-radius:8px;padding:10px 22px;font-size:.92rem;font-weight:600;cursor:pointer;transition:all .15s;font-family:inherit}
 .btn-next:hover{background:var(--theme-accent-hover)}
 .btn-prev{display:inline-flex;align-items:center;gap:6px;background:var(--bg2);color:var(--txt2);border:1px solid var(--border2);border-radius:8px;padding:10px 22px;font-size:.92rem;font-weight:600;cursor:pointer;transition:all .15s;font-family:inherit}
 .btn-prev:hover{background:var(--bg3);color:var(--txt)}
 .btn-xs{background:var(--bg2);border:1px solid var(--border2);color:var(--txt2);font-size:.78rem;font-weight:600;padding:4px 10px;border-radius:6px;cursor:pointer;transition:all .15s;white-space:nowrap;font-family:inherit}
 .btn-xs:hover{border-color:var(--blue);color:var(--blue);background:var(--bdim)}
-.btn-xs.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn-xs.primary{background:var(--blue);border-color:var(--blue);color:var(--on-accent)}
 .btn-xs.primary:hover{background:var(--theme-accent-pressed)}
 .p1-chk{display:inline-flex;align-items:center;gap:5px;font-size:.72rem;color:var(--txt2);font-weight:500;cursor:pointer;user-select:none}
 .p1-chk input{width:14px;height:14px;accent-color:var(--blue);cursor:pointer}
@@ -236,7 +241,7 @@ tfoot td{padding:11px 12px;font-size:.8rem;color:var(--txt2);line-height:1.6;bor
 .export-bar-lbl{font-size:.88rem;font-weight:700;color:var(--txt);display:flex;align-items:center;gap:6px;white-space:nowrap}
 .export-bar input[type=text]{flex:1;min-width:170px;padding:8px 12px;font-size:.9rem}
 .btn-exp{display:inline-flex;align-items:center;gap:6px;border:none;border-radius:8px;padding:9px 16px;font-size:.88rem;font-weight:600;cursor:pointer;transition:all .15s;white-space:nowrap;font-family:inherit}
-.btn-exp-jpg{background:var(--theme-accent);color:#fff}.btn-exp-jpg:hover{background:var(--theme-accent-hover)}
+.btn-exp-jpg{background:var(--theme-accent);color:var(--on-accent)}.btn-exp-jpg:hover{background:var(--theme-accent-hover)}
 .btn-exp:disabled{opacity:.6;cursor:wait}
 
 .export-only{display:none}
@@ -260,9 +265,9 @@ tfoot td{padding:11px 12px;font-size:.8rem;color:var(--txt2);line-height:1.6;bor
 .exp-modal-hd{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--border)}
 .exp-modal-bd{padding:14px;overflow:auto;background:var(--bg3);text-align:center}
 .exp-modal-bd img{max-width:100%;height:auto;border-radius:8px;box-shadow:var(--shc)}
-.exp-toast{position:fixed;bottom:22px;right:22px;background:var(--theme-heading);color:#fff;padding:10px 14px;border-radius:10px;font-size:.78rem;font-weight:600;display:none;align-items:center;gap:10px;z-index:9998;box-shadow:0 10px 25px rgba(0,0,0,.2)}
+.exp-toast{position:fixed;bottom:22px;right:22px;background:var(--theme-heading);color:var(--on-accent);padding:10px 14px;border-radius:10px;font-size:.78rem;font-weight:600;display:none;align-items:center;gap:10px;z-index:9998;box-shadow:0 10px 25px rgba(0,0,0,.2)}
 .exp-toast.show{display:flex}
-.exp-toast button{background:rgba(255,255,255,.16);border:none;color:#fff;padding:4px 9px;border-radius:6px;font-size:.72rem;font-weight:600;cursor:pointer;font-family:inherit}
+.exp-toast button{background:rgba(255,255,255,.16);border:none;color:var(--on-accent);padding:4px 9px;border-radius:6px;font-size:.72rem;font-weight:600;cursor:pointer;font-family:inherit}
 
 /* ── 折疊進階區 ── */
 .adv-details{margin-top:12px;background:var(--bg3);border:1px solid var(--border);border-radius:9px;padding:8px 12px}
@@ -340,38 +345,7 @@ input.ro-locked{background:var(--bg3)!important;color:var(--navy)!important;bord
 .nav-ver{font-size:.76rem;font-weight:700;letter-spacing:.04em;color:var(--theme-accent-hover);background:var(--theme-accent-soft);border:1px solid var(--theme-accent-border);padding:3px 9px;border-radius:20px;font-variant-numeric:tabular-nums}
 .btn-wiz-toggle{display:inline-flex;align-items:center;gap:6px;background:var(--theme-accent-soft);color:var(--theme-accent-hover);border:1px solid var(--theme-accent-border);border-radius:8px;padding:5px 14px;font-size:.82rem;font-weight:700;cursor:pointer;transition:all .15s;font-family:inherit;white-space:nowrap}
 .btn-wiz-toggle:hover{background:var(--theme-accent-fill);border-color:var(--theme-accent-light)}
-.btn-wiz-toggle.active{background:var(--theme-accent);color:#ffffff;border-color:var(--theme-accent)}
-
-/* ── 進場模式選擇（新手友善 / 資深老手） ── */
-.entry-view{display:none;flex:1;overflow-y:auto;padding:28px 20px;background:var(--bg)}
-.entry-view.open{display:flex;flex-direction:column;align-items:center;justify-content:center}
-.entry-shell{width:100%;max-width:780px;margin:auto 0;display:flex;flex-direction:column;gap:22px;animation:wizFade .2s ease}
-.entry-head{text-align:center}
-.entry-badge{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.06em;color:var(--theme-accent-hover);background:var(--theme-accent-soft);border:1px solid var(--theme-accent-border);padding:4px 12px;border-radius:20px;margin-bottom:10px}
-.entry-title{font-size:1.68rem;font-weight:800;color:var(--navy);line-height:1.35;margin-bottom:8px}
-.entry-sub{font-size:.96rem;color:var(--txt2);line-height:1.6}
-.entry-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.entry-card{text-align:left;background:var(--bg2);border:1.5px solid var(--border);border-radius:16px;padding:26px 24px 22px;cursor:pointer;transition:all .18s ease;font-family:inherit;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shc);position:relative}
-.entry-card:hover{border-color:var(--theme-accent);transform:translateY(-2px);box-shadow:0 8px 24px rgba(var(--theme-accent-rgb),.12)}
-.entry-card:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-.entry-card.featured{border-color:var(--theme-accent-border);background:linear-gradient(180deg,var(--theme-accent-soft) 0%,var(--bg2) 44%)}
-.entry-card-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.entry-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:var(--theme-accent-soft);border:1px solid var(--theme-accent-border);color:var(--theme-accent);flex-shrink:0}
-.entry-card.pro .entry-icon{background:var(--bg3);border-color:var(--border2);color:var(--navy)}
-.entry-pill{font-size:.74rem;font-weight:700;padding:3px 10px;border-radius:20px;background:var(--theme-accent);color:#ffffff}
-.entry-card.pro .entry-pill{background:var(--bg3);color:var(--txt2);border:1px solid var(--border2)}
-.entry-card-title{font-size:1.28rem;font-weight:800;color:var(--navy);margin-top:4px}
-.entry-card-sub{font-size:.9rem;font-weight:700;color:var(--theme-accent-hover)}
-.entry-card.pro .entry-card-sub{color:var(--txt2)}
-.entry-card-desc{font-size:.86rem;color:var(--txt2);line-height:1.6;flex:1}
-.entry-card-cta{margin-top:8px;padding-top:12px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;font-size:.92rem;font-weight:700;color:var(--theme-accent)}
-.entry-card.pro .entry-card-cta{color:var(--navy)}
-.entry-foot{text-align:center;font-size:.82rem;color:var(--txt3)}
-@media(max-width:640px){
-  .entry-title{font-size:1.36rem}
-  .entry-grid{grid-template-columns:1fr}
-  .entry-card{padding:20px 18px}
-}
+.btn-wiz-toggle.active{background:var(--theme-accent);color:var(--on-accent);border-color:var(--theme-accent)}
 
 /* ── 互動問答模式（一題一欄位引導） ── */
 .wiz-view{display:none;flex:1;overflow-y:auto;padding:24px 20px;background:var(--bg)}
@@ -433,11 +407,37 @@ input.ro-locked{background:var(--bg3)!important;color:var(--navy)!important;bord
 :root[data-theme="rose"]{--theme-page:#faf0f2;--theme-surface:#ffffff;--theme-border:#eedce2;--theme-border-strong:#d9bdc8;--theme-heading:#50303c;--theme-secondary:#63444f;--theme-accent:#8d3654;--theme-accent-soft:#f8e8ee;--theme-muted:#68525b;--theme-neutral:#f5eaef;--theme-text:#39272e;--theme-subtle:#6c535d;--theme-accent-border:#e8c3d1;--theme-accent-hover:#702640;--theme-input-hover:#b98d9e;--theme-stripe:#fdf7f9;--theme-accent-pressed:#5e1f35;--theme-report:#f8edf1;--theme-accent-light:#cd8da5;--theme-accent-fill:#f1d7e0;--theme-accent-strong:#662239;--theme-accent-rgb:141,54,84;--theme-text-rgb:57,39,46}
 :root[data-theme="ochre"]{--theme-page:#f9f4e5;--theme-surface:#ffffff;--theme-border:#ece2c9;--theme-border-strong:#d2c3a0;--theme-heading:#4e3d24;--theme-secondary:#5f4e33;--theme-accent:#80571c;--theme-accent-soft:#f7ecd1;--theme-muted:#62563d;--theme-neutral:#f3ead7;--theme-text:#362d20;--theme-subtle:#65583f;--theme-accent-border:#e2c997;--theme-accent-hover:#664411;--theme-input-hover:#ac9770;--theme-stripe:#fdf9ef;--theme-accent-pressed:#55380d;--theme-report:#f5edda;--theme-accent-light:#c3a367;--theme-accent-fill:#f1e1ba;--theme-accent-strong:#5e3d0e;--theme-accent-rgb:128,87,28;--theme-text-rgb:54,45,32}
 :root[data-theme="graphite"]{--theme-page:#f0f1f3;--theme-surface:#ffffff;--theme-border:#dfe1e5;--theme-border-strong:#c3c7ce;--theme-heading:#343a43;--theme-secondary:#4b515c;--theme-accent:#404a58;--theme-accent-soft:#e9edf2;--theme-muted:#525a65;--theme-neutral:#eaecf0;--theme-text:#272c34;--theme-subtle:#575f6a;--theme-accent-border:#c7d0db;--theme-accent-hover:#303a48;--theme-input-hover:#939ba8;--theme-stripe:#f8f9fa;--theme-accent-pressed:#252e3a;--theme-report:#eceff2;--theme-accent-light:#9ba9ba;--theme-accent-fill:#dce3eb;--theme-accent-strong:#2b3542;--theme-accent-rgb:64,74,88;--theme-text-rgb:39,44,52}
+:root{color-scheme:light;--on-accent:#fff;--success:#276b37;--danger:#b12d46;--warning:#77480d;--success-rgb:39,107,55;--danger-rgb:177,45,70;--warning-rgb:150,86,21}
+:root[data-appearance="dark"]{color-scheme:dark;--on-accent:#11181b;--success:#95d9a2;--danger:#ffa6b5;--warning:#f5c783;--success-rgb:149,217,162;--danger-rgb:255,166,181;--warning-rgb:245,199,131;--gdim:#20382a;--rdim:#412832}
+:root[data-appearance="dark"] .exp-toast{border:1px solid var(--border2)}
+:root[data-appearance="dark"] .settings-dialog::backdrop{background:rgba(0,0,0,.62)}
+:root[data-appearance="light"]:is(:not([data-theme]),[data-theme="teal"]){--theme-page:#ebf0f1;--theme-surface:#ffffff;--theme-neutral:#e3eaea;--theme-stripe:#f9fbfb;--theme-report:#ebf0f1;--theme-subtle:#4d5f56;--theme-border-strong:#85958b}
+:root[data-appearance="soft"]:is(:not([data-theme]),[data-theme="teal"]){--theme-page:#e1e2da;--theme-surface:#f5f4ec;--theme-neutral:#e0e2d7;--theme-stripe:#efeee4;--theme-report:#e1e2da;--theme-subtle:#4d5f56;--theme-border-strong:#85958b}
+:root[data-appearance="dark"]:is(:not([data-theme]),[data-theme="teal"]){--theme-page:#121f20;--theme-surface:#1a292b;--theme-neutral:#26383a;--theme-stripe:#203132;--theme-report:#152525;--theme-border:#344a4d;--theme-border-strong:#6b8488;--theme-input-hover:#889d9f;--theme-text:#eef2f4;--theme-heading:#e9eff3;--theme-secondary:#d2dbe1;--theme-muted:#c3ced6;--theme-subtle:#acbac5;--theme-accent:#abc8c3;--theme-accent-hover:#c5d9d6;--theme-accent-pressed:#b9d1cd;--theme-accent-strong:#c3d7d4;--theme-accent-soft:#203f3f;--theme-accent-border:#5c7a7c;--theme-accent-fill:#335352;--theme-accent-light:#8bb2ac;--theme-accent-rgb:171,200,195;--theme-text-rgb:238,242,244}
+:root[data-appearance="light"][data-theme="navy"]{--theme-page:#eceff2;--theme-surface:#ffffff;--theme-neutral:#e4e8ec;--theme-stripe:#fafbfc;--theme-report:#eceff2;--theme-subtle:#45586f;--theme-border-strong:#8594a8}
+:root[data-appearance="soft"][data-theme="navy"]{--theme-page:#e2e1db;--theme-surface:#f6f4ed;--theme-neutral:#e1e0d9;--theme-stripe:#f0ede5;--theme-report:#e2e1db;--theme-subtle:#45586f;--theme-border-strong:#8594a8}
+:root[data-appearance="dark"][data-theme="navy"]{--theme-page:#131c24;--theme-surface:#1c262f;--theme-neutral:#283440;--theme-stripe:#222d37;--theme-report:#17212a;--theme-border:#364553;--theme-border-strong:#6e7f8f;--theme-input-hover:#8a98a5;--theme-text:#eef2f4;--theme-heading:#e9eff3;--theme-secondary:#d2dbe1;--theme-muted:#c3ced6;--theme-subtle:#acbac5;--theme-accent:#b0bfce;--theme-accent-hover:#c8d2dd;--theme-accent-pressed:#bdcad6;--theme-accent-strong:#c6d1dc;--theme-accent-soft:#253749;--theme-accent-border:#5f7385;--theme-accent-fill:#384a5c;--theme-accent-light:#92a6bc;--theme-accent-rgb:176,191,206;--theme-text-rgb:238,242,244}
+:root[data-appearance="light"][data-theme="plum"]{--theme-page:#eeeef2;--theme-surface:#ffffff;--theme-neutral:#e8e7ec;--theme-stripe:#fbfafc;--theme-report:#eeeef2;--theme-subtle:#5d4b67;--theme-border-strong:#9b8aa6}
+:root[data-appearance="soft"][data-theme="plum"]{--theme-page:#e5e0dc;--theme-surface:#f7f3ed;--theme-neutral:#e5dfd9;--theme-stripe:#f2ede5;--theme-report:#e5e0dc;--theme-subtle:#5d4b67;--theme-border-strong:#9b8aa6}
+:root[data-appearance="dark"][data-theme="plum"]{--theme-page:#1b1a25;--theme-surface:#242430;--theme-neutral:#333141;--theme-stripe:#2b2b38;--theme-report:#201f2b;--theme-border:#434155;--theme-border-strong:#7c7b91;--theme-input-hover:#9695a7;--theme-text:#eef2f4;--theme-heading:#e9eff3;--theme-secondary:#d2dbe1;--theme-muted:#c3ced6;--theme-subtle:#acbac5;--theme-accent:#c7b8d2;--theme-accent-hover:#d8cee0;--theme-accent-pressed:#d0c4da;--theme-accent-strong:#d7ccde;--theme-accent-soft:#3a304d;--theme-accent-border:#736d88;--theme-accent-fill:#4e4460;--theme-accent-light:#b29dc0;--theme-accent-rgb:199,184,210;--theme-text-rgb:238,242,244}
+:root[data-appearance="light"][data-theme="terracotta"]{--theme-page:#f0efef;--theme-surface:#ffffff;--theme-neutral:#ebe8e7;--theme-stripe:#fcfafa;--theme-report:#f0efef;--theme-subtle:#614b3e;--theme-border-strong:#a18e80}
+:root[data-appearance="soft"][data-theme="terracotta"]{--theme-page:#e7e1d8;--theme-surface:#f9f4eb;--theme-neutral:#e9e0d4;--theme-stripe:#f4ede2;--theme-report:#e7e1d8;--theme-subtle:#614b3e;--theme-border-strong:#a18e80}
+:root[data-appearance="dark"][data-theme="terracotta"]{--theme-page:#211b1b;--theme-surface:#2c2525;--theme-neutral:#3c3333;--theme-stripe:#332d2c;--theme-report:#28211f;--theme-border:#4e4444;--theme-border-strong:#887e7e;--theme-input-hover:#a09897;--theme-text:#eef2f4;--theme-heading:#e9eff3;--theme-secondary:#d2dbe1;--theme-muted:#c3ced6;--theme-subtle:#acbac5;--theme-accent:#dbbdb4;--theme-accent-hover:#e6d2cb;--theme-accent-pressed:#e1c8c0;--theme-accent-strong:#e5d0c9;--theme-accent-soft:#4d3530;--theme-accent-border:#83726f;--theme-accent-fill:#604943;--theme-accent-light:#cca496;--theme-accent-rgb:219,189,180;--theme-text-rgb:238,242,244}
+:root[data-appearance="light"][data-theme="rose"]{--theme-page:#efeef0;--theme-surface:#ffffff;--theme-neutral:#eae7e9;--theme-stripe:#fcfafb;--theme-report:#efeef0;--theme-subtle:#604852;--theme-border-strong:#a48b95}
+:root[data-appearance="soft"][data-theme="rose"]{--theme-page:#e7e0da;--theme-surface:#f8f3ec;--theme-neutral:#e8ded6;--theme-stripe:#f3ece4;--theme-report:#e7e0da;--theme-subtle:#604852;--theme-border-strong:#a48b95}
+:root[data-appearance="dark"][data-theme="rose"]{--theme-page:#20191f;--theme-surface:#2a232a;--theme-neutral:#3a3039;--theme-stripe:#312a32;--theme-report:#261e25;--theme-border:#4b404c;--theme-border-strong:#857a87;--theme-input-hover:#9e949f;--theme-text:#eef2f4;--theme-heading:#e9eff3;--theme-secondary:#d2dbe1;--theme-muted:#c3ced6;--theme-subtle:#acbac5;--theme-accent:#d6b7c1;--theme-accent-hover:#e2cdd4;--theme-accent-pressed:#ddc3cc;--theme-accent-strong:#e1cbd3;--theme-accent-soft:#482f3d;--theme-accent-border:#7f6c7a;--theme-accent-fill:#5c4350;--theme-accent-light:#c69aaa;--theme-accent-rgb:214,183,193;--theme-text-rgb:238,242,244}
+:root[data-appearance="light"][data-theme="ochre"]{--theme-page:#efefee;--theme-surface:#ffffff;--theme-neutral:#e9e9e6;--theme-stripe:#fcfbf9;--theme-report:#efefee;--theme-subtle:#5a4e38;--theme-border-strong:#9f9176}
+:root[data-appearance="soft"][data-theme="ochre"]{--theme-page:#e6e1d7;--theme-surface:#f8f4eb;--theme-neutral:#e7e1d2;--theme-stripe:#f3eee2;--theme-report:#e6e1d7;--theme-subtle:#5a4e38;--theme-border-strong:#9f9176}
+:root[data-appearance="dark"][data-theme="ochre"]{--theme-page:#1e1d18;--theme-surface:#282723;--theme-neutral:#383630;--theme-stripe:#2f2f2a;--theme-report:#24231d;--theme-border:#494741;--theme-border-strong:#82817a;--theme-input-hover:#9c9a94;--theme-text:#eef2f4;--theme-heading:#e9eff3;--theme-secondary:#d2dbe1;--theme-muted:#c3ced6;--theme-subtle:#acbac5;--theme-accent:#d1c3ad;--theme-accent-hover:#dfd5c6;--theme-accent-pressed:#d9cdbb;--theme-accent-strong:#ded3c4;--theme-accent-soft:#443a2a;--theme-accent-border:#7b766a;--theme-accent-fill:#574e3d;--theme-accent-light:#c0ab8e;--theme-accent-rgb:209,195,173;--theme-text-rgb:238,242,244}
+:root[data-appearance="light"][data-theme="graphite"]{--theme-page:#edeff0;--theme-surface:#ffffff;--theme-neutral:#e5e8ea;--theme-stripe:#fafafb;--theme-report:#edeff0;--theme-subtle:#4b535d;--theme-border-strong:#90949b}
+:root[data-appearance="soft"][data-theme="graphite"]{--theme-page:#e3e1da;--theme-surface:#f6f4ec;--theme-neutral:#e3e0d6;--theme-stripe:#f1ede4;--theme-report:#e3e1da;--theme-subtle:#4b535d;--theme-border-strong:#90949b}
+:root[data-appearance="dark"][data-theme="graphite"]{--theme-page:#171b20;--theme-surface:#20252b;--theme-neutral:#2d343a;--theme-stripe:#262d32;--theme-report:#1b2125;--theme-border:#3c444d;--theme-border-strong:#747e88;--theme-input-hover:#8f989f;--theme-text:#eef2f4;--theme-heading:#e9eff3;--theme-secondary:#d2dbe1;--theme-muted:#c3ced6;--theme-subtle:#acbac5;--theme-accent:#babec3;--theme-accent-hover:#cfd2d5;--theme-accent-pressed:#c6c9cd;--theme-accent-strong:#cdd0d4;--theme-accent-soft:#2e363e;--theme-accent-border:#68727c;--theme-accent-fill:#414951;--theme-accent-light:#a0a4ac;--theme-accent-rgb:186,190,195;--theme-text-rgb:238,242,244}
 .settings-toggle:focus-visible,.theme-option:has(input:focus-visible),.settings-close:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .settings-dialog{position:fixed;inset:0;margin:auto;width:min(420px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;padding:20px;background:var(--bg2);color:var(--txt);border:1px solid var(--border2);border-radius:var(--r);box-shadow:var(--shc)}
 .settings-dialog::backdrop{background:rgba(var(--theme-text-rgb),.48)}
 .settings-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
 .settings-heading h2{font-size:1.1rem}
+.appearance-setting{display:grid;gap:5px;margin-bottom:14px;font-size:.86rem;color:var(--txt2);font-weight:600}
 .theme-options{display:grid;gap:6px;border:0;min-width:0}
 .theme-options legend{font-size:.86rem;color:var(--txt2);font-weight:600;margin-bottom:8px}
 .theme-option{display:flex;align-items:center;gap:9px;padding:8px 10px;border:1px solid var(--border);border-radius:8px;cursor:pointer;font-size:.92rem}
@@ -446,70 +446,365 @@ input.ro-locked{background:var(--bg3)!important;color:var(--navy)!important;bord
 .theme-swatch{width:26px;height:17px;flex-shrink:0;border:1px solid var(--swatch-accent);border-radius:4px;background:linear-gradient(90deg,var(--swatch-accent) 50%,var(--swatch-bg) 50%)}
 @media(max-width:420px){.nav-right{gap:5px}.nav-ver{display:none}}
 @media(max-width:350px){.nav-brand{gap:5px}.nav-title{font-size:.94rem}.nav-logo{width:26px;height:26px}}
+/* 試算流程與工作區 */
+:root {
+  --workspace-width: 1280px;
+  --workspace-gutter: clamp(20px, 3vw, 44px);
+  --rail-bg: color-mix(in srgb, #141a20 84%, var(--blue));
+  --rail-line: #ffffff26;
+  --rail-text: #f2f5f6;
+  --rail-muted: #c0cbd2;
+  --r: 13px;
+}
+
+body {
+  display: grid;
+  grid-template-columns: 212px minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+}
+
+.nav {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  height: 64px;
+  padding: 0 24px;
+  z-index: 1;
+}
+
+.nav-brand { min-width: 0; }
+.nav-title { font-size: 1.12rem; letter-spacing: .01em; white-space: nowrap; }
+.nav-title em { color: var(--txt); }
+.nav-logo {
+  width: 34px;
+  height: 34px;
+  background: var(--blue);
+  border: 0;
+}
+.nav-logo svg [stroke] { stroke: var(--on-accent); }
+.nav-right { gap: 10px; }
+.settings-toggle, .btn-wiz-toggle, .settings-close {
+  min-height: 38px;
+  padding: 6px 12px;
+  font-size: .875rem;
+  font-weight: 650;
+}
+
+.tabbar {
+  grid-column: 1;
+  grid-row: 2;
+  height: auto;
+  padding: 28px 14px 18px;
+  gap: 7px;
+  background: var(--rail-bg);
+  color: var(--rail-text);
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  overflow: auto;
+  border: 0;
+}
+
+.steps-label, .steps-note {
+  margin: 0;
+  padding-inline: 12px;
+  font-size: .78rem;
+  color: var(--rail-muted);
+}
+.steps-label { margin-bottom: 8px; font-weight: 700; letter-spacing: .06em; }
+.steps-note { margin-top: auto; padding-top: 18px; }
+
+.tab-btn, .tab-btn.done {
+  justify-content: flex-start;
+  width: 100%;
+  min-height: 48px;
+  gap: 10px;
+  padding: 8px 11px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  color: var(--rail-text);
+  font-size: .94rem;
+  text-align: left;
+}
+.tab-btn:hover { color: var(--rail-text); background: #ffffff14; }
+.tab-num, .tab-btn.done .tab-num {
+  width: 25px;
+  height: 25px;
+  color: var(--rail-text);
+  border: 1px solid #ffffff60;
+  background: transparent;
+}
+.tab-btn.done .tab-num { background: #ffffff17; }
+.tab-btn.active {
+  color: var(--theme-accent-strong);
+  background: var(--bdim);
+  border-color: var(--theme-accent-border);
+}
+.tab-btn.active .tab-num {
+  color: var(--on-accent);
+  border-color: var(--blue);
+  background: var(--blue);
+}
+.tab-btn:focus-visible { outline: 2px solid var(--rail-text); outline-offset: 1px; }
+
+.pages {
+  grid-column: 2;
+  grid-row: 2;
+  min-width: 0;
+  min-height: 0;
+}
+.wiz-view {
+  grid-column: 1 / -1;
+  grid-row: 2 / -1;
+  min-height: 0;
+}
+.wiz-view.open { padding-block: clamp(16px, 4vh, 36px); }
+.wiz-shell { margin: auto 0; }
+.wiz-card { box-shadow: var(--shc); }
+
+.page, #page1.page { padding: 0; overflow: hidden; min-height: 0; }
+.page.active { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+.page-content {
+  overflow: auto;
+  scrollbar-gutter: stable;
+  -webkit-overflow-scrolling: touch;
+}
+.page-inner, #page1 .page-inner {
+  max-width: var(--workspace-width);
+  padding: clamp(24px, 3vw, 40px) var(--workspace-gutter) 28px;
+}
+.page-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 24px;
+}
+.page-heading h1 {
+  color: var(--txt);
+  font-size: clamp(1.55rem, 2.5vw, 2rem);
+  font-weight: 780;
+  line-height: 1.25;
+  letter-spacing: -.02em;
+}
+.page-heading h1:focus { outline: none; }
+.page-heading p { margin-top: 6px; color: var(--txt2); font-size: .93rem; line-height: 1.5; }
+
+.step-actions {
+  padding-bottom: env(safe-area-inset-bottom);
+  border-top: 1px solid var(--border);
+  background: var(--bg2);
+}
+.step-actions-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  max-width: var(--workspace-width);
+  margin: auto;
+  padding: 12px var(--workspace-gutter);
+}
+.step-actions-end .step-actions-inner { justify-content: flex-end; }
+.step-actions button, #page1 .step-actions button {
+  min-height: 42px;
+  padding: 9px 16px;
+  font-size: .9rem;
+}
+.step-actions .btn-next { margin-left: auto; justify-content: center; }
+
+/* 表單與試算重點 */
+#page0 .two-col { grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr); }
+.two-col > * { min-width: 0; }
+.card, #page1 .card { padding: clamp(16px, 2.1vw, 25px); }
+.card { margin-bottom: 18px; }
+.ch, #page1 .ch { margin-bottom: 16px; padding-bottom: 13px; }
+.ct, #page1 .ct { font-size: 1rem; }
+.ch .ci, #page1 .ch .ci { width: 32px; height: 32px; }
+.ch .cs, #page1 .ch .cs { font-size: .8rem; line-height: 1.5; }
+#page1 .ch > div:nth-child(2) { display: block; }
+#page0 .fg { margin-bottom: 15px; }
+#page0 .result-card { position: static; border-top: 3px solid var(--blue); }
+#page0 .result-card .rg2 { grid-auto-flow: row dense; }
+.loan-payment {
+  grid-column: 1 / -1;
+  background: var(--bdim);
+  border-color: var(--theme-accent-border);
+  padding: 16px;
+}
+.loan-payment .rv2 { color: var(--theme-accent-strong); font-size: clamp(1.65rem, 3vw, 2.1rem); }
+.result-card .frb-value, .result-card .rv2 { overflow-wrap: anywhere; }
+
+#page1 .two-col { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+#page1 .preset-bar {
+  margin-bottom: 18px;
+  padding: 12px 14px;
+  background: var(--bdim);
+  border-color: var(--theme-accent-border);
+}
+.preset-bar-title { white-space: normal; }
+.preset-bar-title span { display: block; margin: 4px 0 0; }
+.preset-pills { flex: 0 1 auto; justify-content: flex-start; }
+#page1 .fg { margin-bottom: 10px; }
+.adv-details summary { min-height: 30px; }
+:where(button, summary, select, .tbl-wrap):focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+
+/* 結果與報告工具 */
+.report-tools { position: relative; flex: 0 0 auto; margin-top: 2px; }
+.report-tools summary {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 40px;
+  padding: 6px 12px;
+  border: 1px solid var(--border2);
+  border-radius: 8px;
+  background: var(--bg2);
+  color: var(--txt);
+  font-size: .87rem;
+  font-weight: 650;
+  list-style: none;
+  cursor: pointer;
+}
+.report-tools summary::-webkit-details-marker { display: none; }
+.report-tools summary::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.report-tools[open] summary { background: var(--bdim); border-color: var(--blue); }
+.report-tools[open] summary::after { transform: translateY(2px) rotate(225deg); }
+.report-tools-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 4;
+  width: min(290px, calc(100vw - 32px));
+  padding: 12px;
+  border: 1px solid var(--border2);
+  border-radius: 10px;
+  background: var(--bg2);
+  box-shadow: var(--shc);
+  display: grid;
+  gap: 8px;
+}
+.report-tools-panel label { font-size: .82rem; color: var(--txt2); }
+.report-tools-panel button { justify-self: end; }
+
+#page2-export-area .verd { margin-bottom: 12px; }
+#page2-export-area .overview-metrics .met { padding: 15px; min-width: 0; }
+.overview-metrics #met-net-box {
+  background: var(--gdim);
+  border-left: 3px solid var(--green);
+}
+.overview-metrics #met-net-box.is-red {
+  background: var(--rdim);
+  border-left-color: var(--red);
+}
+.overview-metrics #m-net { font-size: clamp(1.2rem, 2vw, 1.65rem); }
+.overview-metrics .mv, .as-value { overflow-wrap: anywhere; }
+#page2-export-area .flow-row, #page2-export-area .acct-strip { margin-bottom: 18px; }
+.acct-strip:has(#as-tile-margin:not([style*="display: none"]):not([style*="display:none"])) {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+#page3 .tbl-wrap tbody td:first-child,
+#page3 .tbl-wrap thead th:first-child { position: sticky; left: 0; background: var(--bg2); border-right: 1px solid var(--border); }
+#page3 .tbl-wrap tbody td:first-child { z-index: 1; }
+#page3 .tbl-wrap thead th:first-child { z-index: 3; background: var(--bg3); }
+#page3 .tbl-wrap tbody tr:nth-child(even) td:first-child { background: var(--theme-stripe); }
+#page3 .tbl-wrap tbody tr.tr-total td:first-child { background: var(--bg); }
+.export-capturing .overview-metrics #m-net { font-size: 1.65rem; }
+
+@media (max-width: 1110px) {
+  #page1 .two-col { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 1050px) {
+  #page0 .fin-result-box .rg3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #page2 .acct-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #page2 .as-tile { border-bottom: 1px solid var(--border); }
+}
+@media (max-width: 880px) {
+  body { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr); }
+  .pages { grid-column: 1; grid-row: 3; }
+  .tabbar {
+    grid-column: 1;
+    grid-row: 2;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding: 6px 10px;
+    gap: 4px;
+  }
+  .steps-label, .steps-note { display: none; }
+  .tab-btn, .tab-btn.done { justify-content: center; }
+  #page1 .two-col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  #page0 .two-col, #page1 .two-col { grid-template-columns: minmax(0, 1fr); }
+  #page0 .two-col { gap: 0; }
+}
+@media (max-width: 600px) {
+  :root { --workspace-gutter: 13px; }
+  .nav { height: 54px; padding: 0 12px; }
+  .nav-title { font-size: .98rem; }
+  .nav-right { gap: 6px; }
+  .nav-logo { width: 27px; height: 27px; }
+  .settings-toggle, .btn-wiz-toggle { padding: 5px 8px; font-size: .75rem; min-height: 34px; }
+  .tab-btn, .tab-btn.done {
+    flex-direction: column;
+    gap: 3px;
+    padding: 5px 2px;
+    min-height: 46px;
+    font-size: .73rem;
+  }
+  .tab-num, .tab-btn.done .tab-num { width: 19px; height: 19px; font-size: .72rem; }
+  .page-content { scrollbar-gutter: auto; }
+  .page-inner, #page1 .page-inner { padding-top: 20px; padding-bottom: 18px; }
+  .page-heading { gap: 8px; margin-bottom: 16px; }
+  .page-heading p { font-size: .82rem; }
+  .step-actions-inner { padding-block: 8px; }
+  .step-actions button, #page1 .step-actions button { padding-inline: 9px; font-size: .79rem; }
+  .report-tools summary { min-height: 36px; padding-inline: 8px; font-size: .77rem; }
+  .report-tools-panel { width: min(260px, calc(100vw - 26px)); }
+  #acc-summary-card .rg3 { grid-template-columns: minmax(0, 1fr); }
+  #page2 .sg3 { grid-template-columns: minmax(0, 1fr); }
+  #page1 .alloc-box { padding-inline: 6px; }
+  #page1 .alloc-row { grid-template-columns: minmax(0, 1fr) minmax(58px, .75fr) minmax(68px, .9fr); gap: 5px; padding-inline: 5px; }
+  #page1 .alloc-row-lbl { flex-wrap: wrap; gap: 2px; font-size: .8rem; }
+}
+@media (max-width: 350px) {
+  .nav-brand { gap: 5px; }
+  .nav-title { font-size: .9rem; }
+  .nav-right { gap: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tab-btn, .tab-num, .wiz-card, .wiz-prog-fill { transition: none; animation: none; }
+}
+
 </style>
 </head>
 <body>
 
-<nav class="nav">
+<header class="nav">
   <div class="nav-brand">
-    <div class="nav-logo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M3 3v18h18" stroke="var(--theme-accent)" stroke-width="2" stroke-linecap="round"/><path d="M7 17l4-5 4 3 5-7" stroke="#276b37" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-    <div class="nav-title">貸款配息<em>試算器</em><span class="nav-sub">LOAN × DIVIDEND PLANNER</span></div>
+    <div class="nav-logo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M3 3v18h18" stroke="var(--theme-accent)" stroke-width="2" stroke-linecap="round"/><path d="M7 17l4-5 4 3 5-7" stroke="var(--success)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="nav-title">貸款配息<em>試算器</em></div>
   </div>
   <div class="nav-right">
     <button class="btn-xs settings-toggle" id="open-calculator-settings" type="button" aria-haspopup="dialog">設定</button>
     <button type="button" class="btn-wiz-toggle" id="btn-wiz-toggle" onclick="toggleWizardMode()">互動問答模式</button>
-    <div class="nav-badge">財務試算 · 僅供參考</div>
-    <div class="nav-ver" id="app-version" title="版本序號">v2.12</div>
   </div>
+</header>
+
+<nav class="tabbar" id="main-tabbar" aria-label="試算流程">
+  <p class="steps-label" aria-hidden="true">試算流程</p>
+  <button class="tab-btn active" id="tab0" aria-current="step" onclick="goTab(0)"><span class="tab-num" aria-hidden="true">1</span><span class="tab-label">貸款設定</span></button>
+  <button class="tab-btn" id="tab1" onclick="goTab(1)"><span class="tab-num" aria-hidden="true">2</span><span class="tab-label">投資設定</span></button>
+  <button class="tab-btn" id="tab2" onclick="goTab(2)"><span class="tab-num" aria-hidden="true">3</span><span class="tab-label">結果總覽</span></button>
+  <button class="tab-btn" id="tab3" onclick="goTab(3)"><span class="tab-num" aria-hidden="true">4</span><span class="tab-label">年度試算表</span></button>
+  <div class="steps-note">財務試算僅供參考</div>
 </nav>
-
-<div class="entry-view open" id="entry-view">
-  <div class="entry-shell">
-    <div class="entry-head">
-      <div class="entry-badge">選擇操作方式</div>
-      <h1 class="entry-title">請問您想如何開始試算？</h1>
-      <p class="entry-sub">兩種模式共用同一套試算引擎，過程中隨時都能在右上角自由切換。</p>
-    </div>
-    <div class="entry-grid">
-      <button type="button" class="entry-card featured" id="btn-entry-novice" onclick="chooseEntryMode('wizard')">
-        <div class="entry-card-top">
-          <div class="entry-icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 10h8"/><path d="M8 14h5"/></svg>
-          </div>
-          <span class="entry-pill">推薦新手</span>
-        </div>
-        <div class="entry-card-title">新手友善</div>
-        <div class="entry-card-sub">一題一題互動問答引導</div>
-        <div class="entry-card-desc">透過直覺問答依序填入房貸類型、金額、配置比例與目標策略，完成後直接產出結果總覽與年度試算表。</div>
-        <div class="entry-card-cta"><span>進入互動問答</span><span aria-hidden="true">→</span></div>
-      </button>
-
-      <button type="button" class="entry-card pro" id="btn-entry-pro" onclick="chooseEntryMode('calculator')">
-        <div class="entry-card-top">
-          <div class="entry-icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
-          </div>
-          <span class="entry-pill">快速直達</span>
-        </div>
-        <div class="entry-card-title">資深老手</div>
-        <div class="entry-card-sub">完整試算器介面</div>
-        <div class="entry-card-desc">直接進入標準四步驟試算表單，自由調整貸款結構、手續費級距、投資比例、壓力測試與進階參數。</div>
-        <div class="entry-card-cta"><span>進入試算器介面</span><span aria-hidden="true">→</span></div>
-      </button>
-    </div>
-    <div class="entry-foot">提示：進入後可隨時點擊右上角「互動問答模式 / 返回一般模式」切換介面</div>
-  </div>
-</div>
-
-<div class="tabbar" id="main-tabbar" style="display:none">
-  <button class="tab-btn active" id="tab0" onclick="goTab(0)"><span class="tab-num">1</span>貸款設定</button>
-  <span class="tab-sep"></span>
-  <button class="tab-btn" id="tab1" onclick="goTab(1)"><span class="tab-num">2</span>投資設定</button>
-  <span class="tab-sep"></span>
-  <button class="tab-btn" id="tab2" onclick="goTab(2)"><span class="tab-num">3</span>結果總覽</button>
-  <span class="tab-sep"></span>
-  <button class="tab-btn" id="tab3" onclick="goTab(3)"><span class="tab-num">4</span>年度試算表</button>
-</div>
 
 <div class="wiz-view" id="wizard-view">
   <div class="wiz-shell">
@@ -522,11 +817,19 @@ input.ro-locked{background:var(--bg3)!important;color:var(--navy)!important;bord
   </div>
 </div>
 
-<div class="pages" id="main-pages" style="display:none">
+<div class="pages" id="main-pages">
 
 <!-- PAGE 0: 貸款設定 -->
-<div class="page active" id="page0">
+<div class="page active" id="page0" role="region" aria-labelledby="step-title-0">
+<div class="page-content">
 <div class="page-inner">
+  <div class="page-heading">
+    <div class="page-heading-copy">
+      <h1 id="step-title-0" tabindex="-1">貸款設定</h1>
+      <p>輸入貸款金額、利率和年期，即可查看每月還款。</p>
+    </div>
+    
+  </div>
   <div class="two-col">
     <div class="card">
       <div class="ch">
@@ -539,22 +842,22 @@ input.ro-locked{background:var(--bg3)!important;color:var(--navy)!important;bord
         <button type="button" class="lm-btn financial" id="btn-financial" onclick="setLoanMode('financial')">理財型<br><span style="font-size:.74rem;opacity:.75">只繳息・到期還本</span></button>
       </div>
 
-      <div class="fg"><div class="fl2">貸款金額</div><div class="iw"><input type="number" id="loanAmt" value="1000" min="1" max="100000" step="10" oninput="calc()"><span class="sx">萬元</span></div></div>
+      <div class="fg"><label class="fl2" for="loanAmt">貸款金額</label><div class="iw"><input type="number" id="loanAmt" value="1000" min="1" max="100000" step="10" oninput="calc()"><span class="sx">萬元</span></div></div>
 
       <div class="gen-only">
         <div class="rg2" style="margin-top:0">
-          <div class="fg"><div class="fl2">貸款年利率</div><div class="iw"><input type="number" id="mRate" value="2.2" min="0.1" max="20" step="0.05" oninput="calc()"><span class="sx">%</span></div><div class="hint">房貸參考：1.5–4% 信貸參考：3–12%</div></div>
-          <div class="fg"><div class="fl2">貸款年期</div><div class="iw"><input type="number" id="term" value="20" min="1" max="40" step="1" oninput="calc()"><span class="sx">年</span></div></div>
+          <div class="fg"><label class="fl2" for="mRate">貸款年利率</label><div class="iw"><input type="number" id="mRate" value="2.2" min="0.1" max="20" step="0.05" oninput="calc()"><span class="sx">%</span></div><div class="hint">房貸參考：1.5–4% 信貸參考：3–12%</div></div>
+          <div class="fg"><label class="fl2" for="term">貸款年期</label><div class="iw"><input type="number" id="term" value="20" min="1" max="40" step="1" oninput="calc()"><span class="sx">年</span></div></div>
         </div>
-        <div class="fg"><div class="fl2">寬限期</div><div class="iw"><input type="number" id="grace" value="0" min="0" max="10" step="0.5" oninput="calc()"><span class="sx">年</span></div><div class="hint">期內只付利息，不還本金（0.5 = 6個月）</div></div>
+        <div class="fg"><label class="fl2" for="grace">寬限期</label><div class="iw"><input type="number" id="grace" value="0" min="0" max="10" step="0.5" oninput="calc()"><span class="sx">年</span></div><div class="hint">期內只付利息，不還本金（0.5 = 6個月）</div></div>
       </div>
 
       <div class="fin-only">
         <div class="rg2" style="margin-top:0">
-          <div class="fg"><div class="fl2">分期型利率（前期期間）</div><div class="iw"><input type="number" id="finRate1" value="2.0" min="0.1" max="20" step="0.05" oninput="calc()"><span class="sx">%</span></div></div>
-          <div class="fg"><div class="fl2">分期型期間</div><div class="iw"><input type="number" id="finGrace" value="3" min="0" max="39" step="0.5" oninput="calc()"><span class="sx">年</span></div><div class="hint">此期間只繳利息；結束後自動轉回復型</div></div>
-          <div class="fg"><div class="fl2">回復型利率</div><div class="iw"><input type="number" id="finRate2" value="2.5" min="0.1" max="20" step="0.05" oninput="calc()"><span class="sx">%</span></div></div>
-          <div class="fg"><div class="fl2">理財型總年期</div><div class="iw"><input type="number" id="finTerm" value="20" min="1" max="40" step="1" oninput="calc()"><span class="sx">年</span></div><div class="hint">到期一次還清全部本金（分期型 + 回復型，共此年期）</div></div>
+          <div class="fg"><label class="fl2" for="finRate1">分期型利率（前期期間）</label><div class="iw"><input type="number" id="finRate1" value="2.0" min="0.1" max="20" step="0.05" oninput="calc()"><span class="sx">%</span></div></div>
+          <div class="fg"><label class="fl2" for="finGrace">分期型期間</label><div class="iw"><input type="number" id="finGrace" value="3" min="0" max="39" step="0.5" oninput="calc()"><span class="sx">年</span></div><div class="hint">此期間只繳利息；結束後自動轉回復型</div></div>
+          <div class="fg"><label class="fl2" for="finRate2">回復型利率</label><div class="iw"><input type="number" id="finRate2" value="2.5" min="0.1" max="20" step="0.05" oninput="calc()"><span class="sx">%</span></div></div>
+          <div class="fg"><label class="fl2" for="finTerm">理財型總年期</label><div class="iw"><input type="number" id="finTerm" value="20" min="1" max="40" step="1" oninput="calc()"><span class="sx">年</span></div><div class="hint">到期一次還清全部本金（分期型 + 回復型，共此年期）</div></div>
         </div>
         <div class="fg" style="margin-bottom:0">
           <div class="fl2">回復型期間是否預留還款本金？</div>
@@ -568,14 +871,14 @@ input.ro-locked{background:var(--bg3)!important;color:var(--navy)!important;bord
 
     <div class="card result-card">
       <div class="ch">
-        <div class="ci ci-g"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#276b37" stroke-width="2.2"><rect x="4" y="3" width="16" height="18" rx="2"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="12" y2="16"/></svg></div>
-        <div><div class="ct">貸款試算結果</div><div class="cs">依左側條件即時計算</div></div>
+        <div class="ci ci-g"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="2.2"><rect x="4" y="3" width="16" height="18" rx="2"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="12" y2="16"/></svg></div>
+        <div><div class="ct">貸款試算結果</div><div class="cs">隨貸款條件即時更新</div></div>
       </div>
 
       <div class="gen-only">
         <div class="rg2" style="margin-top:0">
+          <div class="ri loan-payment"><div class="rl">還款期月還款</div><div class="rv2 vr" id="r-mp">—</div></div>
           <div class="ri" id="grace-pay-card"><div class="rl">寬限期月還款</div><div class="rv2 vgold" id="r-gi">—</div></div>
-          <div class="ri"><div class="rl">還款期月還款</div><div class="rv2 vr" id="r-mp">—</div></div>
           <div class="ri"><div class="rl">還款總額</div><div class="rv2 vn" id="r-tp">—</div></div>
           <div class="ri"><div class="rl">總利息支出</div><div class="rv2 vr" id="r-ti">—</div></div>
         </div>
@@ -599,15 +902,26 @@ input.ro-locked{background:var(--bg3)!important;color:var(--navy)!important;bord
         </div>
       </div>
 
-      <div class="calc-btn-wrap"><button class="btn-next" onclick="goTab(1)">下一步：投資設定 →</button></div>
     </div>
   </div>
 </div>
 </div>
+<nav class="step-actions step-actions-end" aria-label="步驟操作">
+  <div class="step-actions-inner"><button class="btn-next" onclick="goTab(1)">下一步：投資設定 →</button></div>
+</nav>
+</div>
 
 <!-- PAGE 1: 投資設定 -->
-<div class="page" id="page1">
+<div class="page" id="page1" role="region" aria-labelledby="step-title-1">
+<div class="page-content">
 <div class="page-inner">
+  <div class="page-heading">
+    <div class="page-heading-copy">
+      <h1 id="step-title-1" tabindex="-1">投資設定</h1>
+      <p>設定投資配置、配息再投入比例和風險情境。</p>
+    </div>
+    
+  </div>
 
   <!-- 🎯 精簡單列客戶方案快選列 -->
   <div class="preset-bar">
@@ -623,7 +937,7 @@ input.ro-locked{background:var(--bg3)!important;color:var(--navy)!important;bord
     <!-- 左欄：總配置金額 · 手續費 · 投資比例設定 · 報酬率 -->
     <div class="card">
       <div class="ch">
-        <div class="ci ci-g"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#276b37" stroke-width="2.2"><polyline points="22,7 13.5,15.5 8.5,10.5 2,17"/><polyline points="16,7 22,7 22,13"/></svg></div>
+        <div class="ci ci-g"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="2.2"><polyline points="22,7 13.5,15.5 8.5,10.5 2,17"/><polyline points="16,7 22,7 22,13"/></svg></div>
         <div><div class="ct">1. 總配置金額 · 手續費與投資比例設定</div><div class="cs">總配置金額鎖定連動貸款金額；各項比例與金額皆可直接手動輸入數字</div></div>
       </div>
 
@@ -757,7 +1071,7 @@ input.ro-locked{background:var(--bg3)!important;color:var(--navy)!important;bord
           <div class="iw rr-num"><input type="number" id="reinvestToAccInput" value="0" min="0" max="100" step="any" oninput="onNumPair('reinvestToAcc','reinvestToAccInput',100)"><span class="sx">%</span></div>
         </div>
 
-        <div class="fg" style="margin-bottom:0;padding-top:6px;border-top:1px dashed rgba(39,107,55,.25)">
+        <div class="fg" style="margin-bottom:0;padding-top:6px;border-top:1px dashed rgba(var(--success-rgb),.25)">
           <div class="fl2">
             <span>回流再投入手續費 <span id="ri-fee-tier-badge" style="font-size:.74rem;color:var(--blue);font-weight:700">自動 5.0%</span></span>
             <button type="button" class="btn-xs" onclick="resetRiFeeToTier()" style="padding:2px 8px;font-size:.72rem">重設</button>
@@ -813,7 +1127,7 @@ input.ro-locked{background:var(--bg3)!important;color:var(--navy)!important;bord
           <span class="sum-meta">選填</span>
         </summary>
         <div class="fg">
-          <div class="fl2">槓桿比例（最高 50%）<span id="levWarn" style="font-size:.6rem;font-weight:700;color:rgba(177,45,70,0)">⚠ 已達上限</span></div>
+          <div class="fl2">槓桿比例（最高 50%）<span id="levWarn" style="font-size:.6rem;font-weight:700;color:rgba(var(--danger-rgb),0)">⚠ 已達上限</span></div>
           <div class="rr"><input type="range" id="lev" min="0" max="50" step="1" value="0" oninput="onLevPctChange()"><div class="rv" id="l-lev">0%</div></div>
           <div style="display:flex;align-items:center;gap:6px;margin-top:4px;padding:5px 8px;background:var(--bg2);border:1px solid var(--border);border-radius:7px;font-size:.68rem;">
             <span style="color:var(--txt3)">借入：</span><span style="font-weight:800;color:var(--red)" id="lev-amt-display">0 萬元</span>
@@ -831,20 +1145,31 @@ input.ro-locked{background:var(--bg3)!important;color:var(--navy)!important;bord
       </details>
     </div>
   </div>
-  <div class="page-nav">
-    <button class="btn-prev" onclick="goTab(0)">← 返回貸款設定</button>
-    <button class="btn-next" onclick="goTab(2)">查看結果總覽 →</button>
-  </div>
 </div>
+</div>
+<nav class="step-actions" aria-label="步驟操作">
+  <div class="step-actions-inner"><button class="btn-prev" onclick="goTab(0)">← 返回貸款設定</button>
+    <button class="btn-next" onclick="goTab(2)">查看結果總覽 →</button></div>
+</nav>
 </div>
 
 <!-- PAGE 2: 結果總覽 -->
-<div class="page" id="page2">
+<div class="page" id="page2" role="region" aria-labelledby="step-title-2">
+<div class="page-content">
 <div class="page-inner">
-  <div class="export-bar no-export">
-    <div class="export-bar-lbl"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>輸出結果總覽報告</div>
-    <input type="text" id="clientName-p2" placeholder="客戶稱呼 / 方案名稱（選填，將顯示於報告與檔名）" oninput="syncClientName(this.value)">
+  <div class="page-heading">
+    <div class="page-heading-copy">
+      <h1 id="step-title-2" tabindex="-1">結果總覽</h1>
+      <p>查看每月可動用金額、損益平衡與壓力測試。</p>
+    </div>
+    <details class="report-tools">
+  <summary>輸出報告</summary>
+  <div class="report-tools-panel">
+    <label for="clientName-p2">客戶稱呼或方案名稱（選填）</label>
+    <input type="text" id="clientName-p2" oninput="syncClientName(this.value)">
     <button type="button" class="btn-exp btn-exp-jpg" onclick="exportPageImage('overview','jpg',this)">下載 JPG</button>
+  </div>
+</details>
   </div>
 
   <div id="page2-export-area">
@@ -861,12 +1186,19 @@ input.ro-locked{background:var(--bg3)!important;color:var(--navy)!important;bord
 
     <div class="target-banner" id="p2-target-banner"></div>
 
-    <div class="acct-strip" id="acct-strip-box">
-      <div class="as-tile"><div class="as-icon" style="background:var(--bdim);color:var(--blue)">貸</div><div class="as-label">貸款金額</div><div class="as-value vb" id="fv-loan">—</div><div class="as-sub">期初貸款本金</div></div>
-      <div class="as-tile"><div class="as-icon" style="background:var(--gdim);color:var(--green)">市</div><div class="as-label">投資市值</div><div class="as-value vg" id="fv-mkt">—</div><div class="as-sub" id="fv-mkt-sub">扣費後總投入</div></div>
-      <div class="as-tile"><div class="as-icon" style="background:var(--bdim);color:var(--blue)">貸</div><div class="as-label">貸款餘額</div><div class="as-value vr" id="fv-net">—</div><div class="as-sub" id="fv-net-sub">期初本金</div></div>
-      <div class="as-tile"><div class="as-icon" style="background:var(--goldim);color:var(--gold)">現</div><div class="as-label">現金部位</div><div class="as-value vgold" id="fv-res">—</div><div class="as-sub">活存或定存</div></div>
-      <div class="as-tile" id="as-tile-margin" style="display:none"><div class="as-icon" style="background:var(--rdim);color:var(--red)">撐</div><div class="as-label">不回流可維持</div><div class="as-value" id="fv-sustain">—</div><div class="as-sub">本金縮減下</div></div>
+    <div class="verd vv-even" id="verdict"><div class="vi" id="vi">—</div><div><div class="vh" id="vh">計算中...</div><div class="vp" id="vp">請輸入數據後查看結果</div></div></div>
+
+    <div class="mets overview-metrics">
+      <div class="met" id="met-net-box"><div class="ml">月可動用（還款期）</div><div class="mv" id="m-net">—</div><div class="ms">配息 − 再投入 − 利息 − 本金</div></div>
+      <div class="met"><div class="ml">損益平衡殖利率</div><div class="mv" id="m-be">—</div><div class="ms">可動用剛好 ≥ 0 所需殖利率</div></div>
+      <div class="met"><div class="ml">年化可動用金額</div><div class="mv" id="m-ya">—</div><div class="ms">月可動用 × 12</div></div>
+      <div class="met"><div class="ml">現金可撐月數</div><div class="mv" id="m-cov2" style="color:var(--gold)">—</div><div class="ms">可動用為負時現金部位緩衝</div></div>
+    </div>
+
+    <div class="bebar">
+      <div class="be-h"><span>0%</span><span id="be-note" style="color:var(--gold);font-weight:700">損益平衡</span><span id="be-max-lbl">20%</span></div>
+      <div class="be-t"><div class="be-f" id="be-f"></div><div class="be-n" id="be-n"></div></div>
+      <div class="be-s"><span>◀ 配息不足</span><span>↑ 損益平衡點</span><span>完全覆蓋 ▶</span></div>
     </div>
 
     <div class="flow-row">
@@ -883,19 +1215,12 @@ input.ro-locked{background:var(--bg3)!important;color:var(--navy)!important;bord
       <div class="fs fs-net" id="flow-net-box"><div class="fi fi-n" id="fi-net">淨</div><div class="fl-l" id="fl-free-lbl">月可動用</div><div class="fl-v" id="fv-free" style="font-size:1rem">—</div></div>
     </div>
 
-    <div class="verd vv-even" id="verdict"><div class="vi" id="vi">—</div><div><div class="vh" id="vh">計算中...</div><div class="vp" id="vp">請輸入數據後查看結果</div></div></div>
-
-    <div class="mets">
-      <div class="met" id="met-net-box"><div class="ml">月可動用（還款期）</div><div class="mv" id="m-net">—</div><div class="ms">配息 − 再投入 − 利息 − 本金</div></div>
-      <div class="met"><div class="ml">損益平衡殖利率</div><div class="mv" id="m-be">—</div><div class="ms">可動用剛好 ≥ 0 所需殖利率</div></div>
-      <div class="met"><div class="ml">年化可動用金額</div><div class="mv" id="m-ya">—</div><div class="ms">月可動用 × 12</div></div>
-      <div class="met"><div class="ml">現金可撐月數</div><div class="mv" id="m-cov2" style="color:var(--gold)">—</div><div class="ms">可動用為負時現金部位緩衝</div></div>
-    </div>
-
-    <div class="bebar">
-      <div class="be-h"><span>0%</span><span id="be-note" style="color:var(--gold);font-weight:700">損益平衡</span><span id="be-max-lbl">20%</span></div>
-      <div class="be-t"><div class="be-f" id="be-f"></div><div class="be-n" id="be-n"></div></div>
-      <div class="be-s"><span>◀ 配息不足</span><span>↑ 損益平衡點</span><span>完全覆蓋 ▶</span></div>
+    <div class="acct-strip" id="acct-strip-box">
+      <div class="as-tile"><div class="as-icon" style="background:var(--bdim);color:var(--blue)">貸</div><div class="as-label">貸款金額</div><div class="as-value vb" id="fv-loan">—</div><div class="as-sub">期初貸款本金</div></div>
+      <div class="as-tile"><div class="as-icon" style="background:var(--gdim);color:var(--green)">市</div><div class="as-label">投資市值</div><div class="as-value vg" id="fv-mkt">—</div><div class="as-sub" id="fv-mkt-sub">扣費後總投入</div></div>
+      <div class="as-tile"><div class="as-icon" style="background:var(--bdim);color:var(--blue)">貸</div><div class="as-label">貸款餘額</div><div class="as-value vr" id="fv-net">—</div><div class="as-sub" id="fv-net-sub">期初本金</div></div>
+      <div class="as-tile"><div class="as-icon" style="background:var(--goldim);color:var(--gold)">現</div><div class="as-label">現金部位</div><div class="as-value vgold" id="fv-res">—</div><div class="as-sub">活存或定存</div></div>
+      <div class="as-tile" id="as-tile-margin" style="display:none"><div class="as-icon" style="background:var(--rdim);color:var(--red)">撐</div><div class="as-label">不回流可維持</div><div class="as-value" id="fv-sustain">—</div><div class="as-sub">本金縮減下</div></div>
     </div>
 
     <div class="card" id="acc-summary-card" style="margin-bottom:14px">
@@ -927,25 +1252,36 @@ input.ro-locked{background:var(--bg3)!important;color:var(--navy)!important;bord
     <div class="card"><div class="sh">操作策略建議</div><div id="strats"></div></div>
 
     <div class="export-only export-report-footer">
-      <span>專業財務顧問團隊 · 貸款配息試算系統 v2.12</span>
+      <span>專業財務顧問團隊 · 貸款配息試算系統 v2.10</span>
       <span>本報表僅供財務規劃參考，實際配息與淨值波動依市場及商品條款為準</span>
     </div>
   </div>
 
-  <div class="page-nav no-export">
-    <button class="btn-prev" onclick="goTab(1)">← 返回投資設定</button>
-    <button class="btn-next" onclick="goTab(3)">查看年度試算表 →</button>
-  </div>
 </div>
+</div>
+<nav class="step-actions" aria-label="步驟操作">
+  <div class="step-actions-inner"><button class="btn-prev" onclick="goTab(1)">← 返回投資設定</button>
+    <button class="btn-next" onclick="goTab(3)">查看年度試算表 →</button></div>
+</nav>
 </div>
 
 <!-- PAGE 3: 年度試算表 -->
-<div class="page" id="page3">
+<div class="page" id="page3" role="region" aria-labelledby="step-title-3">
+<div class="page-content">
 <div class="page-inner">
-  <div class="export-bar no-export">
-    <div class="export-bar-lbl"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>輸出年度試算表報告</div>
-    <input type="text" id="clientName-p3" placeholder="客戶稱呼 / 方案名稱（選填，將顯示於報告與檔名）" oninput="syncClientName(this.value)">
+  <div class="page-heading">
+    <div class="page-heading-copy">
+      <h1 id="step-title-3" tabindex="-1">年度試算表</h1>
+      <p>逐年查看現金流、投資市值和剩餘貸款。</p>
+    </div>
+    <details class="report-tools">
+  <summary>輸出報告</summary>
+  <div class="report-tools-panel">
+    <label for="clientName-p3">客戶稱呼或方案名稱（選填）</label>
+    <input type="text" id="clientName-p3" oninput="syncClientName(this.value)">
     <button type="button" class="btn-exp btn-exp-jpg" onclick="exportPageImage('table','jpg',this)">下載 JPG</button>
+  </div>
+</details>
   </div>
 
   <div id="page3-export-area">
@@ -972,7 +1308,7 @@ input.ro-locked{background:var(--bg3)!important;color:var(--navy)!important;bord
           <span><span class="dot" style="background:var(--red)"></span>虧損</span>
         </div>
       </div>
-      <div class="tbl-wrap">
+      <div class="tbl-wrap" tabindex="0" role="region" aria-label="年度試算表，可水平捲動">
         <table>
           <thead>
             <tr>
@@ -989,15 +1325,16 @@ input.ro-locked{background:var(--bg3)!important;color:var(--navy)!important;bord
     </div>
 
     <div class="export-only export-report-footer">
-      <span>專業財務顧問團隊 · 貸款配息試算系統 v2.12</span>
+      <span>專業財務顧問團隊 · 貸款配息試算系統 v2.10</span>
       <span>本報表僅供財務規劃參考，實際配息與淨值波動依市場及商品條款為準</span>
     </div>
   </div>
 
-  <div class="page-nav no-export">
-    <button class="btn-prev" onclick="goTab(2)">← 返回結果總覽</button>
-  </div>
 </div>
+</div>
+<nav class="step-actions" aria-label="步驟操作">
+  <div class="step-actions-inner"><button class="btn-prev" onclick="goTab(2)">← 返回結果總覽</button></div>
+</nav>
 </div>
 
 </div>
@@ -1631,9 +1968,15 @@ function closeExportModal(){
 function goTab(i){
   document.querySelectorAll('.tab-btn').forEach((b,j)=>{
     b.classList.toggle('active',j===i);
+    if(j===i) b.setAttribute('aria-current','step'); else b.removeAttribute('aria-current');
     if(j<i) b.classList.add('done'); else b.classList.remove('done');
   });
   document.querySelectorAll('.page').forEach((p,j)=>p.classList.toggle('active',j===i));
+  const page = el('page'+i);
+  if(page){
+    page.querySelector('.page-content').scrollTop = 0;
+    el('step-title-'+i).focus({preventScroll:true});
+  }
 }
 
 function onInvChange(){
@@ -1651,7 +1994,7 @@ function syncLevDisplay(){
   set('l-lev',pct+'%');
   set('lev-amt-display',fmtW(levAmt)+' ('+fmt(levAmt)+'元)');
   set('levCapAmt',(Math.round(invested*.5/W*10)/10).toLocaleString('zh-TW'));
-  const lw=el('levWarn');if(lw)lw.style.color=pct>=50?'rgba(177,45,70,.85)':'rgba(177,45,70,0)';
+  const lw=el('levWarn');if(lw)lw.style.color=pct>=50?'rgba(var(--danger-rgb),.85)':'rgba(var(--danger-rgb),0)';
 }
 function calcMarginRatio(asset,debt){return debt<=0?Infinity:asset/debt*100;}
 function renderMarginBox(totalInvested,leverageAmt,navCutPct){
@@ -1819,8 +2162,8 @@ function calc(){
   const levSpread = effSpreadBase - LR - annualFeeRate, lsr = el('lev-spread-row');
   if(LEV>0){
     lsr.style.display='flex';
-    lsr.style.background=levSpread>=0?'rgba(39,107,55,.07)':'rgba(177,45,70,.07)';
-    lsr.style.borderColor=levSpread>=0?'rgba(39,107,55,.2)':'rgba(177,45,70,.2)';
+    lsr.style.background=levSpread>=0?'rgba(var(--success-rgb),.07)':'rgba(var(--danger-rgb),.07)';
+    lsr.style.borderColor=levSpread>=0?'rgba(var(--success-rgb),.2)':'rgba(var(--danger-rgb),.2)';
     set('lev-spread',(levSpread>=0?'+':'')+fmtP(levSpread)+(levSpread<0?' ⚠ 負槓桿':''),levSpread>=0?'var(--green)':'var(--red)');
   }else{lsr.style.display='none';}
 
@@ -1885,7 +2228,7 @@ function calc(){
 
   set('fv-free', ss(monthlyFreeAdj)+' 元', monthlyFreeAdj>=0 ? 'var(--green)' : 'var(--red)');
   fnb.className = monthlyFreeAdj>=0 ? 'fs fs-net' : 'fs fs-net is-red';
-  el('fi-net').style.background = monthlyFreeAdj>=0 ? 'rgba(39,107,55,.15)' : 'rgba(177,45,70,.15)';
+  el('fi-net').style.background = monthlyFreeAdj>=0 ? 'rgba(var(--success-rgb),.15)' : 'rgba(var(--danger-rgb),.15)';
   el('fi-net').style.color = monthlyFreeAdj>=0 ? 'var(--green)' : 'var(--red)';
 
   const finalMonthlyFree = monthlyFreeAdj;
@@ -2236,17 +2579,6 @@ function buildStrats(MR,DR,LR,be,LA,IA,grN,GR,netFull,cover,TM,isP,gap,resv,inv,
   el('strats').innerHTML=items.map((it,i)=>`<div class="si"><div class="sn">${i+1}</div><div class="st"><strong>${it.t}</strong>${it.d}</div></div>`).join('');
 }
 
-/* ── 進場模式選擇（新手友善 / 資深老手） ── */
-function chooseEntryMode(mode){
-  const entry = el('entry-view');
-  if(entry) entry.classList.remove('open');
-  if(mode === 'wizard'){
-    openWizard();
-  } else {
-    exitWizard(0);
-  }
-}
-
 /* ── 互動問答精靈（一題一欄位引導輸入） ── */
 let wizardOpen = false;
 let wizardStepIdx = 0;
@@ -2257,8 +2589,6 @@ function toggleWizardMode(){
   else openWizard();
 }
 function openWizard(){
-  const entry = el('entry-view');
-  if(entry) entry.classList.remove('open');
   wizardOpen = true;
   wizardStepIdx = 0;
   wizardStrategy = activePresetKey || 'custom';
@@ -2270,8 +2600,6 @@ function openWizard(){
   renderWizardStep();
 }
 function exitWizard(targetTab){
-  const entry = el('entry-view');
-  if(entry) entry.classList.remove('open');
   wizardOpen = false;
   if(el('main-tabbar')) el('main-tabbar').style.display = '';
   if(el('main-pages')) el('main-pages').style.display = '';
@@ -2669,6 +2997,13 @@ calc();
     <h2 id="calculator-settings-title">設定</h2>
     <form method="dialog"><button class="btn-xs settings-close" type="submit">關閉</button></form>
   </div>
+  <label class="appearance-setting">外觀明暗
+    <select id="calculator-appearance">
+      <option value="light">明亮</option>
+      <option value="soft">柔光</option>
+      <option value="dark">深色</option>
+    </select>
+  </label>
   <fieldset class="theme-options">
     <legend>介面配色</legend>
       <label class="theme-option">
@@ -2716,7 +3051,15 @@ calc();
   for (const option of options) option.checked = option.value === current;
 
   document.getElementById('open-calculator-settings').addEventListener('click', () => dialog.showModal());
-  dialog.addEventListener('change', (event) => {
+  const appearance = document.getElementById('calculator-appearance');
+  appearance.value = document.documentElement.dataset.appearance;
+  appearance.addEventListener('change', () => {
+    const mode = appearance.value;
+    if (!calculatorAppearances.includes(mode)) return;
+    document.documentElement.dataset.appearance = mode;
+    try { localStorage.setItem(calculatorAppearanceKey, mode); } catch {}
+  });
+  dialog.querySelector('.theme-options').addEventListener('change', (event) => {
     const theme = event.target.value;
     if (!calculatorThemes.includes(theme)) return;
     document.documentElement.dataset.theme = theme;
