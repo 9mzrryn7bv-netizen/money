@@ -8,39 +8,39 @@
 <style>
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 :root{
-  --bg:#f3f5f9;--bg2:#ffffff;--bg3:#f7f9fc;--bg4:#e8ecf3;
-  --border:#e3e8f0;--border2:#d3dbe6;
-  --navy:#13294b;
-  --blue:#2453c7;--bdim:rgba(36,83,199,.08);
-  --green:#0e8a5f;--gdim:rgba(14,138,95,.08);
-  --red:#c93a3a;--rdim:rgba(201,58,58,.07);
-  --gold:#a8740a;--goldim:rgba(168,116,10,.09);
-  --orange:#c2620a;
-  --txt:#16233b;--txt2:#5b6b82;--txt3:#94a2b6;
-  --sh:0 1px 2px rgba(16,24,40,.04),0 1px 3px rgba(16,24,40,.04);
-  --shc:0 1px 2px rgba(16,24,40,.04),0 4px 14px rgba(16,24,40,.05);
-  --r:12px;
-  --nav-h:52px;--tab-h:48px;
+  --bg:#f8fafc;--bg2:#ffffff;--bg3:#f8fafc;--bg4:#e2e8f0;
+  --border:#e2e8f0;--border2:#cbd5e1;
+  --navy:#334155;--navy2:#475569;
+  --blue:#3b82f6;--bdim:#eff6ff;
+  --green:#10b981;--gdim:#ecfdf5;
+  --red:#ef4444;--rdim:#fef2f2;
+  --gold:#64748b;--goldim:#f1f5f9;
+  --orange:#f59e0b;
+  --txt:#1e293b;--txt2:#64748b;--txt3:#94a3b8;
+  --sh:0 1px 2px rgba(15,23,42,.04);
+  --shc:0 1px 3px rgba(15,23,42,.04),0 4px 12px rgba(15,23,42,.03);
+  --r:10px;
+  --nav-h:54px;--tab-h:48px;
 }
 html,body{height:100%;overflow:hidden}
 body{background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,'PingFang TC','Noto Sans TC','Microsoft JhengHei','Helvetica Neue',sans-serif;font-size:16px;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
 
 /* ── 頂部導覽 ── */
-.nav{height:var(--nav-h);background:var(--navy);display:flex;align-items:center;justify-content:space-between;padding:0 24px;flex-shrink:0;z-index:100}
+.nav{height:var(--nav-h);background:#ffffff;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 24px;flex-shrink:0;z-index:100}
 .nav-brand{display:flex;align-items:center;gap:10px}
-.nav-logo{width:30px;height:30px;border-radius:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.nav-title{font-size:1.08rem;font-weight:700;letter-spacing:.02em;color:#fff}
-.nav-title em{color:#8fb4ff;font-style:normal}
-.nav-sub{font-size:.72rem;color:rgba(255,255,255,.5);letter-spacing:.08em;margin-left:4px;font-weight:500}
-.nav-badge{font-size:.76rem;color:rgba(255,255,255,.7);padding:3px 10px;border-radius:20px;border:1px solid rgba(255,255,255,.18)}
+.nav-logo{width:32px;height:32px;border-radius:9px;background:#eff6ff;border:1px solid #bfdbfe;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.nav-title{font-size:1.08rem;font-weight:700;letter-spacing:.02em;color:var(--txt)}
+.nav-title em{color:#2563eb;font-style:normal}
+.nav-sub{font-size:.72rem;color:var(--txt3);letter-spacing:.08em;margin-left:6px;font-weight:500}
+.nav-badge{font-size:.76rem;color:var(--txt2);background:var(--bg3);padding:3px 10px;border-radius:20px;border:1px solid var(--border)}
 
 /* ── 步驟導覽列 ── */
 .tabbar{height:var(--tab-h);background:var(--bg2);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;padding:0 16px;gap:6px;overflow-x:auto}
 .tab-btn{display:flex;align-items:center;gap:8px;padding:7px 15px;border:none;background:transparent;color:var(--txt3);font-size:.94rem;font-weight:600;cursor:pointer;border-radius:8px;transition:all .18s;white-space:nowrap;font-family:inherit}
 .tab-btn:hover{color:var(--txt2);background:var(--bg3)}
 .tab-num{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--border2);display:inline-flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700;color:var(--txt3);transition:all .18s;flex-shrink:0}
-.tab-btn.active{color:var(--navy);background:var(--bdim)}
-.tab-btn.active .tab-num{background:var(--blue);border-color:var(--blue);color:#fff}
+.tab-btn.active{color:#2563eb;background:#eff6ff}
+.tab-btn.active .tab-num{background:#3b82f6;border-color:#3b82f6;color:#ffffff;font-weight:700}
 .tab-btn.done{color:var(--txt2)}
 .tab-btn.done .tab-num{background:var(--gdim);border-color:var(--green);color:var(--green)}
 .tab-sep{width:28px;height:1px;background:var(--border2);flex-shrink:0}
@@ -73,8 +73,8 @@ input:hover,select:hover{border-color:#b9c4d4}
 input:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(36,83,199,.12)}
 .rr{display:flex;align-items:center;gap:9px;margin-top:4px}
 input[type=range]{flex:1;-webkit-appearance:none;height:4px;border-radius:4px;background:var(--bg4);outline:none;border:none;cursor:pointer}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;background:#fff;border:2px solid var(--blue);border-radius:50%;box-shadow:0 1px 3px rgba(16,24,40,.18);cursor:pointer}
-input[type=range]::-moz-range-thumb{width:13px;height:13px;background:#fff;border:2px solid var(--blue);border-radius:50%}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;background:#3b82f6;border:2px solid #ffffff;border-radius:50%;box-shadow:0 1px 3px rgba(37,99,235,.3);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;background:#3b82f6;border:2px solid #ffffff;border-radius:50%}
 .rv{min-width:54px;text-align:right;font-size:.92rem;font-weight:700;color:var(--txt);font-variant-numeric:tabular-nums}
 .hint{font-size:.78rem;color:var(--txt3);margin-top:4px;line-height:1.5}
 .div{height:1px;background:var(--border);margin:14px 0}
@@ -84,8 +84,8 @@ input[type=range]::-moz-range-thumb{width:13px;height:13px;background:#fff;borde
 .loan-mode-toggle{display:flex;background:var(--bg4);padding:3px;border-radius:9px;margin-bottom:14px;gap:3px}
 .lm-btn{flex:1;padding:9px 6px;font-size:.88rem;font-weight:600;border:1px solid transparent;background:transparent;color:var(--txt2);cursor:pointer;border-radius:7px;transition:all .15s;text-align:center;line-height:1.3;font-family:inherit}
 .lm-btn:hover{color:var(--txt)}
-.lm-btn.active{background:var(--bg2);color:var(--blue);box-shadow:var(--sh);border-color:var(--border)}
-.lm-btn.active.financial{color:var(--blue)}
+.lm-btn.active{background:#ffffff;color:#2563eb;border-color:#bfdbfe;box-shadow:0 1px 3px rgba(37,99,235,.12)}
+.lm-btn.active.financial{background:#ffffff;color:#2563eb;border-color:#bfdbfe;box-shadow:0 1px 3px rgba(37,99,235,.12)}
 .gen-only{display:block}.gen-only.hide{display:none}
 .fin-only{display:none}.fin-only.show{display:block}
 
@@ -182,7 +182,7 @@ input[type=range]::-moz-range-thumb{width:13px;height:13px;background:#fff;borde
 .sh{font-size:.94rem;font-weight:700;color:var(--txt);margin-bottom:10px}
 .tbl-wrap{overflow-x:auto;border-radius:10px;border:1px solid var(--border)}
 table{width:100%;border-collapse:collapse;font-size:.9rem;font-variant-numeric:tabular-nums}
-thead th{background:var(--bg3);padding:11px 12px;text-align:right;font-size:.82rem;font-weight:600;color:var(--txt2);white-space:nowrap;position:sticky;top:0;z-index:2;border-bottom:1px solid var(--border2)}
+thead th{background:#f1f5f9;padding:11px 12px;text-align:right;font-size:.82rem;font-weight:700;color:#334155;white-space:nowrap;position:sticky;top:0;z-index:2;border-bottom:1.5px solid #cbd5e1}
 thead th:first-child{text-align:left}
 tbody tr{border-bottom:1px solid var(--border);transition:background .12s}
 tbody tr:nth-child(even){background:#fafbfd}
@@ -191,7 +191,7 @@ tbody tr:hover{background:rgba(36,83,199,.04)}
 tbody td{padding:10px 12px;text-align:right;color:var(--txt);white-space:nowrap}
 tbody td:first-child{text-align:left;font-weight:600}
 .tr-grace td:first-child{color:var(--gold)}
-.tr-total{background:var(--bg3)!important;border-top:1px solid var(--border2)!important}
+.tr-total{background:#f8fafc!important;border-top:1.5px solid #94a3b8!important}
 .tr-total td{font-weight:700}
 .tnum-g{color:var(--green);font-weight:600}.tnum-r{color:var(--red);font-weight:600}.tnum-dim{color:var(--txt2)}
 .tag-sm{font-size:.72rem;padding:1px 6px;border-radius:4px;font-weight:600;margin-left:6px;vertical-align:middle}
@@ -208,8 +208,8 @@ tfoot td{padding:11px 12px;font-size:.8rem;color:var(--txt2);line-height:1.6;bor
 /* ── 按鈕 ── */
 .calc-btn-wrap{display:flex;justify-content:flex-end;margin-top:14px}
 .page-nav{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
-.btn-next{display:inline-flex;align-items:center;gap:6px;background:var(--blue);color:#fff;border:none;border-radius:8px;padding:10px 22px;font-size:.92rem;font-weight:600;cursor:pointer;transition:all .15s;font-family:inherit;box-shadow:0 1px 2px rgba(36,83,199,.25)}
-.btn-next:hover{background:#1c44a8}
+.btn-next{display:inline-flex;align-items:center;gap:6px;background:#3b82f6;color:#ffffff;border:none;border-radius:8px;padding:10px 22px;font-size:.92rem;font-weight:600;cursor:pointer;transition:all .15s;font-family:inherit}
+.btn-next:hover{background:#2563eb}
 .btn-prev{display:inline-flex;align-items:center;gap:6px;background:var(--bg2);color:var(--txt2);border:1px solid var(--border2);border-radius:8px;padding:10px 22px;font-size:.92rem;font-weight:600;cursor:pointer;transition:all .15s;font-family:inherit}
 .btn-prev:hover{background:var(--bg3);color:var(--txt)}
 .btn-xs{background:var(--bg2);border:1px solid var(--border2);color:var(--txt2);font-size:.78rem;font-weight:600;padding:4px 10px;border-radius:6px;cursor:pointer;transition:all .15s;white-space:nowrap;font-family:inherit}
@@ -220,7 +220,7 @@ tfoot td{padding:11px 12px;font-size:.8rem;color:var(--txt2);line-height:1.6;bor
 .p1-chk input{width:14px;height:14px;accent-color:var(--blue);cursor:pointer}
 .dot{width:7px;height:7px;border-radius:50%;display:inline-block;margin-right:4px;vertical-align:middle}
 
-.target-banner{display:none;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--bg2);border:1px solid var(--border);border-left:3px solid var(--blue);border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:.86rem;box-shadow:var(--sh)}
+.target-banner{display:none;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--bg2);border:1px solid var(--border);border-left:3px solid #3b82f6;border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:.86rem;box-shadow:var(--sh)}
 .target-banner.show{display:flex}
 
 /* ── 輸出工具列與報表 ── */
@@ -228,7 +228,7 @@ tfoot td{padding:11px 12px;font-size:.8rem;color:var(--txt2);line-height:1.6;bor
 .export-bar-lbl{font-size:.88rem;font-weight:700;color:var(--txt);display:flex;align-items:center;gap:6px;white-space:nowrap}
 .export-bar input[type=text]{flex:1;min-width:170px;padding:8px 12px;font-size:.9rem}
 .btn-exp{display:inline-flex;align-items:center;gap:6px;border:none;border-radius:8px;padding:9px 16px;font-size:.88rem;font-weight:600;cursor:pointer;transition:all .15s;white-space:nowrap;font-family:inherit}
-.btn-exp-jpg{background:var(--navy);color:#fff}.btn-exp-jpg:hover{background:#0b1b33}
+.btn-exp-jpg{background:#3b82f6;color:#fff}.btn-exp-jpg:hover{background:#2563eb}
 .btn-exp:disabled{opacity:.6;cursor:wait}
 
 .export-only{display:none}
@@ -252,7 +252,7 @@ tfoot td{padding:11px 12px;font-size:.8rem;color:var(--txt2);line-height:1.6;bor
 .exp-modal-hd{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--border)}
 .exp-modal-bd{padding:14px;overflow:auto;background:var(--bg3);text-align:center}
 .exp-modal-bd img{max-width:100%;height:auto;border-radius:8px;box-shadow:var(--shc)}
-.exp-toast{position:fixed;bottom:22px;right:22px;background:var(--navy);color:#fff;padding:10px 14px;border-radius:10px;font-size:.78rem;font-weight:600;display:none;align-items:center;gap:10px;z-index:9998;box-shadow:0 10px 25px rgba(0,0,0,.2)}
+.exp-toast{position:fixed;bottom:22px;right:22px;background:#334155;color:#fff;padding:10px 14px;border-radius:10px;font-size:.78rem;font-weight:600;display:none;align-items:center;gap:10px;z-index:9998;box-shadow:0 10px 25px rgba(0,0,0,.2)}
 .exp-toast.show{display:flex}
 .exp-toast button{background:rgba(255,255,255,.16);border:none;color:#fff;padding:4px 9px;border-radius:6px;font-size:.72rem;font-weight:600;cursor:pointer;font-family:inherit}
 
@@ -303,8 +303,8 @@ tfoot td{padding:11px 12px;font-size:.8rem;color:var(--txt2);line-height:1.6;bor
 .preset-bar-title span{font-size:.76rem;color:var(--txt2);font-weight:500;margin-left:4px}
 .preset-pills{display:flex;gap:8px;flex-wrap:wrap;flex:1;justify-content:flex-end}
 .preset-chip{background:var(--bg2);border:1px solid var(--border2);border-radius:20px;padding:6px 14px;font-size:.84rem;font-weight:600;color:var(--txt2);cursor:pointer;transition:all .15s;white-space:nowrap;font-family:inherit}
-.preset-chip:hover{border-color:var(--blue);color:var(--blue)}
-.preset-chip.active{border-color:var(--blue);background:var(--blue);color:#fff}
+.preset-chip:hover{border-color:#93c5fd;color:#2563eb;background:#eff6ff}
+.preset-chip.active{border-color:#3b82f6;background:#eff6ff;color:#1d4ed8}
 
 input.ro-locked{background:var(--bg3)!important;color:var(--navy)!important;border-color:var(--border)!important;cursor:not-allowed;font-weight:700!important}
 .lock-tag{font-size:.74rem;color:var(--txt3);font-weight:500;display:inline-flex;align-items:center;gap:3px}
@@ -329,7 +329,54 @@ input.ro-locked{background:var(--bg3)!important;color:var(--navy)!important;bord
 .alloc-row .iw .sx{right:8px!important;font-size:.8rem!important}
 .sub-panel{background:var(--bg3);border:1px solid var(--border);border-radius:9px;padding:8px 10px}
 .nav-right{display:flex;align-items:center;gap:8px}
-.nav-ver{font-size:.76rem;font-weight:700;letter-spacing:.04em;color:#cfe0ff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);padding:3px 9px;border-radius:20px;font-variant-numeric:tabular-nums}
+.nav-ver{font-size:.76rem;font-weight:700;letter-spacing:.04em;color:#2563eb;background:#eff6ff;border:1px solid #bfdbfe;padding:3px 9px;border-radius:20px;font-variant-numeric:tabular-nums}
+.btn-wiz-toggle{display:inline-flex;align-items:center;gap:6px;background:#eff6ff;color:#2563eb;border:1px solid #bfdbfe;border-radius:8px;padding:5px 14px;font-size:.82rem;font-weight:700;cursor:pointer;transition:all .15s;font-family:inherit;white-space:nowrap}
+.btn-wiz-toggle:hover{background:#dbeafe;border-color:#93c5fd}
+.btn-wiz-toggle.active{background:#3b82f6;color:#ffffff;border-color:#3b82f6}
+
+/* ── 互動問答模式（一題一欄位引導） ── */
+.wiz-view{display:none;flex:1;overflow-y:auto;padding:24px 20px;background:var(--bg)}
+.wiz-view.open{display:flex;flex-direction:column;align-items:center}
+.wiz-shell{width:100%;max-width:680px;margin:auto 0;display:flex;flex-direction:column;gap:14px}
+.wiz-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.wiz-step-lbl{font-size:.84rem;font-weight:700;color:var(--blue);font-variant-numeric:tabular-nums}
+.wiz-prog-track{flex:1;height:6px;background:var(--bg4);border-radius:6px;overflow:hidden}
+.wiz-prog-fill{height:100%;background:#3b82f6;border-radius:6px;transition:width .25s ease}
+.wiz-card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:28px 28px 24px;box-shadow:var(--shc);animation:wizFade .18s ease}
+@keyframes wizFade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.wiz-cat{font-size:.8rem;font-weight:700;color:var(--blue);letter-spacing:.04em;margin-bottom:8px}
+.wiz-q{font-size:1.38rem;font-weight:800;color:var(--navy);line-height:1.38;margin-bottom:8px}
+.wiz-sub{font-size:.9rem;color:var(--txt2);line-height:1.55;margin-bottom:20px}
+.wiz-choices{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.wiz-choices.cols-1{grid-template-columns:1fr}
+.wiz-choice{text-align:left;background:var(--bg3);border:1.5px solid var(--border2);border-radius:12px;padding:16px 18px;cursor:pointer;transition:all .15s;font-family:inherit;display:flex;flex-direction:column;gap:5px}
+.wiz-choice:hover{border-color:#93c5fd;background:#f8fafc}
+.wiz-choice.selected{border-color:#3b82f6;background:#eff6ff}
+.wiz-choice-t{font-size:1.05rem;font-weight:700;color:var(--txt)}
+.wiz-choice.selected .wiz-choice-t{color:#1d4ed8}
+.wiz-choice.selected .wiz-choice-d{color:#3b82f6}
+.wiz-choice-d{font-size:.82rem;color:var(--txt2);line-height:1.45}
+.wiz-input-row{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.wiz-input-row .iw{flex:1}
+.wiz-input-row input{font-size:1.45rem!important;padding:13px 54px 13px 16px!important;font-weight:700!important;border-radius:11px!important}
+.wiz-input-row .sx{font-size:1.05rem!important;right:16px!important;color:var(--txt2)!important;font-weight:600}
+.wiz-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.wiz-chip{background:var(--bg3);border:1px solid var(--border2);color:var(--txt);border-radius:20px;padding:7px 15px;font-size:.88rem;font-weight:600;cursor:pointer;transition:all .14s;font-family:inherit}
+.wiz-chip:hover{border-color:#93c5fd;color:#2563eb;background:#eff6ff}
+.wiz-chip.active{background:#eff6ff;border-color:#3b82f6;color:#1d4ed8}
+.wiz-live{background:#f8fafc;border:1px solid #e2e8f0;border-left:3px solid #3b82f6;border-radius:9px;padding:11px 14px;font-size:.86rem;color:var(--txt2);line-height:1.55}
+.wiz-live strong{color:var(--navy)}
+.wiz-sum-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.wiz-sum-item{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:11px 13px}
+.wiz-sum-l{font-size:.76rem;color:var(--txt2);margin-bottom:3px}
+.wiz-sum-v{font-size:1.06rem;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+.wiz-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:22px;padding-top:16px;border-top:1px solid var(--border)}
+.wiz-nav-right{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:600px){
+  .wiz-card{padding:20px 18px}
+  .wiz-q{font-size:1.18rem}
+  .wiz-choices,.wiz-sum-grid{grid-template-columns:1fr}
+}
 @media(max-width:520px){.alloc-row{grid-template-columns:1fr 78px 84px}}
 
 @media(max-width:600px){
@@ -345,16 +392,17 @@ input.ro-locked{background:var(--bg3)!important;color:var(--navy)!important;bord
 
 <nav class="nav">
   <div class="nav-brand">
-    <div class="nav-logo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M3 3v18h18" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/><path d="M7 17l4-5 4 3 5-7" stroke="#8fb4ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="nav-logo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M3 3v18h18" stroke="#3b82f6" stroke-width="2" stroke-linecap="round"/><path d="M7 17l4-5 4 3 5-7" stroke="#10b981" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
     <div class="nav-title">貸款配息<em>試算器</em><span class="nav-sub">LOAN × DIVIDEND PLANNER</span></div>
   </div>
   <div class="nav-right">
+    <button type="button" class="btn-wiz-toggle" id="btn-wiz-toggle" onclick="toggleWizardMode()">互動問答模式</button>
     <div class="nav-badge">財務試算 · 僅供參考</div>
-    <div class="nav-ver" id="app-version" title="版本序號">v2.6</div>
+    <div class="nav-ver" id="app-version" title="版本序號">v2.10</div>
   </div>
 </nav>
 
-<div class="tabbar">
+<div class="tabbar" id="main-tabbar">
   <button class="tab-btn active" id="tab0" onclick="goTab(0)"><span class="tab-num">1</span>貸款設定</button>
   <span class="tab-sep"></span>
   <button class="tab-btn" id="tab1" onclick="goTab(1)"><span class="tab-num">2</span>投資設定</button>
@@ -364,7 +412,18 @@ input.ro-locked{background:var(--bg3)!important;color:var(--navy)!important;bord
   <button class="tab-btn" id="tab3" onclick="goTab(3)"><span class="tab-num">4</span>年度試算表</button>
 </div>
 
-<div class="pages">
+<div class="wiz-view" id="wizard-view">
+  <div class="wiz-shell">
+    <div class="wiz-top">
+      <button type="button" class="btn-prev" onclick="exitWizard(0)" style="padding:6px 14px;font-size:.82rem">← 返回一般模式</button>
+      <div class="wiz-prog-track"><div class="wiz-prog-fill" id="wiz-prog-fill" style="width:10%"></div></div>
+      <div class="wiz-step-lbl" id="wiz-step-lbl">1 / 10</div>
+    </div>
+    <div class="wiz-card" id="wiz-card"></div>
+  </div>
+</div>
+
+<div class="pages" id="main-pages">
 
 <!-- PAGE 0: 貸款設定 -->
 <div class="page active" id="page0">
@@ -769,7 +828,7 @@ input.ro-locked{background:var(--bg3)!important;color:var(--navy)!important;bord
     <div class="card"><div class="sh">操作策略建議</div><div id="strats"></div></div>
 
     <div class="export-only export-report-footer">
-      <span>專業財務顧問團隊 · 貸款配息試算系統 v2.6</span>
+      <span>專業財務顧問團隊 · 貸款配息試算系統 v2.10</span>
       <span>本報表僅供財務規劃參考，實際配息與淨值波動依市場及商品條款為準</span>
     </div>
   </div>
@@ -831,7 +890,7 @@ input.ro-locked{background:var(--bg3)!important;color:var(--navy)!important;bord
     </div>
 
     <div class="export-only export-report-footer">
-      <span>專業財務顧問團隊 · 貸款配息試算系統 v2.6</span>
+      <span>專業財務顧問團隊 · 貸款配息試算系統 v2.10</span>
       <span>本報表僅供財務規劃參考，實際配息與淨值波動依市場及商品條款為準</span>
     </div>
   </div>
@@ -2076,6 +2135,415 @@ function buildStrats(MR,DR,LR,be,LA,IA,grN,GR,netFull,cover,TM,isP,gap,resv,inv,
   if(isP)items.push({t:'短年期信貸月還款壓力大，考慮轉長年期房貸',d:`年期 ${TM} 年月還款 ${fmt(fp)} 元偏高，轉 20–30 年房貸可大幅降低月還款。`});
   if(divShare > 0)items.push({t:'注意境內外配息稅負與手續費成本',d:`本試算已分別計入進場手續費與回流手續費級距；可於進階設定試算配息稅／健保與年管理費影響。`});
   el('strats').innerHTML=items.map((it,i)=>`<div class="si"><div class="sn">${i+1}</div><div class="st"><strong>${it.t}</strong>${it.d}</div></div>`).join('');
+}
+
+/* ── 互動問答精靈（一題一欄位引導輸入） ── */
+let wizardOpen = false;
+let wizardStepIdx = 0;
+let wizardStrategy = 'custom'; // 'growth_payoff' | 'full_div' | 'custom'
+
+function toggleWizardMode(){
+  if(wizardOpen) exitWizard();
+  else openWizard();
+}
+function openWizard(){
+  wizardOpen = true;
+  wizardStepIdx = 0;
+  wizardStrategy = activePresetKey || 'custom';
+  if(el('main-tabbar')) el('main-tabbar').style.display = 'none';
+  if(el('main-pages')) el('main-pages').style.display = 'none';
+  if(el('wizard-view')) el('wizard-view').classList.add('open');
+  const btn = el('btn-wiz-toggle');
+  if(btn){ btn.classList.add('active'); btn.textContent = '返回一般模式'; }
+  renderWizardStep();
+}
+function exitWizard(targetTab){
+  wizardOpen = false;
+  if(el('main-tabbar')) el('main-tabbar').style.display = '';
+  if(el('main-pages')) el('main-pages').style.display = '';
+  if(el('wizard-view')) el('wizard-view').classList.remove('open');
+  const btn = el('btn-wiz-toggle');
+  if(btn){ btn.classList.remove('active'); btn.textContent = '互動問答模式'; }
+  calc();
+  if(typeof targetTab === 'number') goTab(targetTab);
+}
+
+function getWizardSteps(){
+  const steps = [
+    { id: 'loanMode', cat: '步驟一 · 貸款設定' },
+    { id: 'loanAmt',  cat: '步驟一 · 貸款設定' }
+  ];
+  if(loanMode === 'normal'){
+    steps.push(
+      { id: 'mRate', cat: '步驟一 · 貸款設定' },
+      { id: 'term',  cat: '步驟一 · 貸款設定' },
+      { id: 'grace', cat: '步驟一 · 貸款設定' }
+    );
+  } else {
+    steps.push(
+      { id: 'finRate1',            cat: '步驟一 · 貸款設定' },
+      { id: 'finGrace',            cat: '步驟一 · 貸款設定' },
+      { id: 'finRate2',            cat: '步驟一 · 貸款設定' },
+      { id: 'finTerm',             cat: '步驟一 · 貸款設定' },
+      { id: 'finReservePrincipal', cat: '步驟一 · 貸款設定' }
+    );
+  }
+  steps.push(
+    { id: 'resv',     cat: '步驟二 · 資金配置' },
+    { id: 'entryFee', cat: '步驟二 · 資金配置' },
+    { id: 'strategy', cat: '步驟三 · 投資策略' }
+  );
+
+  const alloc = getAllocBreakdown();
+  if(wizardStrategy === 'custom'){
+    steps.push({ id: 'divAlloc', cat: '步驟三 · 投資策略' });
+  }
+  if(wizardStrategy !== 'custom' || alloc.divAllocPct > 0){
+    steps.push({ id: 'dRate', cat: '步驟四 · 報酬與回流' });
+  }
+  const ri = getReinvestPct();
+  const riToAcc = getReinvestToAccPct();
+  const needsAccRate = wizardStrategy === 'growth_payoff' || alloc.accAllocPct > 0 || (wizardStrategy === 'custom' && ri > 0 && riToAcc > 0);
+  if(needsAccRate){
+    steps.push({ id: 'accRate', cat: '步驟四 · 報酬與回流' });
+  }
+  if(wizardStrategy === 'custom' && alloc.divAllocPct > 0){
+    steps.push({ id: 'reinvest', cat: '步驟四 · 報酬與回流' });
+    if(getReinvestPct() > 0){
+      steps.push({ id: 'reinvestToAcc', cat: '步驟四 · 報酬與回流' });
+    }
+  }
+  const hasReinvestFlow = wizardStrategy === 'growth_payoff' || wizardStrategy === 'full_div' || (alloc.divAllocPct > 0 && getReinvestPct() > 0);
+  if(hasReinvestFlow){
+    steps.push({ id: 'riFee', cat: '步驟四 · 報酬與回流' });
+  }
+  steps.push({ id: 'summary', cat: '完成 · 產出試算' });
+  return steps;
+}
+
+function wizPrev(){
+  if(wizardStepIdx > 0){ wizardStepIdx--; renderWizardStep(); }
+}
+function wizNext(){
+  const steps = getWizardSteps();
+  if(wizardStepIdx < steps.length - 1){ wizardStepIdx++; renderWizardStep(); }
+}
+function wizKey(e){
+  if(e.key === 'Enter'){ e.preventDefault(); wizNext(); }
+}
+
+function wizSetLoanMode(mode){
+  setLoanMode(mode);
+  wizNext();
+}
+function wizSetFinReserve(reserve){
+  setFinReserveMode(reserve);
+  wizNext();
+}
+function wizSetStrategy(mode){
+  wizardStrategy = mode;
+  if(mode === 'growth_payoff'){
+    if(activePresetKey !== 'growth_payoff') applyClientPreset('growth_payoff');
+    else calc();
+  } else if(mode === 'full_div'){
+    if(activePresetKey !== 'full_div') applyClientPreset('full_div');
+    else calc();
+  } else {
+    clearActivePreset(false);
+    calc();
+  }
+  wizNext();
+}
+function wizUpdateNum(targetId, val, mode){
+  const v = Number(val);
+  if(mode === 'resv'){
+    onResvPctInput(val);
+  } else if(mode === 'divAlloc'){
+    onDivPctInput(val);
+  } else if(mode === 'entryFee'){
+    onManualFeeInput(val);
+  } else if(mode === 'riFee'){
+    onManualRiFeeInput(val);
+  } else if(mode === 'dRate'){
+    if(el('dRateInput')) el('dRateInput').value = val;
+    onNumPair('dRate', 'dRateInput', 25);
+  } else if(mode === 'accRate'){
+    if(el('accRateInput')) el('accRateInput').value = val;
+    onNumPair('accRate', 'accRateInput', 25, true);
+  } else if(mode === 'reinvest'){
+    if(el('reinvestInput')) el('reinvestInput').value = val;
+    onNumPair('reinvest', 'reinvestInput', 100);
+  } else if(mode === 'reinvestToAcc'){
+    if(el('reinvestToAccInput')) el('reinvestToAccInput').value = val;
+    onNumPair('reinvestToAcc', 'reinvestToAccInput', 100);
+  } else {
+    if(el(targetId)) el(targetId).value = isFinite(v) ? val : 0;
+    calc();
+  }
+  renderWizardLiveOnly();
+}
+function wizPickChip(targetId, val, mode){
+  const inp = el('wiz-num-input');
+  if(inp) inp.value = val;
+  wizUpdateNum(targetId, val, mode);
+  renderWizardStep(false);
+}
+
+function getWizardLiveText(stepId){
+  const alloc = getAllocBreakdown();
+  const LA = (+el('loanAmt').value || 0) * W;
+  if(stepId === 'loanAmt') return `總配置金額將鎖定為 <strong>${fmtW(LA)}</strong>，後續現金部位與投資比例皆以此為 100% 計算。`;
+  if(stepId === 'resv'){
+    const tier = calcTierFeeRate(alloc.grossInvestAmt);
+    return `保留現金部位 <strong>${fmtW(alloc.reserveAmt)}</strong>（${fmtTrim(alloc.resvPct,1)}%），進入配息＋成長加總金額 <strong>${fmtW(alloc.grossInvestAmt)}</strong>（自動對應進場手續費級距 <strong>${tier.toFixed(1)}%</strong>）。`;
+  }
+  if(stepId === 'entryFee'){
+    const tier = calcTierFeeRate(alloc.grossInvestAmt);
+    return `進入投資加總 <strong>${fmtW(alloc.grossInvestAmt)}</strong>（級距 ${tier.toFixed(1)}%）× ${alloc.FEE.toFixed(1)}% ＝ 手續費 <strong>${fmtW(alloc.feeAmt)}</strong>，扣費後實際投入 <strong>${fmtW(alloc.investedAmt)}</strong>。`;
+  }
+  if(stepId === 'divAlloc'){
+    return `總配置 100%：現金部位 <strong>${fmtTrim(alloc.resvPct,1)}%</strong>（${fmtW(alloc.reserveAmt)}）＋ 配息型 <strong>${fmtTrim(alloc.divAllocPct,1)}%</strong>（${fmtW(alloc.divGrossAmt)}）＋ 成長型 <strong>${fmtTrim(alloc.accAllocPct,1)}%</strong>（${fmtW(alloc.accGrossAmt)}）。`;
+  }
+  if(stepId === 'dRate'){
+    const estDiv = alloc.divNetAmt * (getNumVal('dRateInput',0,100,10) / 100 / 12);
+    let extra = '';
+    if(activePresetKey === 'growth_payoff'){
+      const s = solveMinReinvestForGrowthPayoff();
+      extra = `<br>快速方案連動：自動計算最低回流 <strong>${s.ri.toFixed(1)}%</strong> 轉成長型，期滿成長市值 <strong>${fmtW(s.endAccBal)}</strong>。`;
+    } else if(activePresetKey === 'full_div'){
+      const s = solveMaxReinvestForFullDiv();
+      extra = `<br>快速方案連動：扣房貸後自動再投入 <strong>${s.ri.toFixed(1)}%</strong> 全買配息型。`;
+    }
+    return `配息型實投 ${fmtW(alloc.divNetAmt)}，首年預估每月配息約 <strong>${fmt(estDiv)} 元</strong>。${extra}`;
+  }
+  if(stepId === 'accRate'){
+    if(activePresetKey === 'growth_payoff'){
+      const s = solveMinReinvestForGrowthPayoff();
+      return `快速方案連動：以年化 <strong>${getNumVal('accRateInput',0,100,10).toFixed(1)}%</strong> 複利，系統自動調整最低回流為 <strong>${s.ri.toFixed(1)}%</strong>，期滿成長型市值 <strong>${fmtW(s.endAccBal)}</strong>（房貸本金 ${fmtW(LA)}）。`;
+    }
+    return `成長型部位將按預估年化 <strong>${getNumVal('accRateInput',0,100,10).toFixed(1)}%</strong> 複利成長。`;
+  }
+  if(stepId === 'reinvest'){
+    const ri = getReinvestPct();
+    return `每月配息的 <strong>${fmtTrim(100-ri,1)}%</strong> 領出繳房貸／運用，<strong>${fmtTrim(ri,1)}%</strong> 自動再投資。`;
+  }
+  if(stepId === 'reinvestToAcc'){
+    const toAcc = getReinvestToAccPct();
+    return `每月再投資中 <strong>${fmtTrim(100-toAcc,1)}%</strong> 買回配息型、<strong>${fmtTrim(toAcc,1)}%</strong> 轉入成長型複利。`;
+  }
+  if(stepId === 'riFee'){
+    const riFee = getRiFeeRate();
+    let extra = '';
+    if(activePresetKey === 'growth_payoff'){
+      const s = solveMinReinvestForGrowthPayoff();
+      extra = `（連動更新：最低回流 <strong>${s.ri.toFixed(1)}%</strong>，期滿成長市值 <strong>${fmtW(s.endAccBal)}</strong>）`;
+    }
+    return `每月回流再投入將扣除 <strong>${riFee.toFixed(1)}%</strong> 手續費後進入投資部位。${extra}`;
+  }
+  return '';
+}
+function renderWizardLiveOnly(){
+  const steps = getWizardSteps();
+  const st = steps[Math.min(wizardStepIdx, steps.length - 1)];
+  const box = el('wiz-live-box');
+  if(box && st) box.innerHTML = getWizardLiveText(st.id);
+}
+
+function renderWizardStep(autoFocus=true){
+  const steps = getWizardSteps();
+  if(wizardStepIdx >= steps.length) wizardStepIdx = steps.length - 1;
+  if(wizardStepIdx < 0) wizardStepIdx = 0;
+  const st = steps[wizardStepIdx];
+  const pct = Math.round(((wizardStepIdx + 1) / steps.length) * 100);
+  set('wiz-step-lbl', `${wizardStepIdx + 1} / ${steps.length}`);
+  if(el('wiz-prog-fill')) el('wiz-prog-fill').style.width = pct + '%';
+
+  const card = el('wiz-card');
+  if(!card) return;
+
+  const alloc = getAllocBreakdown();
+  const LA = (+el('loanAmt').value || 0) * W;
+  let bodyHtml = '';
+
+  const numStepHtml = (q, sub, targetId, curVal, unit, mode, chips, extraActionHtml='') => {
+    const chipsHtml = (chips || []).map(c => {
+      const active = Number(curVal) === Number(c.v) ? ' active' : '';
+      return `<button type="button" class="wiz-chip${active}" onclick="wizPickChip('${targetId}', ${c.v}, '${mode}')">${esc(c.l)}</button>`;
+    }).join('');
+    const liveTxt = getWizardLiveText(st.id);
+    return `
+      <div class="wiz-cat">${esc(st.cat)}</div>
+      <div class="wiz-q">${q}</div>
+      <div class="wiz-sub">${sub}</div>
+      <div class="wiz-input-row">
+        <div class="iw">
+          <input type="number" id="wiz-num-input" value="${curVal}" step="any" oninput="wizUpdateNum('${targetId}', this.value, '${mode}')" onkeydown="wizKey(event)">
+          <span class="sx">${esc(unit)}</span>
+        </div>
+        ${extraActionHtml}
+      </div>
+      ${chipsHtml ? `<div class="wiz-chips">${chipsHtml}</div>` : ''}
+      ${liveTxt ? `<div class="wiz-live" id="wiz-live-box">${liveTxt}</div>` : ''}
+      <div class="wiz-nav">
+        <button type="button" class="btn-prev" onclick="wizPrev()" ${wizardStepIdx===0?'style="visibility:hidden"':''}>← 上一題</button>
+        <div class="wiz-nav-right">
+          <button type="button" class="btn-next" onclick="wizNext()">下一題 →</button>
+        </div>
+      </div>`;
+  };
+
+  if(st.id === 'loanMode'){
+    bodyHtml = `
+      <div class="wiz-cat">${esc(st.cat)}</div>
+      <div class="wiz-q">請問目前的房貸是哪一種類型？</div>
+      <div class="wiz-sub">點選後將自動帶出對應的利率與年期問題。</div>
+      <div class="wiz-choices">
+        <button type="button" class="wiz-choice ${loanMode==='normal'?'selected':''}" onclick="wizSetLoanMode('normal')">
+          <div class="wiz-choice-t">一般型房貸</div>
+          <div class="wiz-choice-d">本利均攤還款（可設定寬限期），期滿貸款歸零。</div>
+        </button>
+        <button type="button" class="wiz-choice ${loanMode==='financial'?'selected':''}" onclick="wizSetLoanMode('financial')">
+          <div class="wiz-choice-t">理財型房貸</div>
+          <div class="wiz-choice-d">前期「分期型」＋後期「回復型」只繳利息，到期一次還清本金。</div>
+        </button>
+      </div>
+      <div class="wiz-nav">
+        <span></span>
+        <div class="wiz-nav-right"><button type="button" class="btn-next" onclick="wizNext()">下一題 →</button></div>
+      </div>`;
+  } else if(st.id === 'loanAmt'){
+    bodyHtml = numStepHtml('請問貸款金額是多少？', '此金額同時作為「總配置金額」的 100% 計算基準。', 'loanAmt', el('loanAmt').value, '萬元', 'plain',
+      [{l:'500 萬',v:500},{l:'1,000 萬',v:1000},{l:'1,500 萬',v:1500},{l:'2,000 萬',v:2000},{l:'3,000 萬',v:3000}]);
+  } else if(st.id === 'mRate'){
+    bodyHtml = numStepHtml('請問貸款年利率是多少？', '房貸一般約 2.0%–2.6%，信貸約 3%–8%。', 'mRate', el('mRate').value, '%', 'plain',
+      [{l:'2.0%',v:2.0},{l:'2.2%',v:2.2},{l:'2.5%',v:2.5},{l:'3.0%',v:3.0}]);
+  } else if(st.id === 'term'){
+    bodyHtml = numStepHtml('請問貸款年期是幾年？', '輸入完整還款年限（含寬限期）。', 'term', el('term').value, '年', 'plain',
+      [{l:'15 年',v:15},{l:'20 年',v:20},{l:'30 年',v:30},{l:'40 年',v:40}]);
+  } else if(st.id === 'grace'){
+    bodyHtml = numStepHtml('請問是否有寬限期？', '寬限期內只繳利息不還本金，沒有請填 0。', 'grace', el('grace').value, '年', 'plain',
+      [{l:'無寬限期 (0年)',v:0},{l:'2 年',v:2},{l:'3 年',v:3},{l:'5 年',v:5}]);
+  } else if(st.id === 'finRate1'){
+    bodyHtml = numStepHtml('請問前期「分期型」利率是多少？', '分期型期間只繳利息，結束後自動轉為回復型。', 'finRate1', el('finRate1').value, '%', 'plain',
+      [{l:'1.8%',v:1.8},{l:'2.0%',v:2.0},{l:'2.2%',v:2.2},{l:'2.5%',v:2.5}]);
+  } else if(st.id === 'finGrace'){
+    bodyHtml = numStepHtml('請問前期「分期型」期間是幾年？', '沒有前期優惠期間可填 0。', 'finGrace', el('finGrace').value, '年', 'plain',
+      [{l:'0 年',v:0},{l:'2 年',v:2},{l:'3 年',v:3},{l:'5 年',v:5}]);
+  } else if(st.id === 'finRate2'){
+    bodyHtml = numStepHtml('請問後期「回復型」利率是多少？', '分期型期間結束後適用的年利率。', 'finRate2', el('finRate2').value, '%', 'plain',
+      [{l:'2.2%',v:2.2},{l:'2.5%',v:2.5},{l:'2.8%',v:2.8},{l:'3.0%',v:3.0}]);
+  } else if(st.id === 'finTerm'){
+    bodyHtml = numStepHtml('請問理財型總年期是幾年？', '分期型＋回復型合計年期，到期一次還清本金。', 'finTerm', el('finTerm').value, '年', 'plain',
+      [{l:'15 年',v:15},{l:'20 年',v:20},{l:'25 年',v:25},{l:'30 年',v:30}]);
+  } else if(st.id === 'finReservePrincipal'){
+    bodyHtml = `
+      <div class="wiz-cat">${esc(st.cat)}</div>
+      <div class="wiz-q">請問回復型期間，每月是否要預留還款本金？</div>
+      <div class="wiz-sub">選擇是否逐月預扣本金攤提，或全程只繳利息。</div>
+      <div class="wiz-choices">
+        <button type="button" class="wiz-choice ${finReservePrincipal?'selected':''}" onclick="wizSetFinReserve(true)">
+          <div class="wiz-choice-t">預留還款本金</div>
+          <div class="wiz-choice-d">每月預扣本金（${fmt(LA / Math.max(12, Math.round((+el('finTerm').value||20)*12)))} 元），試算表同步顯示已準備還款本金。</div>
+        </button>
+        <button type="button" class="wiz-choice ${!finReservePrincipal?'selected':''}" onclick="wizSetFinReserve(false)">
+          <div class="wiz-choice-t">不預扣本金</div>
+          <div class="wiz-choice-d">全程只繳利息，把資金完整留作現金流或投入成長型資產。</div>
+        </button>
+      </div>
+      <div class="wiz-nav">
+        <button type="button" class="btn-prev" onclick="wizPrev()">← 上一題</button>
+        <div class="wiz-nav-right"><button type="button" class="btn-next" onclick="wizNext()">下一題 →</button></div>
+      </div>`;
+  } else if(st.id === 'resv'){
+    bodyHtml = numStepHtml('總配置金額中，要預留多少％作為「現金部位」？', `總配置金額 ${fmtW(LA)}；剩餘比例將投入配息型與成長型部位。`, 'resvInput', getResvPct(), '%', 'resv',
+      [{l:'0%',v:0},{l:'10%',v:10},{l:'15%',v:15},{l:'20%',v:20},{l:'30%',v:30}]);
+  } else if(st.id === 'entryFee'){
+    const tier = calcTierFeeRate(alloc.grossInvestAmt);
+    bodyHtml = numStepHtml('請確認「本金進場手續費」費率', `依進入投資加總 ${fmtW(alloc.grossInvestAmt)} 自動帶入級距 ${tier.toFixed(1)}%，如需專案優惠可直接修改。`, 'feeRateInput', getEntryFeeRate(), '%', 'entryFee',
+      [{l:`自動級距 ${tier.toFixed(1)}%`,v:tier},{l:'0%',v:0},{l:'2.5%',v:2.5},{l:'3%',v:3},{l:'4%',v:4},{l:'5%',v:5}],
+      `<button type="button" class="btn-prev" onclick="resetFeeToTier();renderWizardStep(false)" style="padding:12px 14px;white-space:nowrap">重設級距</button>`);
+  } else if(st.id === 'strategy'){
+    bodyHtml = `
+      <div class="wiz-cat">${esc(st.cat)}</div>
+      <div class="wiz-q">進入投資的部位，您希望採用哪一種規劃方式？</div>
+      <div class="wiz-sub">可直接套用自動連動方案，或選擇自訂配息／成長與回流比例。</div>
+      <div class="wiz-choices cols-1">
+        <button type="button" class="wiz-choice ${wizardStrategy==='growth_payoff'?'selected':''}" onclick="wizSetStrategy('growth_payoff')">
+          <div class="wiz-choice-t">1. 大筆回流成長型（自動精算最低回流 %）</div>
+          <div class="wiz-choice-d">套用回復型只繳息不預扣本金，自動求出期滿「成長型市值超過房貸本金」的最低回流比例。</div>
+        </button>
+        <button type="button" class="wiz-choice ${wizardStrategy==='full_div'?'selected':''}" onclick="wizSetStrategy('full_div')">
+          <div class="wiz-choice-t">2. 全額回流配息型（扣房貸後 100% 回流配息）</div>
+          <div class="wiz-choice-d">自動算出扣除房貸月還款後，剩餘配息全額買回配息型的最高再投資比例。</div>
+        </button>
+        <button type="button" class="wiz-choice ${wizardStrategy==='custom'?'selected':''}" onclick="wizSetStrategy('custom')">
+          <div class="wiz-choice-t">3. 自訂投資比例與回流設定</div>
+          <div class="wiz-choice-d">自由決定配息型／成長型比例、每月再投資比例與回流去向。</div>
+        </button>
+      </div>
+      <div class="wiz-nav">
+        <button type="button" class="btn-prev" onclick="wizPrev()">← 上一題</button>
+        <div class="wiz-nav-right"><button type="button" class="btn-next" onclick="wizNext()">下一題 →</button></div>
+      </div>`;
+  } else if(st.id === 'divAlloc'){
+    const remain = fmtTrim(Math.max(0, 100 - alloc.resvPct), 1);
+    const half = fmtTrim(remain / 2, 1);
+    bodyHtml = numStepHtml('總配置中，「配息型部位」要佔多少％？', `目前現金部位 ${fmtTrim(alloc.resvPct,1)}%，可用投資額度 ${remain}%，未分配給配息型的部分將自動配置於成長型。`, 'divPctInput', alloc.divAllocPct, '%', 'divAlloc',
+      [{l:`全配息 (${remain}%)`,v:remain},{l:`各半 (${half}%)`,v:half},{l:'純成長 (0%)',v:0}]);
+  } else if(st.id === 'dRate'){
+    bodyHtml = numStepHtml('配息型部位的預估「年殖利率」是多少？', '僅套用於配息型部位計算每月配息現金流。', 'dRateInput', getNumVal('dRateInput',0,100,10), '%', 'dRate',
+      [{l:'6%',v:6},{l:'8%',v:8},{l:'10%',v:10},{l:'12%',v:12}]);
+  } else if(st.id === 'accRate'){
+    bodyHtml = numStepHtml('成長型部位的預估「年化漲幅」是多少？', '用於計算成長型部位長期的複利累積速度。', 'accRateInput', getNumVal('accRateInput',0,100,10), '%', 'accRate',
+      [{l:'6%',v:6},{l:'8%',v:8},{l:'10%',v:10},{l:'12%',v:12}]);
+  } else if(st.id === 'reinvest'){
+    bodyHtml = numStepHtml('每月領到的配息，要拿出幾％再投資？', '剩餘比例用於繳交房貸與生活可動用現金流。', 'reinvestInput', getReinvestPct(), '%', 'reinvest',
+      [{l:'0% (不再投)',v:0},{l:'10%',v:10},{l:'20%',v:20},{l:'30%',v:30},{l:'50%',v:50}]);
+  } else if(st.id === 'reinvestToAcc'){
+    bodyHtml = numStepHtml('每月再投資的配息，要分配多少％轉入「成長型」？', '0% 表示 100% 滾回配息型；100% 表示全數買進成長型。', 'reinvestToAccInput', getReinvestToAccPct(), '%', 'reinvestToAcc',
+      [{l:'0% (全買配息型)',v:0},{l:'50% (各半)',v:50},{l:'100% (全買成長型)',v:100}]);
+  } else if(st.id === 'riFee'){
+    bodyHtml = numStepHtml('請確認每月「回流再投入手續費」費率', '預設依單次回流金額自動套用級距，可設定與進場不同的費率。', 'riFeeRateInput', getRiFeeRate(), '%', 'riFee',
+      [{l:'0%',v:0},{l:'2.5%',v:2.5},{l:'3%',v:3},{l:'5% (小額級距)',v:5}],
+      `<button type="button" class="btn-prev" onclick="resetRiFeeToTier();renderWizardStep(false)" style="padding:12px 14px;white-space:nowrap">重設級距</button>`);
+  } else if(st.id === 'summary'){
+    calc();
+    const loanTxt = loanMode === 'financial'
+      ? `理財型 ${fmtW(LA)}（分期 ${el('finRate1').value}%/${el('finGrace').value}年 · 回復 ${el('finRate2').value}% · 共 ${el('finTerm').value}年 · ${finReservePrincipal?'預留本金':'不預扣本金'}）`
+      : `一般型 ${fmtW(LA)}（利率 ${el('mRate').value}% · ${el('term').value}年${+el('grace').value>0?' · 寬限 '+el('grace').value+'年':''}）`;
+    const allocTxt = `現金 ${fmtTrim(alloc.resvPct,1)}% / 配息 ${fmtTrim(alloc.divAllocPct,1)}% / 成長 ${fmtTrim(alloc.accAllocPct,1)}%`;
+    const mDivTxt = el('fv-div')?.textContent || '—';
+    const mFreeTxt = el('fv-free')?.textContent || '—';
+    const endMktTxt = el('acc-sum-endmkt')?.textContent || '—';
+    const endNetTxt = el('acc-sum-netwealth')?.textContent || '—';
+    bodyHtml = `
+      <div class="wiz-cat">${esc(st.cat)}</div>
+      <div class="wiz-q">設定已完成！即時試算摘要如下</div>
+      <div class="wiz-sub">確認沒問題即可直接進入「結果總覽」或「年度試算表」，隨時也可回到表單微調任何欄位。</div>
+      <div class="wiz-sum-grid">
+        <div class="wiz-sum-item" style="grid-column:1/-1"><div class="wiz-sum-l">貸款條件</div><div class="wiz-sum-v" style="font-size:.94rem">${esc(loanTxt)}</div></div>
+        <div class="wiz-sum-item"><div class="wiz-sum-l">投資比例（總配置 100%）</div><div class="wiz-sum-v" style="font-size:.94rem">${esc(allocTxt)}</div></div>
+        <div class="wiz-sum-item"><div class="wiz-sum-l">手續費（進場 / 回流）</div><div class="wiz-sum-v" style="font-size:.94rem">${alloc.FEE.toFixed(1)}% / ${getRiFeeRate().toFixed(1)}%（再投入 ${fmtTrim(getReinvestPct(),1)}%）</div></div>
+        <div class="wiz-sum-item"><div class="wiz-sum-l">首年每月配息</div><div class="wiz-sum-v vg">${esc(mDivTxt)}</div></div>
+        <div class="wiz-sum-item"><div class="wiz-sum-l">每月可動用現金流</div><div class="wiz-sum-v">${esc(mFreeTxt)}</div></div>
+        <div class="wiz-sum-item"><div class="wiz-sum-l">期滿投資總市值</div><div class="wiz-sum-v vb">${esc(endMktTxt)}</div></div>
+        <div class="wiz-sum-item"><div class="wiz-sum-l">期滿總淨資產損益</div><div class="wiz-sum-v vg">${esc(endNetTxt)}</div></div>
+      </div>
+      <div class="wiz-nav">
+        <button type="button" class="btn-prev" onclick="wizPrev()">← 回上一題</button>
+        <div class="wiz-nav-right">
+          <button type="button" class="btn-prev" onclick="exitWizard(1)">回表單微調</button>
+          <button type="button" class="btn-prev" onclick="exitWizard(2)">查看結果總覽</button>
+          <button type="button" class="btn-next" onclick="exitWizard(3)">產出年度試算表 →</button>
+        </div>
+      </div>`;
+  }
+
+  card.innerHTML = bodyHtml;
+  if(autoFocus){
+    const inp = el('wiz-num-input');
+    if(inp){ inp.focus(); inp.select(); }
+  }
 }
 
 syncEntryFeeTier();
