@@ -1131,6 +1131,9 @@ input[type=range]::-webkit-slider-thumb:hover {
 /* 輸出 JPG 時保持純淨實色底，確保 html2canvas 清晰銳利 */
 .export-capturing .card,
 .export-capturing .entry-card { backdrop-filter: none; background: var(--bg2); }
+.btn-home-back{display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:9px;background:var(--bg3);border:1px solid var(--border2);color:var(--txt2);font-size:.82rem;font-weight:700;text-decoration:none;transition:all .15s;white-space:nowrap;flex-shrink:0}
+.btn-home-back:hover{border-color:var(--blue);color:var(--blue);background:var(--bdim)}
+@media(max-width:480px){.btn-home-back span{display:none}.btn-home-back{padding:6px 8px}}
 
 </style>
 </head>
@@ -1138,13 +1141,14 @@ input[type=range]::-webkit-slider-thumb:hover {
 
 <header class="nav">
   <div class="nav-brand">
+    <a href="index.html" class="btn-home-back" title="返回主畫面" aria-label="返回主畫面"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg><span>回主頁</span></a>
     <div class="nav-logo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M3 3v18h18" stroke="var(--theme-accent)" stroke-width="2" stroke-linecap="round"/><path d="M7 17l4-5 4 3 5-7" stroke="var(--success)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
     <div class="nav-title">貸款配息<em>試算器</em></div>
   </div>
   <div class="nav-right">
     <button class="btn-xs settings-toggle" id="open-calculator-settings" type="button" aria-haspopup="dialog">設定</button>
     <button type="button" class="btn-wiz-toggle" id="btn-wiz-toggle" onclick="toggleWizardMode()">互動問答模式</button>
-    <div class="nav-ver" id="app-version" title="版本序號">v2.17</div>
+    <div class="nav-ver" id="app-version" title="版本序號">v2.18</div>
   </div>
 </header>
 
@@ -1641,7 +1645,7 @@ input[type=range]::-webkit-slider-thumb:hover {
     <div class="card"><div class="sh">操作策略建議</div><div id="strats"></div></div>
 
     <div class="export-only export-report-footer">
-      <span>專業財務顧問團隊 · 貸款配息試算系統 v2.17</span>
+      <span>專業財務顧問團隊 · 貸款配息試算系統 v2.18</span>
       <span>本報表僅供財務規劃參考，實際配息與淨值波動依市場及商品條款為準</span>
     </div>
   </div>
@@ -1714,7 +1718,7 @@ input[type=range]::-webkit-slider-thumb:hover {
     </div>
 
     <div class="export-only export-report-footer">
-      <span>專業財務顧問團隊 · 貸款配息試算系統 v2.17</span>
+      <span>專業財務顧問團隊 · 貸款配息試算系統 v2.18</span>
       <span>本報表僅供財務規劃參考，實際配息與淨值波動依市場及商品條款為準</span>
     </div>
   </div>
