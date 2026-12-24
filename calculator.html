@@ -1148,7 +1148,7 @@ input[type=range]::-webkit-slider-thumb:hover {
   <div class="nav-right">
     <button class="btn-xs settings-toggle" id="open-calculator-settings" type="button" aria-haspopup="dialog">設定</button>
     <button type="button" class="btn-wiz-toggle" id="btn-wiz-toggle" onclick="toggleWizardMode()">互動問答模式</button>
-    <div class="nav-ver" id="app-version" title="版本序號">v2.18</div>
+    <div class="nav-ver" id="app-version" title="版本序號">v2.21</div>
   </div>
 </header>
 
@@ -1486,7 +1486,7 @@ input[type=range]::-webkit-slider-thumb:hover {
           </div>
         </div>
         <div class="fg" style="margin-bottom:0">
-          <div class="fl2" style="color:var(--red)">本金淨值下跌（壓力測試）</div>
+          <div class="fl2" style="color:var(--red)">本金淨值每年下跌（壓力測試）</div>
           <div class="rr">
             <input type="range" id="navCut" min="0" max="60" step="1" value="0" oninput="onRangePair('navCut','navCutInput')">
             <div class="iw rr-num"><input type="number" id="navCutInput" value="0" min="0" max="100" step="any" oninput="onNumPair('navCut','navCutInput',60)"><span class="sx">%</span></div>
@@ -1622,7 +1622,7 @@ input[type=range]::-webkit-slider-thumb:hover {
         <div class="met" style="background:var(--bg2)"><div class="ml">第 5 年總投資市值</div><div class="mv vb" id="ms-y5-mkt">—</div><div class="ms" id="ms-y5-sub">—</div></div>
         <div class="met" style="background:var(--bg2)"><div class="ml">第 10 年總投資市值</div><div class="mv vg" id="ms-y10-mkt">—</div><div class="ms" id="ms-y10-sub">—</div></div>
         <div class="met" style="background:var(--bg2)"><div class="ml" id="acc-sum-end-lbl">期滿投資總市值</div><div class="mv vg" id="acc-sum-endmkt">—</div><div class="ms" id="acc-sum-mode">—</div></div>
-        <div class="met" style="background:var(--bg2)"><div class="ml">期滿總淨資產損益</div><div class="mv" id="acc-sum-netwealth">—</div><div class="ms">總市值＋累積現金＋現金部位−餘額</div></div>
+        <div class="met" style="background:var(--bg2)"><div class="ml">期滿總淨資產損益</div><div class="mv" id="acc-sum-netwealth">—</div><div class="ms">總市值＋累積現金＋現金部位−餘額與槓桿本息</div></div>
       </div>
       <div class="rg3" style="gap:8px;margin-top:0">
         <div class="ri" style="background:var(--bg2);padding:9px 12px"><div class="rl">市值超越貸款餘額</div><div class="rv2" id="acc-sum-cross">—</div></div>
@@ -1645,7 +1645,7 @@ input[type=range]::-webkit-slider-thumb:hover {
     <div class="card"><div class="sh">操作策略建議</div><div id="strats"></div></div>
 
     <div class="export-only export-report-footer">
-      <span>專業財務顧問團隊 · 貸款配息試算系統 v2.18</span>
+      <span>專業財務顧問團隊 · 貸款配息試算系統 v2.21</span>
       <span>本報表僅供財務規劃參考，實際配息與淨值波動依市場及商品條款為準</span>
     </div>
   </div>
@@ -1695,7 +1695,7 @@ input[type=range]::-webkit-slider-thumb:hover {
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:8px">
         <div class="sh" style="margin-bottom:0">動態年度試算表（含雙軌複利與現金部位軌跡）</div>
         <div style="display:flex;gap:10px;align-items:center;font-size:.65rem;color:var(--txt3);flex-wrap:wrap">
-          <label class="p1-chk no-export" style="font-size:.69rem;color:var(--red)"><input type="checkbox" id="tbl-stress-mode" onchange="calc()"> 套用長期壓力縮減率</label>
+          <label class="p1-chk no-export" style="font-size:.69rem;color:var(--red)"><input type="checkbox" id="tbl-stress-mode" checked onchange="calc()"> 套用長期壓力縮減率</label>
           <span id="legend-grace" style="display:none"><span class="dot" style="background:var(--gold);opacity:.6"></span>寬限期</span>
           <span><span class="dot" style="background:var(--green)"></span>獲利</span>
           <span><span class="dot" style="background:var(--red)"></span>虧損</span>
@@ -1708,7 +1708,7 @@ input[type=range]::-webkit-slider-thumb:hover {
               <th style="text-align:left;min-width:70px">年份</th>
               <th>月配息</th><th>− 月還款</th><th id="th-fin-prin-ded" style="display:none">− 預扣本金</th><th>− 再投入</th><th id="th-free-col">= 可動用</th>
               <th>配息型市值</th><th>成長型市值</th>
-              <th>投資市值</th><th>貸款餘額</th><th id="th-prep-prin" style="display:none">已準備還款本金</th>
+              <th>投資市值</th><th>貸款餘額</th><th id="th-lev-debt" style="display:none">槓桿累計本息</th><th id="th-prep-prin" style="display:none">已準備還款本金</th>
             </tr>
           </thead>
           <tbody id="tbl-body"></tbody>
@@ -1718,7 +1718,7 @@ input[type=range]::-webkit-slider-thumb:hover {
     </div>
 
     <div class="export-only export-report-footer">
-      <span>專業財務顧問團隊 · 貸款配息試算系統 v2.18</span>
+      <span>專業財務顧問團隊 · 貸款配息試算系統 v2.21</span>
       <span>本報表僅供財務規劃參考，實際配息與淨值波動依市場及商品條款為準</span>
     </div>
   </div>
@@ -2072,7 +2072,7 @@ function solveMinReinvestForGrowthPayoff(){
   const evalEndAcc = (riPct) => {
     const riFee = riFeeRateManual ? getRiFeeRate() : calcTierFeeRate(Math.max(0, estMonthlyDivNet) * (riPct / 100));
     return runDualTrackSim({
-      LA, mr, n, grN, repN, grPay, fullPay, monthlyLevCost, LEV, RI: riPct, DR,
+      LA, mr, n, grN, repN, grPay, fullPay, leverageAmt, levRate: LR, LEV, RI: riPct, DR,
       totalInvested, reserveAmt, loanMode: 'financial', finReservePrincipal: false,
       divShare, accShare, accRate: accR, accMode: 'compound', accWithdrawRate: 0,
       riToAcc, riFeeRate: riFee, surplusRoute: 'cash', annualFeeRate, divTaxRate, resvRate
@@ -2126,7 +2126,7 @@ function solveMaxReinvestForFullDiv(){
   const taxKeep = Math.max(0, 1 - divTaxRate / 100);
   const estMonthlyDivNet = (totalInvested * divShare) * (DR / 100 / 12) * taxKeep;
 
-  const outflow = fullPay + finMonthlyPrin + monthlyLevCost;
+  const outflow = fullPay + finMonthlyPrin;
   const avail = estMonthlyDivNet - outflow;
   if(estMonthlyDivNet <= 0 || avail <= 0){
     return { ri: 0, avail, estMonthlyDivNet, outflow, coverable: false };
@@ -2520,25 +2520,24 @@ function calc(){
 
   const mr_for_table = loanMode==='financial' ? (+el('finRate2').value||0)/100/12 : MR/100/12;
   const simCfg = {
-    LA, mr: mr_for_table, n, grN, repN, grPay, fullPay, monthlyLevCost, LEV, RI, DR,
+    LA, mr: mr_for_table, n, grN, repN, grPay, fullPay, leverageAmt, levRate: LR, LEV, RI, DR,
     totalInvested, reserveAmt, loanMode, finReservePrincipal, divShare, accShare, accRate: accR, accMode, accWithdrawRate: accW,
     riToAcc, riFeeRate: RI_FEE, surplusRoute, annualFeeRate, divTaxRate, resvRate
   };
 
   const baseSim = runDualTrackSim(simCfg);
-  const tblStress = !!(el('tbl-stress-mode') && el('tbl-stress-mode').checked);
+  const tblStress = !!(el('tbl-stress-mode') && el('tbl-stress-mode').checked && (DC > 0 || NC > 0));
   const tblSim = tblStress ? runDualTrackSim({
     ...simCfg,
-    DR: DR * (1 - DC/100),
-    accRate: accR * (1 - DC/200),
-    initialNavShock: NC
+    annualDivCut: DC,
+    annualNavCut: NC
   }) : baseSim;
 
   const monthlyDiv = baseSim.y1.monthlyDiv;
   const monthlyAccW = baseSim.y1.monthlyAccW;
   const monthlyReinvest = baseSim.y1.monthlyReinvest;
   const monthlyDivCashNet = baseSim.y1.monthlyDivCashNet;
-  const repayBaseIncome = monthlyDivCashNet + (accMode === 'withdraw' ? monthlyAccW : 0) - monthlyLevCost;
+  const repayBaseIncome = monthlyDivCashNet + (accMode === 'withdraw' ? monthlyAccW : 0);
   let repayAccShortfall = 0;
   if(accMode === 'shortfall' && hasAnyAcc){
     const rawGap = Math.max(0, fullPay - (repayBaseIncome - monthlyReinvest));
@@ -2586,8 +2585,15 @@ function calc(){
   const marginTile=el('as-tile-margin');
   if(NC>0&&leverageAmt>0){
     marginTile.style.display='';
-    let mbal=totalInvested,sYrs=0;
-    for(let y=1;y<=50;y++){mbal*=(1-NC/100);if(calcMarginRatio(mbal,leverageAmt)>=130)sYrs=y;else break;if(y===50){sYrs=50;break;}}
+    let mbal=totalInvested, simDebt=leverageAmt, sYrs=0;
+    const annLevScale = Math.pow(1 + LR/100/12, 12);
+    for(let y=1;y<=50;y++){
+      mbal*=(1-NC/100);
+      simDebt*=annLevScale;
+      if(calcMarginRatio(mbal,simDebt)>=130) sYrs=y;
+      else break;
+      if(y===50){sYrs=50;break;}
+    }
     set('fv-sustain',sYrs===0?'已低於警示線':sYrs===50?'50年以上':sYrs+' 年',sYrs===0?'var(--red)':sYrs>=10?'var(--green)':'var(--orange)');
     el('acct-strip-box').style.gridTemplateColumns='repeat(5,1fr)';
   }else{marginTile.style.display='none';el('acct-strip-box').style.gridTemplateColumns='repeat(4,1fr)';}
@@ -2597,7 +2603,7 @@ function calc(){
   const divBaseCap = totalInvested * divShare;
   const denom = (1 - riRateSafe(RI)) * taxKeep;
   const beYield = (divBaseCap > 0 && denom > 0)
-    ? Math.max(0, (fullPay + finMonthlyPrincipal + monthlyLevCost - (accMode === 'withdraw' ? monthlyAccW : 0)) / denom) * 12 / divBaseCap * 100
+    ? Math.max(0, (fullPay + finMonthlyPrincipal - (accMode === 'withdraw' ? monthlyAccW : 0)) / denom) * 12 / divBaseCap * 100
     : 0;
   const gap = divShare > 0 ? (DR - beYield) : ((accMode === 'withdraw' || accMode === 'shortfall') ? (monthlyFreeAdj >= 0 ? 1 : -1) : -1);
 
@@ -2718,19 +2724,29 @@ function calc(){
   el('be-n').style.left = Math.min(beYield/beMax*100,100)+'%';
   set('be-note', divShare>0 ? '損益平衡 '+fmtP(beYield) : (accMode==='withdraw'?'提領率 '+fmtP(accW,1):(accMode==='shortfall'?'缺口自動補':'純成長無配息')));
 
+  // 壓力測試快照：與上方首年口徑完全一致（0% 壓力時與「每月配息／月可動用」100% 相等）
   const sDR = DR * (1 - DC/100);
-  const sDivCash = (totalInvested * divShare) * sDR / 100 / 12 * taxKeep;
-  const sMD1 = sDivCash + (accMode==='withdraw' ? monthlyAccW * (1 - NC/100) : 0) - monthlyLevCost;
+  const sDivCash = monthlyDivCashNet * (1 - DC/100);
+  const sMD1 = sDivCash + (accMode==='withdraw' ? monthlyAccW : (accMode==='shortfall' ? repayAccShortfall : 0));
   const sFree1 = sMD1 - Math.max(0, sDivCash) * RI/100 - fullPay - finMonthlyPrincipal;
-  set('st-dy', divShare>0 ? fmtP(sDR,1) : '不配息'); set('st-dm',fmt(sMD1)+' 元'); set('st-dd',ss(sFree1)+' 元', sFree1>=0?'var(--green)':'var(--red)');
-  const sAsset=totalInvested*(1-NC/100), sLoss=totalInvested*NC/100, sRatio=calcMarginRatio(sAsset,leverageAmt);
-  set('st-nv',fmtW(sAsset)); set('st-nl','-'+fmtW(sLoss),'var(--red)');
-  set('st-nr',sRatio===Infinity?'∞':fmtP(sRatio,1), sRatio<130?'var(--red)':sRatio<200?'var(--orange)':'var(--green)');
-  const cDivCash = (totalInvested*divShare*(1-NC/100))*sDR/100/12*taxKeep;
-  const cMD = cDivCash + (accMode==='withdraw' ? monthlyAccW*(1-NC/100) : 0) - monthlyLevCost;
-  const cFree = cMD - Math.max(0, cDivCash)*RI/100 - fullPay - finMonthlyPrincipal;
-  set('st-cm',fmt(cMD)+' 元'); set('st-cd',ss(cFree)+' 元', cFree>=0?'var(--green)':'var(--red)');
-  set('st-cr',sRatio===Infinity?'∞':fmtP(sRatio,1), sRatio<130?'var(--red)':sRatio<200?'var(--orange)':'var(--green)');
+  set('st-dy', divShare>0 ? fmtP(sDR,1) : '不配息');
+  set('st-dm', fmt(sMD1)+' 元');
+  set('st-dd', ss(sFree1)+' 元', sFree1>=0?'var(--green)':'var(--red)');
+
+  const sAsset = totalInvested * (1 - NC/100);
+  const sLoss = totalInvested * NC/100;
+  const sRatio = calcMarginRatio(sAsset, leverageAmt);
+  set('st-nv', fmtW(sAsset));
+  set('st-nl', '-' + fmtW(sLoss), 'var(--red)');
+  set('st-nr', sRatio===Infinity ? '∞' : fmtP(sRatio,1), sRatio<130?'var(--red)':sRatio<200?'var(--orange)':'var(--green)');
+
+  const cDivCash = monthlyDivCashNet * (1 - NC/100) * (1 - DC/100);
+  const cAccIn = accMode==='withdraw' ? monthlyAccW * (1 - NC/100) : (accMode==='shortfall' ? Math.min(repayAccShortfall, Math.max(0, fullPay + finMonthlyPrincipal - cDivCash * (1 - RI/100))) : 0);
+  const cMD = cDivCash + cAccIn;
+  const cFree = cMD - Math.max(0, cDivCash) * RI/100 - fullPay - finMonthlyPrincipal;
+  set('st-cm', fmt(cMD)+' 元');
+  set('st-cd', ss(cFree)+' 元', cFree>=0?'var(--green)':'var(--red)');
+  set('st-cr', sRatio===Infinity ? '∞' : fmtP(sRatio,1), sRatio<130?'var(--red)':sRatio<200?'var(--orange)':'var(--green)');
 
   const GR_d=loanMode==='financial'?(+el('finGrace').value||0):GR;
   const TM_d=loanMode==='financial'?(+el('finTerm').value||20):TM;
@@ -2741,18 +2757,23 @@ function ACC_W_for_bar(mode, w){ return mode==='withdraw' ? w : 0; }
 
 function runDualTrackSim(cfg){
   const {
-    LA, mr, n, grN, repN, grPay, fullPay, monthlyLevCost, RI, DR,
+    LA, mr, n, grN, repN, grPay, fullPay, leverageAmt = 0, levRate = 0, RI, DR,
     totalInvested, reserveAmt, loanMode, finReservePrincipal = true, divShare, accShare, accRate = 0,
     accMode = 'compound', accWithdrawRate = 0, riToAcc = 0, riFeeRate = 0,
-    surplusRoute = 'cash', annualFeeRate = 0, divTaxRate = 0, resvRate = 0, initialNavShock = 0
+    surplusRoute = 'cash', annualFeeRate = 0, divTaxRate = 0, resvRate = 0,
+    initialNavShock = 0, annualDivCut = 0, annualNavCut = 0
   } = cfg;
   const isFin = (loanMode === 'financial');
   const finMonthlyPrin = (isFin && finReservePrincipal && n > 0) ? (LA / n) : 0;
   const shockScale = initialNavShock > 0 ? Math.max(0, 1 - initialNavShock / 100) : 1;
+  const divCutScale = annualDivCut > 0 ? Math.max(0, 1 - annualDivCut / 100) : 1;
+  const navDecayMo = annualNavCut > 0 ? Math.pow(Math.max(0, 1 - annualNavCut / 100), 1 / 12) : 1;
   let loanBal = LA;
   let divBal = totalInvested * divShare * shockScale;
   let accBal = totalInvested * accShare * shockScale;
   let resBal = reserveAmt;
+  let levDebt = leverageAmt || 0, levIntCum = 0;
+  const levMoRate = (levRate || 0) / 100 / 12;
   let cumPocketNet = 0, totPay = 0, reservedPrinCum = 0, crossYr = null, resDepletedYr = null;
 
   const riRate = (RI || 0) / 100;
@@ -2789,9 +2810,13 @@ function runDualTrackSim(cfg){
         const fScale = Math.max(0, 1 - feeMo);
         divBal *= fScale; accBal *= fScale;
       }
+      if(navDecayMo < 1){
+        divBal *= navDecayMo; accBal *= navDecayMo;
+      }
       if(resvMo > 0 && resBal > 0) resBal *= (1 + resvMo);
 
-      const divCashNet = (divBal * annRate / 12) * taxKeep;
+      const yrAnnRate = divCutScale < 1 ? annRate * Math.pow(divCutScale, yr) : annRate;
+      const divCashNet = (divBal * yrAnnRate / 12) * taxKeep;
       accBal = Math.max(0, accBal * (1 + mAccGrowth));
 
       const ri = Math.max(0, divCashNet) * riRate;
@@ -2800,12 +2825,18 @@ function runDualTrackSim(cfg){
       if(accMode === 'withdraw'){
         accWithdraw = Math.min(accBal, accBal * mAccW);
       } else if(accMode === 'shortfall'){
-        const gapNeed = Math.max(0, (curPay + curPrinDed) - (divCashNet - monthlyLevCost - ri));
+        const gapNeed = Math.max(0, (curPay + curPrinDed) - (divCashNet - ri));
         accWithdraw = Math.min(accBal, gapNeed);
       }
       if(accWithdraw > 0) accBal = Math.max(0, accBal - accWithdraw);
 
-      const md = divCashNet + accWithdraw - monthlyLevCost;
+      if(levDebt > 0 && levMoRate > 0){
+        const mLevInt = levDebt * levMoRate;
+        levIntCum += mLevInt;
+        levDebt += mLevInt;
+      }
+
+      const md = divCashNet + accWithdraw;
       const freeRaw = md - ri - curPay - curPrinDed;
 
       if(riNet > 0){
@@ -2840,22 +2871,23 @@ function runDualTrackSim(cfg){
       }
     }
     const invBal = divBal + accBal;
-    if(crossYr === null && invBal >= Math.max(0, loanBal - reservedPrinCum)) crossYr = yr;
+    if(crossYr === null && invBal >= Math.max(0, loanBal - reservedPrinCum) + levDebt) crossYr = yr;
     totPay += annPay;
     rows.push({
       yr, ms, me, rowMonths, gm, rm,
-      divBal, accBal, invBal, loanBal, endAccBal: accBal, reservedPrinCum,
+      divBal, accBal, invBal, loanBal, levDebt, levIntCum, endAccBal: accBal, reservedPrinCum,
       annPay, annIntPay, annPrinDed, annDiv, annRi, annFree, resBal, uncovered: annUncovered
     });
   }
 
-  const lastRow = rows[rows.length - 1] || { divBal: 0, accBal: 0, invBal: 0, loanBal: LA, resBal };
+  const lastRow = rows[rows.length - 1] || { divBal: 0, accBal: 0, invBal: 0, loanBal: LA, levDebt, resBal };
   const endDivBal = lastRow.divBal, endAccBal = lastRow.accBal, endMkt = lastRow.invBal, endLoanBal = lastRow.loanBal, endResBal = resBal;
+  const endLevDebt = levDebt, endLevIntCum = levIntCum;
   const endLoanUnreserved = Math.max(0, endLoanBal - reservedPrinCum);
-  const netWealth = endMkt + cumPocketNet + endResBal - endLoanUnreserved;
+  const netWealth = endMkt + cumPocketNet + endResBal - endLoanUnreserved - endLevDebt;
   const y1Mo = Math.min(12, n) || 1;
   return {
-    rows, totPay, endDivBal, endAccBal, endMkt, endLoanBal, endResBal, reservedPrinEnd: reservedPrinCum, netWealth, crossYr, resDepletedYr,
+    rows, totPay, endDivBal, endAccBal, endMkt, endLoanBal, endLevDebt, endLevIntCum, endResBal, reservedPrinEnd: reservedPrinCum, netWealth, crossYr, resDepletedYr,
     milestones: { y5: rows.find(r => r.yr === 5) || null, y10: rows.find(r => r.yr === 10) || null },
     y1: {
       monthlyDiv: y1DivSum / y1Mo,
@@ -2871,17 +2903,20 @@ function renderTableFromSim(sim, meta){
   const { LA, n, grN, LEV, RI, DR, divShare, accShare, accR, accMode, accW, loanMode, finReservePrincipal = true, riToAcc, riFeeRate = 0, hasAnyAcc, surplusRoute, annualFeeRate, divTaxRate, stressed, dc, nc } = meta;
   const isFin = (loanMode === 'financial');
   const showFinReserve = isFin && finReservePrincipal;
+  const showLevDebt = LEV > 0;
   const tbody = el('tbl-body'); tbody.innerHTML = '';
   el('th-fin-prin-ded').style.display = showFinReserve ? '' : 'none';
+  if(el('th-lev-debt')) el('th-lev-debt').style.display = showLevDebt ? '' : 'none';
   el('th-prep-prin').style.display = showFinReserve ? '' : 'none';
   set('th-free-col', surplusRoute === 'div' ? '= 配息回流 100%' : (surplusRoute === 'acc' ? '= 成長回流 100%' : '= 可動用'));
-  el('tbl-note').colSpan = showFinReserve ? 11 : 9;
+  el('tbl-note').colSpan = 9 + (showFinReserve ? 2 : 0) + (showLevDebt ? 1 : 0);
 
   const lastRow = sim.rows[sim.rows.length - 1];
   sim.rows.forEach(r => {
     const mo = r.rowMonths || 12;
     const avgDiv = r.annDiv / mo, avgRi = r.annRi / mo, avgFree = r.annFree / mo, avgPrinDed = r.annPrinDed / mo;
     const prinDedTd = showFinReserve ? `<td class="vr">${fmt(avgPrinDed)} 元</td>` : '';
+    const levDebtTd = showLevDebt ? `<td class="tnum-r">${fmtW(r.levDebt)}</td>` : '';
     const prepPrinTd = showFinReserve ? `<td class="vb" style="font-weight:700">${fmtW(r.reservedPrinCum)}</td>` : '';
     let rc = '', tag = '', mpd = '';
     if(r.gm === mo){
@@ -2910,17 +2945,20 @@ function renderTableFromSim(sim, meta){
       <td class="vb" style="font-weight:700">${fmtW(r.accBal)}</td>
       <td class="tnum-g" style="font-weight:800">${fmtW(r.invBal)}</td>
       <td>${r.loanBal<1?'<span class="tnum-g">已還清</span>':(isFin&&lastRow&&r.yr===lastRow.yr?'<span class="tnum-r">'+fmtW(r.loanBal)+' ★到期還</span>':'<span class="tnum-dim">'+fmtW(r.loanBal)+'</span>')}</td>
+      ${levDebtTd}
       ${prepPrinTd}
     </tr>`);
   });
 
   const totPrinDedTd = showFinReserve ? `<td>—</td>` : '';
+  const totLevDebtTd = showLevDebt ? `<td class="tnum-r" style="font-weight:800">${fmtW(sim.endLevDebt)}</td>` : '';
   const totPrepPrinTd = showFinReserve ? `<td class="vb" style="font-weight:800">${fmtW(sim.reservedPrinEnd)}</td>` : '';
   tbody.insertAdjacentHTML('beforeend',`<tr class="tr-total">
     <td>合計 / 期末</td><td>—</td><td>—</td>${totPrinDedTd}<td>—</td><td>—</td>
     <td class="tnum-g">${fmtW(sim.endDivBal)}</td>
     <td class="vb" style="font-weight:800">${fmtW(sim.endAccBal)}</td>
     <td class="tnum-g">${fmtW(sim.endMkt)}</td><td>—</td>
+    ${totLevDebtTd}
     ${totPrepPrinTd}
   </tr>`);
 
@@ -2928,14 +2966,14 @@ function renderTableFromSim(sim, meta){
     ? `再投入 ${RI}%（扣回流手續費 ${riFeeRate.toFixed(1)}% 後，${100-riToAcc}% 滾配息 / ${riToAcc}% 買成長）。`
     : '';
   set('tbl-note',[
-    stressed ? `【壓力情境】已套用配息縮水 -${dc}%、期初淨值重挫 -${nc}%。` : '',
+    stressed ? `【長期壓力情境】已套用${dc>0?`配息每年縮水 -${dc}%`:''}${dc>0&&nc>0?'、':''}${nc>0?`本金淨值每年下跌 -${nc}%`:''}（逐年複利遞減試算）。` : '',
     '月可動用 = 月現金收入(配息'+(hasAnyAcc?(accMode==='withdraw'?'+成長提領':(accMode==='shortfall'?'+缺口自動補':'')):'')+') − 月還款'+(showFinReserve?' − 預扣本金':'')+' − 再投入。',
     riDesc,
     hasAnyAcc?`成長部位按預期報酬 ${accR.toFixed(1)}% 複利（${accMode==='withdraw'?`年提領 ${accW.toFixed(1)}%`:(accMode==='shortfall'?'缺口自動補':'複利滾存')}）。`:'',
     surplusRoute!=='cash'?`月正結餘全額自動轉入${surplusRoute==='acc'?'成長型':'配息型'}複利。`:'',
     (annualFeeRate>0||divTaxRate>0)?`已扣除年費率 ${annualFeeRate.toFixed(2)}%${divTaxRate>0?`、配息稅 ${divTaxRate}%`:''}。`:'',
     grN>0?(isFin?'分期型期間只繳利息。':'寬限期只扣利息，不扣本金。'):'',
-    LEV>0?'月淨收入已扣除槓桿月成本。':'',
+    LEV>0?`槓桿月息採累計不還（不從每月配息扣除），按月複利滾入「槓桿累計本息」（期滿累計 ${fmtW(sim.endLevDebt)}，已自期滿總淨資產扣除）。`:'',
     isFin?(finReservePrincipal?'理財型依規劃按月預扣還款本金，「已準備還款本金」累計至期滿清償。':'理財型不預扣還款本金，全程只扣利息，到期須以投資資產或另籌資金一次還本。'):''
   ].filter(Boolean).join(' '));
 }
